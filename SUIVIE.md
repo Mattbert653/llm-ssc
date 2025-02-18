@@ -1,4 +1,8 @@
-**<u>Vendredi 14 février </u>:**/
+**Vendredi 14 février :**
+
     Première rencontre, en visio, avec nos encadrants. Présentations de chacun, explication des difféerents Axes que l'ont pourra suivre, mise en place de réunion toutes les 2 semaines environ./
-Mardi 18 février :/
+
+
+**Mardi 18 février :**/
+
     Choix d'un axe parmi 4 : découvrir le topic analysis en NLP et réfléchir à implémenter une étape de non-supervisé, travailler sur des méthodes. On commence à planifier notre travail.

@@ -11,4 +11,4 @@
     Création d'un serveur Discord pour communiquer plus simplement avec les encadrants.
     Réunion jeudi 20 février à Télécom avec nos encadrants afin de leur montrer le planning.
     Tout le groupe va aussi se documenter à l'aide des ressources que nos encadrants nous ont fournis.
-    
+    Utilisation de la bibliothèque python BERTopic. Elle facilite l'identification de thèmes principaux dans un corpus de texte.

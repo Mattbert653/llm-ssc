@@ -1,4 +1,4 @@
-**Vendredi 14 février**:
+**Vendredi 14 février** :
 
     Première rencontre, en visio, avec nos encadrants. 
     Présentations de chacun, explication des difféerents Axes que l'ont pourra suivre, 

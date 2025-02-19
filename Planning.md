@@ -3,7 +3,6 @@ gantt
     title Planning Artishow
     dateFormat  YYYY-MM-DD
     axisFormat  %d-%m
-    todayMarker stroke-width:2px,stroke:red,opacity:0.5
 
     section Phase 1 : Recherche et cadrage
     Recherche bibliographique topic modeling (X & T)     : crit,A1, 2024-02-20, 2024-03-10

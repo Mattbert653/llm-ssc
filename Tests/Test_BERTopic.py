@@ -9,7 +9,7 @@ import spacy
 data = fetch_20newsgroups(subset='all', remove=('headers', 'footers', 'quotes'))
 documents = data.data[:1000]  # Choisis un sous-ensemble ou tout le jeu de données
 
-# Charger le modèle de langue de spacy pour la lemmatisation
+# Charger le modèle de langue de spacy pour la lemmatisation :
 nlp = spacy.load("en_core_web_sm")
 
 def lemmatize(text):

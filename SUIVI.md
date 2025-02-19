@@ -2,7 +2,7 @@
 
 ## Vendredi 14 février  
 
-- Première rencontre, en visio, avec nos encadrants.  
+- Première rencontre en visio, avec nos encadrants.  
 - Présentations de chacun, explication des différents axes que l'on pourra suivre.  
 - Mise en place de réunions toutes les deux semaines environ.  
 

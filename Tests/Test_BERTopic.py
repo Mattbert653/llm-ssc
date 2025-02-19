@@ -5,7 +5,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 import spacy
 
 
-# Télécharge le jeu de données
+# Télécharge le jeu de données :
 data = fetch_20newsgroups(subset='all', remove=('headers', 'footers', 'quotes'))
 documents = data.data[:1000]  # Choisis un sous-ensemble ou tout le jeu de données
 

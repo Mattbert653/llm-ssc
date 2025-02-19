@@ -30,4 +30,5 @@
   4. Choix d’une méthode robuste et efficace.  
   5. Implémentation sous forme de fonction.  
   6. Design du panel client sur l’application et mise en production/test avec des utilisateurs.  
-- Il y a donc **six sous-axes à gérer jusqu'en juin**, séquencés uniformément.  
+- Il y a donc **six sous-axes à gérer jusqu'en juin**, séquencés uniformément. 
+- Prise en main de BERTopic pour mieux comprendre les enjeux du sujet (comment mieux nettoyer le texte, des thèmes un peu hasardeux) 

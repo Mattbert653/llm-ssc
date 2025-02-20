@@ -1,3 +1,8 @@
+
+# Planning Artishow
+
+## Diagramme Gantt
+
 ```mermaid
 gantt
     title Planning Artishow
@@ -29,3 +34,24 @@ gantt
     Ajustements finaux      (Groupe)        : active, 2024-06-05, 2024-06-15
     Déploiement et documentation (Groupe)   : active, 2024-06-10, 2024-06-20
     Revues Finales  : milestone, 2024-06-15, 2024-06-20
+```
+
+## Tableau récapitulatif des étapes
+
+| **Phase**                      | **Tâche**                                          | **Dates**                | **Personnes responsables**            |
+|---------------------------------|---------------------------------------------------|--------------------------|---------------------------------------|
+| **Recherche et cadrage**        | Recherche bibliographique topic modeling          | 2024-02-20 → 2024-03-10  | X & T                                 |
+|                                 | Comparaison méthode et critère                    | 2024-02-25 → 2024-03-12  | M & J                                 |
+| **Expérimentation et choix**    | Construction corpus text                          | 2024-03-12 → 2024-04-01  | M & X                                 |
+|                                 | Expérimentation méthodes                          | 2024-03-12 → 2024-04-01  | T & J                                 |
+|                                 | Comparaison et choix final                        | 2024-04-01 → 2024-04-10  | Groupe                                |
+| **Implémentation**              | Prétraitement des textes                          | 2024-04-15 → 2024-04-25  | X                                     |
+|                                 | Implémentation algorithme                         | 2024-04-20 → 2024-05-05  | T                                     |
+|                                 | Optimisation et tests                             | 2024-04-25 → 2024-05-10  | J                                     |
+|                                 | Documentation technique                           | 2024-04-15 → 2024-05-10  | M                                     |
+| **Design et intégration**       | Maquettage interface                              | 2024-05-05 → 2024-05-15  | M & T                                 |
+|                                 | Intégration dans l'application                    | 2024-05-10 → 2024-05-25  | J & X                                 |
+| **Test et mise en production**  | Tests avec utilisateurs                           | 2024-05-25 → 2024-06-05  | Groupe                                |
+|                                 | Ajustements finaux                                | 2024-06-05 → 2024-06-15  | Groupe                                |
+|                                 | Déploiement et documentation                      | 2024-06-10 → 2024-06-20  | Groupe                                |
+|                                 | Revues Finales                                    | 2024-06-15 → 2024-06-20  | Groupe                                |

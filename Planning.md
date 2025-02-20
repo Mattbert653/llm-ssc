@@ -1,7 +1,6 @@
 
 # Planning Artishow
 
-## Diagramme Gantt
 
 ```mermaid
 gantt

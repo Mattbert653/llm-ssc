@@ -32,3 +32,8 @@
   6. Design du panel client sur l’application et mise en production/test avec des utilisateurs.  
 - Il y a donc **six sous-axes à gérer jusqu'en juin**, séquencés uniformément. 
 - Prise en main de BERTopic pour mieux comprendre les enjeux du sujet (comment mieux nettoyer le texte, des thèmes un peu hasardeux) 
+
+## Jeudi 20 février
+
+- Réunion avec nos encadrants afin de leur montrer notre planning.
+- Discussion quant à la suite du projet, les dernier détails à savoir ainsi que le choix de 3 réunions **importantes** à des moments bien spécifiques.

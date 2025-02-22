@@ -37,9 +37,9 @@ gantt
     Vacances : active, 2025-04-19, 2025-04-26
     Partiels : active, 2025-04-19, 2025-04-30
     Réunion 1 : milestone, 2025-04-01, 2025-04-02
-    Rétropection Planning : milestone, 2025-04-01, 2025-04-02
+    Rétrospection Planning : milestone, 2025-04-01, 2025-04-02
     Réunion 2 : milestone, 2025-04-29, 2025-04-30
-    Rétropection Planning : milestone, 2025-05-17, 2025-05-18
+    Rétrospection Planning : milestone, 2025-05-17, 2025-05-18
     Évaluation intermédiaire : milestone, 2025-04-30, 2025-05-01
     Revues Finales  : milestone, 2025-06-25, 2025-06-27
 ```

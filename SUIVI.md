@@ -48,4 +48,9 @@
   - Client (Frontend) : Le client est une application web développée avec React.  
     J'ai dans un premier temps installer l'API python, créée un environnement virtuel (python 3.11) lancé le serveur... Ensuite j'ai installé le frontend React.  
     Création d'un compte utilisateur sur activetigger, création de notre projet directement sur le site. Il nous reste à mettre des corpus de texte sur notre projet. Choix encore à determiner.  
-    Premier corpus de texte sur des paroles de rap américain. Ajout d'un programme pour enregistrer le .csv que l'on ajoutera à notre projet.
+    Premier corpus de texte sur des paroles de rap américain. Ajout d'un programme pour enregistrer le .csv que l'on ajoutera à notre projet.  
+    4 Méthodes possibles pour le **Topic Modeling** :
+      1. Latent Dirichlet Allocation (LDA)   
+      2. Non-negative Matrix dactorization (NMF)
+      3. Top2Vec
+      4. BERTopic

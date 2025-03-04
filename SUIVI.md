@@ -45,5 +45,6 @@
 
 - Théo : [Copie du git de nos encadrants](https://github.com/emilienschultz/activetigger/blob/main/README.md) Le projet ActiveTigger est consutruit sur une architecture client/serveur :
   - Serveur (API) : Le serveur est développé avec FastAPI
-  - Client (Frontend) : Le client est une application web développée avec React. 
+  - Client (Frontend) : Le client est une application web développée avec React.  
+   
   J'ai dans un premier temps installer l'API python, créée un environnement virtuel (python 3.11) lancer le serveur... Ensuite j'ai installer le frontend React.

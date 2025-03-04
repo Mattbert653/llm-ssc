@@ -1,6 +1,8 @@
 - **LDA** :
-  Méthode statistique qui identifie des sujets en supposant que chaque document est une combinaison de sujets et que chaque sujet est une combinaison de mots
-  Points négatifs : Difficulté avec données courtes comme des tweets
+
+  - Méthode statistique qui identifie des sujets en supposant que chaque document est une combinaison de sujets et que chaque sujet est une combinaison de mots avec différentes probabilité
+  - Génère des distributions de probabilités pour chaque document sur plusieurs sujets.
+  - Points négatifs : Difficulté avec données courtes comme des tweets
 
 - **NMF** :
   Décomposition d'une matrice de termes-document en deux matrices de rang inférieur, NMF peut capturer des structures thématiques. Performances ~ LDA

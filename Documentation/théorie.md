@@ -1,6 +1,6 @@
-#Embedding et Réduction de Dimensionnalité dans BERTopic  
+# Embedding et Réduction de Dimensionnalité dans BERTopic  
 
-##1. Introduction  
+## 1. Introduction  
 L'**embedding** est une étape cruciale dans BERTopic. Il convertit les textes en représentations vectorielles denses, capturant **le sens** et **le contexte** des mots.  
 
 Le pipeline global suit ces étapes :  
@@ -10,7 +10,7 @@ Le pipeline global suit ces étapes :
 
 ---
 
-##2. Modélisation Mathématique de l'Embedding  
+## 2. Modélisation Mathématique de l'Embedding  
 Un texte $T$ de longueur $n$ est une suite de mots :  
 $$ T = (w_1, w_2, \dots, w_n) $$  
 

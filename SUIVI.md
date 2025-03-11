@@ -63,8 +63,10 @@
   Reprise de BERTopic en vue de pouvoir former un corpus de texte;
   Approfondissement de la théorie et de la bibliothèque pour l'utiliser en profondeur
 
-## Marsi 11 mars
+## Mardi 11 mars
 
 - **Théo** :
   Implémentation d'un test de la méthode LDA pour essayer de comparer avec les autre méthodes. Problème : CountVectorizer n'accepte que 'english' comme valeur pour stop_words.
   ![Résultat du programme](./Documentation/Resultat_LDA.png) Résulat bizarre, les topics sembles identiques. Semble logique car la méthode LDA n'est pas optimale sur des textes plutôt courts.
+- **Xisco**
+Documentation sur BERtopic et quelques features (SBERT et LDA), préparation pour un futur nettoyage de texte.

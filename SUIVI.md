@@ -44,6 +44,7 @@
 ## Mardi 4 mars
 
 - **Théo** : [Copie du git de nos encadrants](https://github.com/emilienschultz/activetigger/blob/main/README.md) Le projet ActiveTigger est consutruit sur une architecture client/serveur :
+
   - Serveur (API) : Le serveur est développé avec FastAPI
   - Client (Frontend) : Le client est une application web développée avec React.  
      J'ai dans un premier temps installer l'API python, créée un environnement virtuel (python 3.11) lancé le serveur... Ensuite j'ai installé le frontend React.  
@@ -56,9 +57,13 @@
     3. Top2Vec
     4. BERTopic
 
-
-- **Matthieu** 
-Nous avons commencé à apprendre les différentes méthodes grâce à la documentation fourni par nos encadrants. J'ai pu découvrir une comparaisons des 4 méthodes : Latent Dirichlet Allocation (LDA),Non-negative Matrix dactorization (NMF), Top2Vec, BERTopic. Ces 4 méthodes présentes des avantages différents mais les deux premières sont moins robuste sur des textes cours comme les tweets. Nous allons investir notre temps sur Bertopic qui semble être la méthode la plus optimale.
+- **Matthieu**
+  Nous avons commencé à apprendre les différentes méthodes grâce à la documentation fourni par nos encadrants. J'ai pu découvrir une comparaisons des 4 méthodes : Latent Dirichlet Allocation (LDA),Non-negative Matrix dactorization (NMF), Top2Vec, BERTopic. Ces 4 méthodes présentes des avantages différents mais les deux premières sont moins robuste sur des textes cours comme les tweets. Nous allons investir notre temps sur Bertopic qui semble être la méthode la plus optimale.
 - **Xisco**
-Reprise de BERTopic en vue de pouvoir former un corpus de texte;
-Approfondissement de la théorie et de la bibliothèque pour l'utiliser en profondeur 
+  Reprise de BERTopic en vue de pouvoir former un corpus de texte;
+  Approfondissement de la théorie et de la bibliothèque pour l'utiliser en profondeur
+
+## Marsi 11 mars
+
+- **Théo**
+  Implémentation d'un test de la méthode LDA pour essayer de comparer avec les autre méthodes. Problème : CountVectorizer n'accepte que 'english' comme valeur pour stop_words.

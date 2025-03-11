@@ -57,14 +57,14 @@
     3. Top2Vec
     4. BERTopic
 
-- **Matthieu**
+- **Matthieu** :
   Nous avons commencé à apprendre les différentes méthodes grâce à la documentation fourni par nos encadrants. J'ai pu découvrir une comparaisons des 4 méthodes : Latent Dirichlet Allocation (LDA),Non-negative Matrix dactorization (NMF), Top2Vec, BERTopic. Ces 4 méthodes présentes des avantages différents mais les deux premières sont moins robuste sur des textes cours comme les tweets. Nous allons investir notre temps sur Bertopic qui semble être la méthode la plus optimale.
-- **Xisco**
+- **Xisco** :
   Reprise de BERTopic en vue de pouvoir former un corpus de texte;
   Approfondissement de la théorie et de la bibliothèque pour l'utiliser en profondeur
 
 ## Marsi 11 mars
 
-- **Théo**
+- **Théo** :
   Implémentation d'un test de la méthode LDA pour essayer de comparer avec les autre méthodes. Problème : CountVectorizer n'accepte que 'english' comme valeur pour stop_words.
   ![Résultat du programme](./Documentation/Resultat_LDA.png) Résulat bizarre, les topics sembles identiques. Semble logique car la méthode LDA n'est pas optimale sur des textes plutôt courts.

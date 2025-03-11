@@ -11,23 +11,19 @@ Le pipeline global suit ces étapes :
 ---
 
 ##2. Modélisation Mathématique de l'Embedding  
-Un texte \( T \) de longueur \( n \) est une suite de mots :  
-\[
-T = (w_1, w_2, \dots, w_n)
-\]
-Chaque mot \( w_i \) est transformé en un vecteur dans un espace de dimension \( d \) :  
-\[
-\mathbf{v}(w_i) \in \mathbb{R}^d
-\]
-Le texte \( T \) est alors représenté par une matrice :  
-\[
-\mathbf{V}(T) = [\mathbf{v}(w_1), \mathbf{v}(w_2), \dots, \mathbf{v}(w_n)]
-\]
+Un texte $T$ de longueur $n$ est une suite de mots :  
+$$ T = (w_1, w_2, \dots, w_n) $$  
+
+Chaque mot $w_i$ est transformé en un vecteur dans un espace de dimension $d$ :  
+$$ \mathbf{v}(w_i) \in \mathbb{R}^d $$  
+
+Le texte $T$ est alors représenté par une matrice :  
+$$ \mathbf{V}(T) = [\mathbf{v}(w_1), \mathbf{v}(w_2), \dots, \mathbf{v}(w_n)] $$  
+
 Puis, un **vecteur unique** est obtenu pour représenter l’ensemble du texte :  
-\[
-\mathbf{v}(T) = f(\mathbf{V}(T))
-\]
-où \( f \) est une fonction d’agrégation (ex: moyenne pondérée, BERT pooling).  
+$$ \mathbf{v}(T) = f(\mathbf{V}(T)) $$  
+où $f$ est une fonction d’agrégation (ex: moyenne pondérée, BERT pooling).  
+  
 
 ---
 
@@ -45,14 +41,14 @@ Les modèles **transformers** comme BERT et SBERT résolvent ces limites :
 
 ####**1. Sentence-BERT (SBERT)**
 SBERT optimise les embeddings via une fonction **triplet loss** :  
-\[
+$$
 \mathcal{L} = \sum_{(x, x^+, x^-)} \max(0, d(f(x), f(x^+)) - d(f(x), f(x^-)) + \text{margin})
-\]
+$$  
 où :
-- \( x \) est une phrase d’entrée.
-- \( x^+ \) est une phrase similaire.
-- \( x^- \) est une phrase différente.
-- \( d \) est une métrique de distance (cosinus, euclidienne).
+- $x$ est une phrase d’entrée.
+- $x^+$ est une phrase similaire.
+- $x^-$ est une phrase différente.
+- $d$ est une métrique de distance (cosinus, euclidienne).
 
 Grâce à cette optimisation, **SBERT capture les relations entre phrases**, ce que Word2Vec ne peut pas faire.  
 

@@ -56,7 +56,7 @@
     3. Top2Vec
     4. BERTopic
 
-## Mardi 4 mars
+
 - **Matthieu** 
 Nous avons commencé à apprendre les différentes méthodes grâce à la documentation fourni par nos encadrants. J'ai pu découvrir une comparaisons des 4 méthodes : Latent Dirichlet Allocation (LDA),Non-negative Matrix dactorization (NMF), Top2Vec, BERTopic. Ces 4 méthodes présentes des avantages différents mais les deux premières sont moins robuste sur des textes cours comme les tweets. Nous allons investir notre temps sur Bertopic qui semble être la méthode la plus optimale.
 - **Xisco**

@@ -27,19 +27,19 @@ où $f$ est une fonction d’agrégation (ex: moyenne pondérée, BERT pooling).
 
 ---
 
-##3. Modèles d'Embedding Utilisés  
+## 3. Modèles d'Embedding Utilisés  
 
 BERTopic permet d’utiliser plusieurs méthodes d’embedding, avec une forte préférence pour les modèles **contextuels modernes** comme BERT.  
 
-###**Anciennes Méthodes : Word2Vec et TF-IDF**  
+### **Anciennes Méthodes : Word2Vec et TF-IDF**  
 Avant l’apparition de BERT, les techniques comme **Word2Vec** et **TF-IDF** étaient populaires mais présentaient des **limites** :  
 - **Word2Vec** : transforme chaque mot en un vecteur basé sur son contexte, mais les mots partagent un unique vecteur quelle que soit leur position.  
 - **TF-IDF** : repose uniquement sur la fréquence des mots et ignore complètement le contexte sémantique.  
 
-###**Méthodes Modernes : SBERT et BERT**  
+### **Méthodes Modernes : SBERT et BERT**  
 Les modèles **transformers** comme BERT et SBERT résolvent ces limites :  
 
-####**1. Sentence-BERT (SBERT)**
+#### **1. Sentence-BERT (SBERT)**
 SBERT optimise les embeddings via une fonction **triplet loss** :  
 $$
 \mathcal{L} = \sum_{(x, x^+, x^-)} \max(0, d(f(x), f(x^+)) - d(f(x), f(x^-)) + \text{margin})
@@ -52,7 +52,7 @@ où :
 
 Grâce à cette optimisation, **SBERT capture les relations entre phrases**, ce que Word2Vec ne peut pas faire.  
 
-####**2. BERT Standard**
+#### **2. BERT Standard**
 BERT produit un **ensemble de vecteurs** pour chaque token, que l’on peut agréger via :  
 - **[CLS] Token** : utiliser directement le premier token de BERT.  
 - **Pooling Moyenne** : moyenne des embeddings des tokens.  

@@ -67,4 +67,4 @@
 
 - **Théo**
   Implémentation d'un test de la méthode LDA pour essayer de comparer avec les autre méthodes. Problème : CountVectorizer n'accepte que 'english' comme valeur pour stop_words.
-  ![Résultat du programme](Documentation/Resultat_LDA.jpg) Résulat bizarre, les topics sembles identiques. Semble logique car la méthode LDA n'est pas optimale sur des textes plutôt courts.
+  ![Résultat du programme](./Documentation/Resultat_LDA.jpg) Résulat bizarre, les topics sembles identiques. Semble logique car la méthode LDA n'est pas optimale sur des textes plutôt courts.

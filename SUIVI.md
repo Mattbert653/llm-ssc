@@ -63,6 +63,7 @@
   Reprise de BERTopic en vue de pouvoir former un corpus de texte;
   Approfondissement de la théorie et de la bibliothèque pour l'utiliser en profondeur
 
+
 ## Mardi 11 mars
 
 - **Théo** :
@@ -71,3 +72,7 @@
   Ajout d'une méthode pour trouver les topic sur le corpus rap à l'aide de la méthode que **Xisco** a implémenté. Il faut encore ajuster le format, pour avoir un retour du programme plus propre. Mais il semble que la méthode soit eefectivement meilleure pour les textes courts.
 - **Xisco**
   Documentation sur BERtopic et quelques features (SBERT et LDA), préparation pour un futur nettoyage de texte.
+
+-**Réunion avec les encadrants à l'ENSAE** :
+  Explications et réctifications sur ce que nous avons compris des différentes méthodes. Explication de l'apprentissage non supervisé et comment il peut être complémentaire à l'apprentissage supervisé.
+  

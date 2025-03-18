@@ -21,3 +21,19 @@
 ## Méthodes de clustering
 
 - https://scikit-learn.org/stable/modules/clustering.html
+
+## Méthode d'annotation
+
+# Deux méthodes classiques
+
+1. Annotation manuelle par des humains
+
+- Réalisée par le chercheur lui-même ou sous-traitée à des assistants de recherche/microworkers.
+- Avantages : précision élevée sur un petit corpus.
+- Inconvénients : coût élevé, lenteur, éthique du microtravail.
+
+2. Méthodes quantitatives et automatiques
+
+- Exemples : analyse lexicale, modèles de dictionnaires, apprentissage automatique supervisé.
+- Avantages : scalabilité et rapidité.
+- Inconvénients : moins précis sur des tâches complexes.

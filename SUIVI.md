@@ -62,8 +62,7 @@
 - **Xisco** :
   Reprise de BERTopic en vue de pouvoir former un corpus de texte;
   Approfondissement de la théorie et de la bibliothèque pour l'utiliser en profondeur
-  
-- **Jules** : 
+- **Jules** :
   Lecture de la bibliographie
 
 ## Mardi 11 mars
@@ -79,8 +78,3 @@
 
 - **Réunion avec les encadrants à l'ENSAE** :
   Explications et réctifications sur ce que nous avons compris des différentes méthodes. Explication de l'apprentissage non supervisé et comment il peut être complémentaire à l'apprentissage supervisé.
-
-## Mardi 18 mars
-
-
-  

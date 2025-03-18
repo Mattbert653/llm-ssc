@@ -82,4 +82,4 @@
 ## Mardi 18 Mars
 
 - **Théo** :
-  Implémentation d'un première méthode de clustering sur notre corpus. Prétraitement du texte, vectorisation du texte avec Bert, clustering, affichage : ![Résultat du programme](./Documentation/cluster.png)
+  Implémentation d'une première méthode de clustering sur notre corpus. Prétraitement du texte, vectorisation du texte avec Bert, clustering, affichage. La méthode est encore à travailler, c'est un peu un tas de couleur, on n'y comprend pas encore grand chose, **a retravailler** ![Résultat du programme](./Documentation/cluster.png)

@@ -85,3 +85,4 @@
   Implémentation d'une première méthode de clustering sur notre corpus. Prétraitement du texte, vectorisation du texte avec Bert, clustering, affichage. La méthode est encore à travailler, c'est un peu un tas de couleur, on n'y comprend pas encore grand chose, **a retravailler** ![Résultat du programme](./Documentation/Images/cluster.png)
   Amélioration : passage en 2D, l'ancien programme passait les vecteurs en 5D, le résulatt est un peu mieux mais reste à être améliorer.
   ![Résultat du programme](./Documentation/Images/clusterV2.png)
+  Nouveau programme implémenté, cluster avec des tags générés par TF-IDF, les clusters sont détectés avec HDBSCAN et pour la visualisation on utilise UMAP.

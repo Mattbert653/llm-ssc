@@ -9,11 +9,12 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 # Charger les textes 
 def load_data(filename):
     df = pd.read_csv(filename)
-    df["text"] = df["text"].astype(str).fillna("")
+    ddf = df.dropna(subset=["text"])  # Supprime les lignes où "text" est NaN
+    df["text"] = df["text"].astype(str)
     return df
 
 #  Transformer les textes en embeddings BERT
-def get_bert_embeddings(texts, model_name='paraphrase-MiniLM-L6-v2'):
+def get_bert_embeddings(texts, model_name='all-MiniLM-L6-v2'):
     model = SentenceTransformer(model_name)
     embeddings = model.encode(texts, show_progress_bar=True)
     return embeddings

@@ -10,11 +10,12 @@ import plotly.express as px
 # Charger les textes 
 def load_data(filename):
     df = pd.read_csv(filename)
-    df["text"] = df["text"].astype(str).fillna("")
+    df = df.dropna(subset=["text"])  # Supprime les lignes où "text" est NaN
+    df["text"] = df["text"].astype(str)
     return df
 
 # Transformer les textes en embeddings BERT
-def get_bert_embeddings(texts, model_name='paraphrase-MiniLM-L6-v2'):
+def get_bert_embeddings(texts, model_name='all-MiniLM-L6-v2'):
     model = SentenceTransformer(model_name)
     embeddings = model.encode(texts, show_progress_bar=True)
     return embeddings
@@ -47,9 +48,10 @@ def extract_keywords(texts, top_n=1):
 
 # Regrouper les tags en grandes catégories
 def group_tags(tag):
+    # Dictionnaire des grandes catégories pour classer les mots-clés
     themes = {
-        "argent": ["money", "cash", "rich", "gold"],
-        "violence": ["gun", "fight", "war", "kill", ],
+        "argent": ["money", "cash", "rich", "gold", "purple", "dollar", "bank", "career", "guap", "paper", "cheddar", "bands"],
+        "violence": ["gun", "fight", "war", "kill", "fuck",  ],
         "amour": ["love", "heart", "kiss", "girl", "bitch"],
         "rue": ["street", "hood", "ghetto"],
         "drogue": ["weed", "cocaine", "smoke", "drug"],
@@ -64,26 +66,19 @@ def group_tags(tag):
 # Affiner le tag en fonction de la description "completion"
 def categorize_from_completion(row):
     completion_text = row["completion"].lower()
-    raw_tag = row["raw_tag"]  # Le mot-clé issu du texte de rap
-
-    if any(word in completion_text for word in ["argent", "richesse", "millionaire", "billets", "carrière", "banque"]):
+    raw_tag = row["raw_tag"]  # le mot-clé extrait des paroles de rap
+    if any(word in completion_text for word in ["money", "rich", "millionaire", "bank", "career", "wealth"]):
         return "argent"
-    elif any(word in completion_text for word in ["violence", "armes", "fusil", "tirer", "bagarre", "crime", "prison"]):
+    elif any(word in completion_text for word in ["violence", "gun", "fight", "shoot", "prison", "crime", "murder"]):
         return "violence"
-    elif any(word in completion_text for word in ["amour", "romance", "relation", "femme", "séduction", "passion", "bitch"]):
+    elif any(word in completion_text for word in ["love", "romance", "relationship", "woman", "passion", "girlfriend"]):
         return "amour"
-    elif any(word in completion_text for word in ["rue", "gang", "gangsta", "ghetto", "quartier", "deal", "trafic"]):
+    elif any(word in completion_text for word in ["street", "gang", "gangster", "ghetto", "neighborhood", "hustle"]):
         return "rue"
-    elif any(word in completion_text for word in ["drogue", "cocaïne", "weed", "herbe", "joint", "fume", "dealer"]):
+    elif any(word in completion_text for word in ["drug", "cocaine", "weed", "smoke", "joint", "dealer"]):
         return "drogue"
-    elif any(word in completion_text for word in ["ego", "puissance", "respect", "roi", "succès", "boss", "fierté"]):
+    elif any(word in completion_text for word in ["ego", "power", "respect", "king", "success", "boss", "fame"]):
         return "ego"
-    elif any(word in completion_text for word in ["célébrité", "fame", "star", "public", "réussite", "hype"]):
-        return "célébrité"
-    elif any(word in completion_text for word in ["tristesse", "dépression", "souffrance", "solitude", "pleurer"]):
-        return "tristesse"
-    elif any(word in completion_text for word in ["réflexion", "vie", "existence", "philosophie", "questionnement"]):
-        return "réflexion"
     else:
         return raw_tag  # Si aucun thème détecté, on garde le mot-clé brut
 

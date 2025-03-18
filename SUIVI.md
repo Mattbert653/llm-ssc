@@ -75,4 +75,8 @@
 
 -**Réunion avec les encadrants à l'ENSAE** :
   Explications et réctifications sur ce que nous avons compris des différentes méthodes. Explication de l'apprentissage non supervisé et comment il peut être complémentaire à l'apprentissage supervisé.
+
+## Mardi 18 mars
+
+
   

@@ -69,7 +69,7 @@
 
 - **Théo** :
   Implémentation d'un test de la méthode LDA pour essayer de comparer avec les autre méthodes. Problème : CountVectorizer n'accepte que 'english' comme valeur pour stop_words.
-  ![Résultat du programme](./Documentation/Resultat_LDA.png) Résulat bizarre, les topics sembles identiques. Semble logique car la méthode LDA n'est pas optimale sur des textes plutôt courts, car méthode statistique.  
+  ![Résultat du programme](./Documentation/Images/Resultat_LDA.png) Résulat bizarre, les topics sembles identiques. Semble logique car la méthode LDA n'est pas optimale sur des textes plutôt courts, car méthode statistique.  
   Ajout d'une méthode pour trouver les topic sur le corpus rap à l'aide de la méthode que **Xisco** a implémenté. Il faut encore ajuster le format, pour avoir un retour du programme plus propre. Mais il semble que la méthode soit eefectivement meilleure pour les textes courts.
 - **Xisco** :
   Documentation sur BERtopic et quelques features (SBERT et LDA), préparation pour un futur nettoyage de texte.
@@ -82,4 +82,4 @@
 ## Mardi 18 Mars
 
 - **Théo** :
-  Implémentation d'une première méthode de clustering sur notre corpus. Prétraitement du texte, vectorisation du texte avec Bert, clustering, affichage. La méthode est encore à travailler, c'est un peu un tas de couleur, on n'y comprend pas encore grand chose, **a retravailler** ![Résultat du programme](./Documentation/cluster.png)
+  Implémentation d'une première méthode de clustering sur notre corpus. Prétraitement du texte, vectorisation du texte avec Bert, clustering, affichage. La méthode est encore à travailler, c'est un peu un tas de couleur, on n'y comprend pas encore grand chose, **a retravailler** ![Résultat du programme](./Documentation/Images/cluster.png)

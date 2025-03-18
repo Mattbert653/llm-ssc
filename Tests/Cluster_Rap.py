@@ -19,7 +19,7 @@ def get_bert_embeddings(texts, model_name='paraphrase-MiniLM-L6-v2'):
     return embeddings
 
 # Réduction de dimension avec UMAP 
-def reduce_dimension(embeddings, n_components=5):
+def reduce_dimension(embeddings, n_components=2):
     umap_embeddings = umap.UMAP(n_components=n_components, metric='cosine').fit_transform(embeddings)
     return umap_embeddings
 
@@ -41,16 +41,20 @@ def analyze_results(df, labels):
         print(df[df["cluster"] == cluster]["text"].sample(3, random_state=42).tolist())
 
 # Visualisation des clusters 
-def plot_clusters(umap_embeddings, labels):
+
+
+def plot_clusters_2D(umap_embeddings, labels):
     plt.figure(figsize=(10, 6))
     scatter = plt.scatter(umap_embeddings[:, 0], umap_embeddings[:, 1], c=labels, cmap="tab10", alpha=0.7)
     plt.colorbar(scatter)
-    plt.title("Visualisation des clusters avec UMAP")
+    plt.title("Clusters des textes en 2D avec UMAP")
+    plt.xlabel("Dimension 1")
+    plt.ylabel("Dimension 2")
     plt.show()
 
 # Exécuter tout le pipeline 
 def main():
-    filename = "/Users/theopalagi/Documents/Telecom/Artishow/llm-ssc/Corpus-texte/Rap.csv"  # Remplace par ton fichier
+    filename = "/Users/theopalagi/Documents/Telecom/Artishow/llm-ssc/Corpus-texte/Rap.csv"  
     df = load_data(filename)
     texts = df["text"].tolist()
 
@@ -65,6 +69,8 @@ def main():
 
     print(" Analyse des résultats...")
     analyze_results(df, labels)
+
+    plot_clusters_2D(umap_embeddings, labels)
 
     print(" Affichage du graphique...")
     plot_clusters(umap_embeddings, labels)

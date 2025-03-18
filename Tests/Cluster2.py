@@ -98,8 +98,8 @@ def main():
     plot_clusters_2D(df)
 
     # Sauvegarder le nouveau fichier avec tags et clusters
-    df.to_csv("Rap_tagged_clusters.csv", index=False)
-    print(" Fichier Rap_tagged_clusters.csv enregistré avec les clusters et les tags.")
+    #df.to_csv("Rap_tagged_clusters.csv", index=False)
+    #print(" Fichier Rap_tagged_clusters.csv enregistré avec les clusters et les tags.")
 
 if __name__ == "__main__":
     main()

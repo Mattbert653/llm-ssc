@@ -6,6 +6,8 @@ import hdbscan
 from sentence_transformers import SentenceTransformer
 from sklearn.feature_extraction.text import TfidfVectorizer
 import plotly.express as px  
+from sklearn.decomposition import PCA
+
 
 # Charger les textes 
 def load_data(filename):
@@ -25,6 +27,12 @@ def get_bert_embeddings(texts, model_name='all-MiniLM-L6-v2'):
 def reduce_dimension(embeddings, n_components=2):
     umap_embeddings = umap.UMAP(n_components=n_components, metric='cosine').fit_transform(embeddings)
     return umap_embeddings
+
+# Réduction de dimension avec ACP
+def reduce_dimension_pca(embeddings, n_components=2):
+    pca = PCA(n_components=n_components)
+    pca_embeddings = pca.fit_transform(embeddings)
+    return pca_embeddings
 
 # Appliquer HDBSCAN
 def apply_hdbscan(umap_embeddings, min_cluster_size=5):
@@ -127,17 +135,23 @@ def main():
     # Vérification
     print(f"Shape des embeddings : {embeddings.shape}")  # Vérifie que la taille est correcte
 
-    # Réduction de dimension avec UMAP
-    print(" Réduction de dimension avec UMAP...")
-    umap_embeddings = reduce_dimension(embeddings)
+    # Réduction de dimension (choisir UMAP ou PCA)
+    use_pca = True  # Changer en False si UMAP
 
+    if use_pca:
+        print(" Réduction de dimension avec ACP...")
+        reduced_embeddings = reduce_dimension_pca(embeddings, n_components=2)
+    else:
+        print(" Réduction de dimension avec UMAP...")
+        reduced_embeddings = reduce_dimension(embeddings)
+    
     # Appliquer HDBSCAN
     print(" Application de HDBSCAN...")
-    labels = apply_hdbscan(umap_embeddings)
+    labels = apply_hdbscan(reduced_embeddings)
 
     # Ajouter les coordonnées UMAP au DataFrame
-    df["umap_x"] = umap_embeddings[:, 0]
-    df["umap_y"] = umap_embeddings[:, 1]
+    df["dim_x"] = reduced_embeddings[:, 0]
+    df["dim_y"] = reduced_embeddings[:, 1]
     df["cluster"] = labels
 
     # Analyser les résultats
@@ -146,7 +160,10 @@ def main():
 
     # Visualiser les clusters avec les tags
     print(" Affichage du graphique interactif avec Plotly...")
-    plot_clusters_2D(df)
+    fig = px.scatter(df, x="dim_x", y="dim_y", color="tag",
+                    title="Visualisation des Clusters avec ACP ou UMAP",
+                    hover_data=["text"])
+    fig.show()
 
     # Sauvegarder le nouveau fichier avec tags et clusters
     #df.to_csv("Rap_tagged_clusters.csv", index=False)

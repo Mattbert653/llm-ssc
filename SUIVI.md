@@ -86,7 +86,7 @@
   **Voir l'image cluster.png dans Images.**
   Amélioration : passage en 2D, l'ancien programme passait les vecteurs en 5D, le résulatt est un peu mieux mais reste à être améliorer.
   **Voir l'image clusterV2.png dans Images**
-  Nouveau programme implémenté, cluster avec des tags générés par **TF-IDF**, les clusters sont détectés avec **HDBSCAN** et pour la visualisation on utilise UMAP. Les tags ont d'abord été créé selon la colonne d'explication du texte. J'ai implémenté une deuxième version avec des groupes de tags, "rue", "amour" etc... Mais il faut une large panoplie de mot pour que cela touche tous les textes.  
+  Nouveau programme implémenté, cluster avec des tags générés par **TF-IDF**, les clusters sont détectés avec **HDBSCAN** et pour la visualisation on utilise **UMAP**. Les tags ont d'abord été créé selon la colonne d'explication du texte. J'ai implémenté une deuxième version avec des groupes de tags, "rue", "amour" etc... Mais il faut une large panoplie de mot pour que cela touche tous les textes.  
   Deuxième test avec la colonne completion du corpus de texte. Je faire un mix des deux approches : Extraire les mots-clés des paroles de rap (text) → Pour capturer le vrai vocabulaire du rap. Utiliser la colonne "completion" pour affiner les tags → Pour catégoriser le contenu.  
   L'affinage a bien marché, chaque texte de rap possède un tag. Il reste un problème, les textes ne sont pas provhes dans le plan **UMAP**. 
     - **BERT** génère des vecteurs de 384 dimensions 

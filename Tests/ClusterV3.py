@@ -19,9 +19,9 @@ tokenizer = RegexpTokenizer(r'\w+')  # pour tokenizer les mots
 # Nettoyage et prétraitement des textes
 def preprocess_text(text):
     text = text.lower()
-    text = re.sub(r'[^a-z\s]', '', text)
-    tokens = tokenizer.tokenize(text)
-    stop_words = set(stopwords.words('english'))
+    text = re.sub(r'[^a-z\s]', '', text) #enlève les caractères spéciaux
+    tokens = tokenizer.tokenize(text) # tokenize les mots
+    stop_words = set(stopwords.words('english')) # enlève les stopwords
     tokens = [word for word in tokens if word not in stop_words and len(word) > 2]
     return ' '.join(tokens)
 

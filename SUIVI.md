@@ -98,7 +98,8 @@
 ## Mardi 25 mars
 
 - **Théo** :
-  Dans un premier temps je me suis un peu documenté sur la méthode de clustering : **HDBSCAN**. J'ai ajouté la lecture de l'article dans documentation.  
-   Ensuite j'ai retravaillé sur mon code de clustering. il y avait un gros problème : **le pré-traitement des textes**. j'ai donc retravaillé sur ce pré-traitement. C'est à dire, enlever les stop-word (mots inutiles à la compréhension globale du texte), les caractères spéciaux, les majuscules... Par ailleurs, la méthode que j'avais implémenté était supervisée, je crééait moi même les tags etc. Là, la méthode est complétement différente. J'ai donc fait un 3-ème programme (ClusterV3.py). Le résultat est beaucoup plus parlant on voit réellement 2 gros clusters et deux autres plus petits.  
+  Dans un premier temps je me suis un peu documenté sur la méthode de clustering : **HDBSCAN**. J'ai ajouté la lecture de l'article dans documentation.
+  Je me suis aussi documenté grace à une [vidéo d'un prof de fac](https://www.youtube.com/watch?v=DanM3sJqkYo&ab_channel=MASTER2SISEDATASCIENCE), à propos de clustering et de la biliothèque PyCaret.
+  Ensuite j'ai retravaillé sur mon code de clustering. il y avait un gros problème : **le pré-traitement des textes**. j'ai donc retravaillé sur ce pré-traitement. C'est à dire, enlever les stop-word (mots inutiles à la compréhension globale du texte), les caractères spéciaux, les majuscules... Par ailleurs, la méthode que j'avais implémenté était supervisée, je crééait moi même les tags etc. Là, la méthode est complétement différente. J'ai donc fait un 3-ème programme (ClusterV3.py). Le résultat est beaucoup plus parlant on voit réellement 2 gros clusters et deux autres plus petits.  
    Pas de recouvrement car le clustering est fait dans le plan factoriel et non d'abord le clustering dans l'esspace vectoriel de dépard. Présence de "bruit" tout autour avec le cluster = -1 :
   ![Résultat du programme](./Documentation/Images/Résultat_ClusterV3.png)

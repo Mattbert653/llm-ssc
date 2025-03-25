@@ -59,3 +59,4 @@ BERT produit un **ensemble de vecteurs** pour chaque token, que l’on peut agr�
 
 Avec ces modèles, **le même mot peut avoir un embedding différent selon son contexte**, contrairement à Word2Vec.  
 
+

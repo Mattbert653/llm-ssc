@@ -98,7 +98,7 @@ def plot_clusters(df):
 
 # Pipeline principal
 def main():
-    filename = "/Users/theopalagi/Documents/Telecom/Artishow/llm-ssc/Corpus-texte/Rap.csv"
+    filename = "../Corpus-texte/Rap.csv"
     text_column = "text"  # à modifier si le nom de la colonne change (ex: 'lyrics')
     df = load_data(filename, text_column)
 

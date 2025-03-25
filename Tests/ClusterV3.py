@@ -37,7 +37,7 @@ def load_data(filename, text_column="text"):
     return df
 
 # Embeddings BERT
-def get_bert_embeddings(texts, model_name='all-MiniLM-L6-v2'):
+def get_bert_embeddings(texts, model_name='all-MiniLM-L6-v2'): 
     model = SentenceTransformer(model_name)
     embeddings = model.encode(texts, show_progress_bar=True)
     return embeddings

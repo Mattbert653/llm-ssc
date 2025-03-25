@@ -45,6 +45,7 @@
 
 - **Théo** :  
   [Copie du git de nos encadrants](https://github.com/emilienschultz/activetigger/blob/main/README.md) Le projet ActiveTigger est consutruit sur une architecture client/serveur :
+
   - Serveur (API) : Le serveur est développé avec FastAPI
   - Client (Frontend) : Le client est une application web développée avec React.  
      J'ai dans un premier temps installer l'API python, créée un environnement virtuel (python 3.11) lancé le serveur... Ensuite j'ai installé le frontend React.  
@@ -82,16 +83,20 @@
 ## Mardi 18 Mars
 
 - **Théo** :
-  Implémentation d'une première méthode de clustering sur notre corpus. Prétraitement du texte, vectorisation du texte avec Bert, clustering, affichage. La méthode est encore à travailler, c'est un peu un tas de couleur, on n'y comprend pas encore grand chose, **a retravailler**   
+  Implémentation d'une première méthode de clustering sur notre corpus. Prétraitement du texte, vectorisation du texte avec Bert, clustering, affichage. La méthode est encore à travailler, c'est un peu un tas de couleur, on n'y comprend pas encore grand chose, **a retravailler**  
   **Voir l'image cluster.png dans Images.**
   Amélioration : passage en 2D, l'ancien programme passait les vecteurs en 5D, le résulatt est un peu mieux mais reste à être améliorer.
   **Voir l'image clusterV2.png dans Images**
   Nouveau programme implémenté, cluster avec des tags générés par **TF-IDF**, les clusters sont détectés avec **HDBSCAN** et pour la visualisation on utilise **UMAP**. Les tags ont d'abord été créé selon la colonne d'explication du texte. J'ai implémenté une deuxième version avec des groupes de tags, "rue", "amour" etc... Mais il faut une large panoplie de mot pour que cela touche tous les textes.  
   Deuxième test avec la colonne completion du corpus de texte. Je faire un mix des deux approches : Extraire les mots-clés des paroles de rap (text) → Pour capturer le vrai vocabulaire du rap. Utiliser la colonne "completion" pour affiner les tags → Pour catégoriser le contenu.  
-  L'affinage a bien marché, chaque texte de rap possède un tag. Il reste un problème, les textes ne sont pas provhes dans le plan **UMAP**. 
-    - **BERT** génère des vecteurs de 384 dimensions 
-    - Réduction à 2 dimension -> perte d'information
-    - Deux textes proches en dimension 384 peuvent ne plus l’être en 2D
-  Je vais essayer de passe en 5 dimensions puis afficher en 2D.
-    
+  L'affinage a bien marché, chaque texte de rap possède un tag. Il reste un problème, les textes ne sont pas provhes dans le plan **UMAP**.
+  - **BERT** génère des vecteurs de 384 dimensions
+  - Réduction à 2 dimension -> perte d'information
+  - Deux textes proches en dimension 384 peuvent ne plus l’être en 2D
+    Je vais essayer de passe en 5 dimensions puis afficher en 2D.
 
+## Mardi 25 mars
+
+- **Théo** :
+  Dans un premier temps je me suis un peu documenté sur la méthode de clustering : **HDBSCAN**. J'ai ajouté la lecture de l'article dans documentation.  
+   Ensuite j'ai retravaillé sur mon code de clustering. il y avait un gros problème : **le pré-traitement des textes**. j'ai donc retravaillé sur ce pré-traitement. C'est à dire, enlever les stop-word (mots inutiles à la compréhension globale du texte), les caractères spéciaux, les majuscules... Par ailleurs, la méthode que j'avais implémenté était supervisée, je crééait moi même les tags etc. Là, la méthode est complétement différente. J'ai donc fait un 3-ème programme (ClusterV3.py). Le résultat est beaucoup plus parlant on voit réellement 3 clusters.

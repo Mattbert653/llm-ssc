@@ -27,60 +27,60 @@ def preprocess_text(text):
 
 # Chargement des données avec choix de la colonne de texte
 def load_data(filename, text_column="text"):
-    df = pd.read_csv(filename)
-    if text_column not in df.columns:
-        raise ValueError(f"Colonne '{text_column}' introuvable dans les colonnes suivantes : {list(df.columns)}")
-    df = df.dropna(subset=[text_column])
-    df[text_column] = df[text_column].astype(str)
+    df = pd.read_csv(filename) # charger le fichier CSV
+    if text_column not in df.columns: # vérifier si la colonne existe
+        raise ValueError(f"Colonne '{text_column}' introuvable dans les colonnes suivantes : {list(df.columns)}") 
+    df = df.dropna(subset=[text_column]) # supprimer les lignes où la colonne texte est NaN
+    df[text_column] = df[text_column].astype(str) # convertir la colonne en str
     df["text"] = df[text_column]  # normalisation du nom de colonne
-    df["clean_text"] = df["text"].apply(preprocess_text)
+    df["clean_text"] = df["text"].apply(preprocess_text) # nettoyage des textes
     return df
 
 # Embeddings BERT
-def get_bert_embeddings(texts, model_name='all-MiniLM-L6-v2'): 
-    model = SentenceTransformer(model_name)
-    embeddings = model.encode(texts, show_progress_bar=True)
+def get_bert_embeddings(texts, model_name='all-MiniLM-L6-v2'):  
+    model = SentenceTransformer(model_name) 
+    embeddings = model.encode(texts, show_progress_bar=True) 
     return embeddings
 
 # Réduction de dimension
 
 def reduce_dimension(embeddings, method="pca"):
     if method == "pca":
-        pca = PCA(n_components=2)
-        return pca.fit_transform(embeddings)
+        pca = PCA(n_components=2) # réduction de dimension avec PCA
+        return pca.fit_transform(embeddings) 
     elif method == "umap":
         return umap.UMAP(n_components=2, metric='cosine').fit_transform(embeddings)
 
 # Clustering avec HDBSCAN
 def apply_hdbscan(embeddings, min_cluster_size=5):
-    clusterer = hdbscan.HDBSCAN(min_cluster_size=min_cluster_size, metric='euclidean', cluster_selection_method='eom')
-    return clusterer.fit_predict(embeddings)
+    clusterer = hdbscan.HDBSCAN(min_cluster_size=min_cluster_size, metric='euclidean', cluster_selection_method='eom') 
+    return clusterer.fit_predict(embeddings) 
 
 # Extraction de mots-clés dominants par cluster
 def extract_cluster_keywords(df, n_keywords=10):
     cluster_keywords = {}
-    for cluster in sorted(df['cluster'].unique()):
-        if cluster == -1:
+    for cluster in sorted(df['cluster'].unique()): 
+        if cluster == -1: # ignorer les valeurs -1
             continue
-        texts = df[df['cluster'] == cluster]['clean_text']
-        vectorizer = TfidfVectorizer(max_features=1000, stop_words='english')
-        X = vectorizer.fit_transform(texts)
-        scores = np.asarray(X.mean(axis=0)).flatten()
-        top_indices = scores.argsort()[-n_keywords:][::-1]
-        keywords = [vectorizer.get_feature_names_out()[i] for i in top_indices]
-        cluster_keywords[cluster] = keywords
+        texts = df[df['cluster'] == cluster]['clean_text'] # extraire les textes du cluster
+        vectorizer = TfidfVectorizer(max_features=1000, stop_words='english') # vectorisation des textes
+        X = vectorizer.fit_transform(texts) 
+        scores = np.asarray(X.mean(axis=0)).flatten() # moyenne des scores TF-IDF
+        top_indices = scores.argsort()[-n_keywords:][::-1] # indices des top mots-clés
+        keywords = [vectorizer.get_feature_names_out()[i] for i in top_indices] 
+        cluster_keywords[cluster] = keywords # stocker les mots-clés
     return cluster_keywords
 
 # Analyse des résultats
 def analyze_results(df, labels):
-    df["cluster"] = labels
-    num_clusters = len(set(labels)) - (1 if -1 in labels else 0)
-    print(f"Nombre de clusters trouvés : {num_clusters}")
-    print(df["cluster"].value_counts())
+    df["cluster"] = labels # assigner les labels aux clusters
+    num_clusters = len(set(labels)) - (1 if -1 in labels else 0) # nombre de clusters
+    print(f"Nombre de clusters trouvés : {num_clusters}") # afficher le nombre de clusters
+    print(df["cluster"].value_counts()) # afficher le nombre de textes par cluster
 
     for cluster in range(num_clusters):
-        print(f"\n🔹 Cluster {cluster} :")
-        cluster_texts = df[df["cluster"] == cluster][["text"]]
+        print(f"\n🔹 Cluster {cluster} :") 
+        cluster_texts = df[df["cluster"] == cluster][["text"]] 
         n = min(3, len(cluster_texts))
         if n > 0:
             print(cluster_texts.sample(n, random_state=42))
@@ -91,8 +91,8 @@ def analyze_results(df, labels):
 # Visualisation Plotly
 
 def plot_clusters(df):
-    fig = px.scatter(df, x="x", y="y", color=df["cluster"].astype(str),
-                     title="Visualisation des Clusters (PCA ou UMAP)",
+    fig = px.scatter(df, x="x", y="y", color=df["cluster"].astype(str), 
+                     title="Visualisation des Clusters via PCA", 
                      hover_data=["text"])
     fig.show()
 

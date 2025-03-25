@@ -1,13 +1,29 @@
 import pandas as pd
 import numpy as np
-import matplotlib.pyplot as plt
-import umap
+import re
+import nltk
 import hdbscan
+import umap
+import matplotlib.pyplot as plt
+from nltk.corpus import stopwords
+from nltk.tokenize import word_tokenize
 from sentence_transformers import SentenceTransformer
-from sklearn.feature_extraction.text import TfidfVectorizer
-import plotly.express as px  
 from sklearn.decomposition import PCA
+from sklearn.feature_extraction.text import TfidfVectorizer
+import plotly.express as px
+nltk.download('punkt')
+nltk.download('stopwords')
+from nltk.tokenize import RegexpTokenizer
+tokenizer = RegexpTokenizer(r'\w+') 
 
+# Nettoyage et prétraitement des textes
+def preprocess_text(text):
+    text = text.lower()
+    text = re.sub(r'[^a-z\s]', '', text) #enlève les caractères spéciaux 
+    tokens = tokenizer.tokenize(text) # tokenize les mots
+    stop_words = set(stopwords.words('english')) # enlève les stopwords
+    tokens = [word for word in tokens if word not in stop_words and len(word) > 2]
+    return ' '.join(tokens)
 
 # Charger les textes 
 def load_data(filename):

@@ -16,8 +16,9 @@ nltk.download('stopwords')
 from nltk.tokenize import RegexpTokenizer
 tokenizer = RegexpTokenizer(r'\w+')  # pour tokenizer les mots
 
+
 # Nettoyage et prétraitement des textes
-def preprocess_text(text):
+def pretrait_text(text):
     text = text.lower()
     text = re.sub(r'[^a-z\s]', '', text) #enlève les caractères spéciaux
     tokens = tokenizer.tokenize(text) # tokenize les mots
@@ -33,11 +34,11 @@ def load_data(filename, text_column="text"):
     df = df.dropna(subset=[text_column]) # supprimer les lignes où la colonne texte est NaN
     df[text_column] = df[text_column].astype(str) # convertir la colonne en str
     df["text"] = df[text_column]  # normalisation du nom de colonne
-    df["clean_text"] = df["text"].apply(preprocess_text) # nettoyage des textes
+    df["clean_text"] = df["text"].apply(pretrait_text) # nettoyage des textes
     return df
 
 # Embeddings BERT
-def get_bert_embeddings(texts, model_name='all-MiniLM-L6-v2'):  
+def embeddings_text(texts, model_name='all-MiniLM-L6-v2'):  
     model = SentenceTransformer(model_name) 
     embeddings = model.encode(texts, show_progress_bar=True) 
     return embeddings
@@ -52,12 +53,12 @@ def reduce_dimension(embeddings, method="pca"):
         return umap.UMAP(n_components=2, metric='cosine').fit_transform(embeddings)
 
 # Clustering avec HDBSCAN
-def apply_hdbscan(embeddings, min_cluster_size=5):
+def hdbscan_clustering(embeddings, min_cluster_size=5):
     clusterer = hdbscan.HDBSCAN(min_cluster_size=min_cluster_size, metric='euclidean', cluster_selection_method='eom') 
     return clusterer.fit_predict(embeddings) 
 
 # Extraction de mots-clés dominants par cluster
-def extract_cluster_keywords(df, n_keywords=10):
+def cluster_keywords(df, n_keywords=10):
     cluster_keywords = {}
     for cluster in sorted(df['cluster'].unique()): 
         if cluster == -1: # ignorer les valeurs -1
@@ -72,7 +73,7 @@ def extract_cluster_keywords(df, n_keywords=10):
     return cluster_keywords
 
 # Analyse des résultats
-def analyze_results(df, labels):
+def analyse_result(df, labels):
     df["cluster"] = labels # assigner les labels aux clusters
     num_clusters = len(set(labels)) - (1 if -1 in labels else 0) # nombre de clusters
     print(f"Nombre de clusters trouvés : {num_clusters}") # afficher le nombre de clusters
@@ -90,7 +91,7 @@ def analyze_results(df, labels):
 
 # Visualisation Plotly
 
-def plot_clusters(df):
+def affichage_clusters(df):
     fig = px.scatter(df, x="x", y="y", color=df["cluster"].astype(str), 
                      title="Visualisation des Clusters via PCA", 
                      hover_data=["text"])
@@ -103,23 +104,23 @@ def main():
     df = load_data(filename, text_column)
 
     print("Génération des embeddings BERT...")
-    embeddings = get_bert_embeddings(df["clean_text"].tolist())
+    embeddings = embeddings_text(df["clean_text"].tolist())
 
     print("Réduction de dimension...")
     reduced = reduce_dimension(embeddings, method="pca")
     df["x"], df["y"] = reduced[:, 0], reduced[:, 1]
 
     print("Application de HDBSCAN...")
-    df["cluster"] = apply_hdbscan(reduced)
+    df["cluster"] = hdbscan_clustering(reduced)
 
     print("Analyse des résultats...")
-    analyze_results(df, df["cluster"])
+    analyse_result(df, df["cluster"])
 
     print("Visualisation des clusters...")
-    plot_clusters(df)
+    affichage_clusters(df)
 
     print("Mots-clés dominants par cluster :")
-    keywords = extract_cluster_keywords(df)
+    keywords = cluster_keywords(df)
     for cluster, words in keywords.items():
         print(f"Cluster {cluster} : {', '.join(words)}")
 

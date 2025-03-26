@@ -115,12 +115,11 @@
 
 | text                            | clean_text                | x     | y     | cluster |
 |---------------------------------|---------------------------|-------|-------|---------|
-| I love rap music!              | love rap music            | 1.32  | -0.45 | 0       |
-| Money, power, respect          | money power respect       | 0.12  | -0.89 | 1       |
-| Yeah yeah yeah                 | yeah yeah yeah            | 2.31  | 0.43  | -1      |
-| Street life and gangsta vibes | street life gangsta vibes | -0.75 | 1.23  | 0       |  
-  
+| Oh, yeah, Oh, yeah Oh, yeah Oh, wooh!             | yeah yeah yeah wooh            | -0.18  | -0.49  | -1      |
+| Ooh-oh, tap in to the frequency, light Ooh-oh, tap in to the frequency, light | oohoh tap frequency light oohoh tap frequency light | -0.28 | 0.03  |3       |
+| 90 ContributorsAll Day Long Lyrics Yup And we back (Igh) Na-na-na (Igh)| contributorsall day long lyrics yup back igh nanana igh          | -0.16  |  -0.56 | 0      |  
 
+Pour cela j'ai juste ajouté une fonction à ma pipeline pour choisir une ligne pour chaque cluster dasn ma `dataframe`.
 J'ai essayé avec le modèle `all-MiniLM-L12-v2` de vectoriser les textes plutôt que `all-MiniLM-L6-v2`, le résultat n'est pas bon du tout. Pourquoi ? Je pense que c'est parce qu'on double la dimension, [selon la page web que j'ai trouvé ](https://www.sbert.net/docs/sentence_transformer/pretrained_models.html) il y 12 couches de traitement des données pour `all-MiniLM-L12-v2`  tandis qu'il y en a que 6 pour `all-MiniLM-L6-v2`. La dimension des vecteurs est donc doublé ce qui fait que la réduction de dimension est beaucoup plus brutal. Il y aussi sûrement plus de sensibilité au bruit. 
 
 

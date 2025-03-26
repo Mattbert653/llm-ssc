@@ -1,10 +1,10 @@
 import pandas as pd
 import numpy as np
-import re
+import re # pour le netooyage de texte 
 import nltk
 import hdbscan
 import umap
-import matplotlib.pyplot as plt
+#import matplotlib.pyplot as plt
 from nltk.corpus import stopwords
 from nltk.tokenize import word_tokenize
 from sentence_transformers import SentenceTransformer
@@ -100,7 +100,7 @@ def affichage_clusters(df):
 # Pipeline principal
 def main():
     filename = "../Corpus-texte/Rap.csv"
-    text_column = "text"  # à modifier si le nom de la colonne change (ex: 'lyrics')
+    text_column = "text"  
     df = load_data(filename, text_column)
 
     print("Génération des embeddings BERT...")

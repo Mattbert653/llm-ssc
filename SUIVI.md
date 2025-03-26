@@ -121,7 +121,7 @@
 | Street life and gangsta vibes | street life gangsta vibes | -0.75 | 1.23  | 0       |  
   
 
-J'ai essayé avec le modèle `all-MiniLM-L12-v2` de vectoriser les textes plutôt que `all-MiniLM-L6-v2`, le résultat n'est pas bon du tout. Pourquoi ? Je pense que c'est parce qu'on double la dimension, [selon la page web que j'ai trouvé ](https://www.sbert.net/docs/sentence_transformer/pretrained_models.html) il y 12 couches pour `all-MiniLM-L12-v2`  tandis qu'il y en a que 6 pour `all-MiniLM-L6-v2`. La dimension des vecteurs est donc doublé ce qui fait que la réduction de dimension est beaucoup plus brutal. Il y aussi sûrement plus de sensibilité au bruit. 
+J'ai essayé avec le modèle `all-MiniLM-L12-v2` de vectoriser les textes plutôt que `all-MiniLM-L6-v2`, le résultat n'est pas bon du tout. Pourquoi ? Je pense que c'est parce qu'on double la dimension, [selon la page web que j'ai trouvé ](https://www.sbert.net/docs/sentence_transformer/pretrained_models.html) il y 12 couches de traitement des données pour `all-MiniLM-L12-v2`  tandis qu'il y en a que 6 pour `all-MiniLM-L6-v2`. La dimension des vecteurs est donc doublé ce qui fait que la réduction de dimension est beaucoup plus brutal. Il y aussi sûrement plus de sensibilité au bruit. 
 
 
 

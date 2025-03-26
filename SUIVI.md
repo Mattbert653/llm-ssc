@@ -118,6 +118,8 @@
 | I love rap music!              | love rap music            | 1.32  | -0.45 | 0       |
 | Money, power, respect          | money power respect       | 0.12  | -0.89 | 1       |
 | Yeah yeah yeah                 | yeah yeah yeah            | 2.31  | 0.43  | -1      |
-| Street life and gangsta vibes | street life gangsta vibes | -0.75 | 1.23  | 0       |
+| Street life and gangsta vibes | street life gangsta vibes | -0.75 | 1.23  | 0       |  
+J'ai essayé avec le modèle **all-MiniLM-L12-v2** de vectoriser les textes plutôt que **all-MiniLM-L6-v2**, le résultat n'est pas bon du tout. Pourquoi ? Je pense que c'est parce qu'on double la dimension, selon la page web que j'ai trouvé, il y 12 couches pour le second tandis qu'il y en a que 6 pour l'autre. La dimension des vecteurs est donc doublé ce qui fait que la réduction de dimension est beaucoup plus brutal. Il y aussi sûrement plus de sensibilité au bruit. 
+
 
 

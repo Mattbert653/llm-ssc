@@ -11,8 +11,8 @@ from sentence_transformers import SentenceTransformer
 from sklearn.decomposition import PCA
 from sklearn.feature_extraction.text import TfidfVectorizer
 import plotly.express as px
-nltk.download('punkt')
-nltk.download('stopwords')
+#nltk.download('punkt')
+#nltk.download('stopwords')
 from nltk.tokenize import RegexpTokenizer
 tokenizer = RegexpTokenizer(r'\w+')  # pour tokenizer les mots
 
@@ -90,11 +90,23 @@ def analyse_result(df, labels):
 
 
 # Visualisation Plotly
-
 def affichage_clusters(df):
-    fig = px.scatter(df, x="x", y="y", color=df["cluster"].astype(str), 
+    fig = px.scatter(df, x="x", y="y", color=df["cluster"].astype(str), # on enlève le cluster -1 qui est le bruit selon HDBSCAN
                      title="Visualisation des Clusters via PCA", 
                      hover_data=["text"])
+    fig.show()
+
+def affichage_clusters_sans_bruit(df):
+    filtered_df = df[df["cluster"] != -1]  # on enlève le cluster -1 qui est le bruit selon HDBSCAN
+
+    fig = px.scatter(
+        filtered_df,
+        x="x",
+        y="y",
+        color=filtered_df["cluster"].astype(str),
+        title="Visualisation des Clusters (HDBSCAN sans bruit)",
+        hover_data=["text"]
+    )
     fig.show()
 
 # Pipeline principal

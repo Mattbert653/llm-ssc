@@ -110,4 +110,14 @@
 ## Mercredi 26 Mars
 
 - **Théo** :  
-  Ajout d'un notebook, bien commenté pour le programme, en vue d'une réunion demain avec nos encadrants que j'ai demandé, afin qu'ils puissent nous en dire plus sur le programme. Ce sera notre format de rendu pour l'évaluation intermédiaire.
+  Ajout d'un notebook, bien commenté pour le programme, en vue d'une réunion demain avec nos encadrants que j'ai demandé, afin qu'ils puissent nous en dire plus sur le programme. Ce sera notre format de rendu pour l'évaluation intermédiaire.  
+  J'ai aussi ajouté quelques modifications à la pipeline pour créer une fonction qui n'affiche pas les cluster = -1 car inintéressant. Pour donner un ordre d'idée de ce que nos `dataframe`représente et pourquoi cluster = -1 ne nous intéresse pas :  
+
+| text                            | clean_text                | x     | y     | cluster |
+|---------------------------------|---------------------------|-------|-------|---------|
+| I love rap music!              | love rap music            | 1.32  | -0.45 | 0       |
+| Money, power, respect          | money power respect       | 0.12  | -0.89 | 1       |
+| Yeah yeah yeah                 | yeah yeah yeah            | 2.31  | 0.43  | -1      |
+| Street life and gangsta vibes | street life gangsta vibes | -0.75 | 1.23  | 0       |
+
+

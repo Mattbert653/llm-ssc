@@ -109,6 +109,29 @@ def affichage_clusters_sans_bruit(df):
     )
     fig.show()
 
+# Affiche 3 lignes du dataframe pour chaque cluster
+def afficher_exemples_clusters(df, max_length=100, include_noise=True):
+    clusters = sorted(df["cluster"].unique())
+    print("\nExemples de textes courts par cluster :")
+    print("-" * 60)
+
+    for cluster in clusters:
+        if not include_noise and cluster == -1:
+            continue
+        subset = df[df["cluster"] == cluster]
+        subset = subset[subset["text"].str.len() <= max_length]
+
+        if not subset.empty:
+            exemple = subset.sample(1, random_state=42).iloc[0]
+            print(f"Cluster {cluster}")
+            print(f"Texte original : {exemple['text']}")
+            print(f"Texte nettoyé  : {exemple['clean_text']}")
+            print(f"Coordonnées   : x = {exemple['x']:.2f}, y = {exemple['y']:.2f}")
+            print("-" * 60)
+        else:
+            print(f"Cluster {cluster} : Aucun texte court disponible.")
+
+
 # Pipeline principal
 def main():
     filename = "../Corpus-texte/Rap.csv"
@@ -135,6 +158,8 @@ def main():
     keywords = cluster_keywords(df)
     for cluster, words in keywords.items():
         print(f"Cluster {cluster} : {', '.join(words)}")
+    afficher_exemples_clusters(df)
+
 
 if __name__ == "__main__":
     main()

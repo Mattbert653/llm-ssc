@@ -111,16 +111,13 @@
 
 - **Théo** :  
   Ajout d'un notebook, bien commenté pour le programme, en vue d'une réunion demain avec nos encadrants que j'ai demandé, afin qu'ils puissent nous en dire plus sur le programme. Ce sera notre format de rendu pour l'évaluation intermédiaire.  
-  J'ai aussi ajouté quelques modifications à la pipeline pour créer une fonction qui n'affiche pas les cluster = -1 car inintéressant. Pour donner un ordre d'idée de ce que nos `dataframe`représente et pourquoi cluster = -1 ne nous intéresse pas :  
+  J'ai aussi ajouté quelques modifications à la pipeline pour créer une fonction qui n'affiche pas les cluster = -1 car inintéressant. Pour donner un ordre d'idée de ce que nos `dataframe`représente et pourquoi cluster = -1 ne nous intéresse pas :
 
-| text                            | clean_text                | x     | y     | cluster |
-|---------------------------------|---------------------------|-------|-------|---------|
-| Oh, yeah, Oh, yeah Oh, yeah Oh, wooh!             | yeah yeah yeah wooh            | -0.18  | -0.49  | -1      |
-| Ooh-oh, tap in to the frequency, light Ooh-oh, tap in to the frequency, light | oohoh tap frequency light oohoh tap frequency light | -0.28 | 0.03  |3       |
-| 90 ContributorsAll Day Long Lyrics Yup And we back (Igh) Na-na-na (Igh)| contributorsall day long lyrics yup back igh nanana igh          | -0.16  |  -0.56 | 0      |  
+| text                                                                          | clean_text                                              | x     | y     | cluster |
+| ----------------------------------------------------------------------------- | ------------------------------------------------------- | ----- | ----- | ------- |
+| Oh, yeah, Oh, yeah Oh, yeah Oh, wooh!                                         | yeah yeah yeah wooh                                     | -0.18 | -0.49 | -1      |
+| Ooh-oh, tap in to the frequency, light Ooh-oh, tap in to the frequency, light | oohoh tap frequency light oohoh tap frequency light     | -0.28 | 0.03  | 3       |
+| 90 ContributorsAll Day Long Lyrics Yup And we back (Igh) Na-na-na (Igh)       | contributorsall day long lyrics yup back igh nanana igh | -0.16 | -0.56 | 0       |
 
-Pour cela j'ai juste ajouté une fonction à ma pipeline pour choisir une ligne pour chaque cluster dasn ma `dataframe`.
-J'ai essayé avec le modèle `all-MiniLM-L12-v2` de vectoriser les textes plutôt que `all-MiniLM-L6-v2`, le résultat n'est pas bon du tout. Pourquoi ? Je pense que c'est parce qu'on double la dimension, [selon la page web que j'ai trouvé ](https://www.sbert.net/docs/sentence_transformer/pretrained_models.html) il y 12 couches de traitement des données pour `all-MiniLM-L12-v2`  tandis qu'il y en a que 6 pour `all-MiniLM-L6-v2`. La dimension des vecteurs est donc doublé ce qui fait que la réduction de dimension est beaucoup plus brutal. Il y aussi sûrement plus de sensibilité au bruit. 
-
-
-
+  Pour cela j'ai juste ajouté une fonction à ma pipeline pour choisir une ligne pour chaque cluster dasn ma `dataframe`.
+  J'ai essayé avec le modèle `all-MiniLM-L12-v2` de vectoriser les textes plutôt que `all-MiniLM-L6-v2`, le résultat n'est pas bon du tout. Pourquoi ? Je pense que c'est parce qu'on double la dimension, [selon la page web que j'ai trouvé ](https://www.sbert.net/docs/sentence_transformer/pretrained_models.html) il y 12 couches de traitement des données pour `all-MiniLM-L12-v2` tandis qu'il y en a que 6 pour `all-MiniLM-L6-v2`. La dimension des vecteurs est donc doublé ce qui fait que la réduction de dimension est beaucoup plus brutal. Il y aussi sûrement plus de sensibilité au bruit.

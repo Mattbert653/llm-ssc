@@ -7,12 +7,12 @@
 HDBSCAN fonctionne en construisant une hiérarchie de clusters basée sur la densité des points. Les étapes principales sont :
 
 1. **Construction du graphe des k-plus proches voisins** : Pour chaque point, on identifie ses k-plus proches voisins afin de capturer la structure locale des données.
-```latex 
-2. **Calcul de la distance mutualisée** : La distance mutualisée entre deux points \( x_i \) et \( x_j \) est définie comme :
 
-   \[
-   \text{dist}\_{\text{mutualisée}}(x_i, x_j) = \max(\text{core}(x_i), \text{core}(x_j), \text{dist}(x_i, x_j))
-   \]
+2. **Calcul de la distance mutualisée** : La distance mutualisée entre deux points  $x_i $ et $x_j$ est définie comme :
+
+   
+   $$\text{dist}\_{\text{mutualisée}}(x_i, x_j) = \max(\text{core}(x_i), \text{core}(x_j), \text{dist}(x_i, x_j))$$
+   
 
    où \( \text{core}(x) \) est la distance au k-ème plus proche voisin de \( x \), et \( \text{dist}(x_i, x_j) \) est la distance euclidienne entre \( x_i \) et \( x_j \).
 

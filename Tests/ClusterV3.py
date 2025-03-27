@@ -72,7 +72,7 @@ def cluster_keywords(df, n_keywords=10):
             continue
         texts = df[df['cluster'] == cluster]['clean_text'] # extraire les textes du cluster
         vectorizer = TfidfVectorizer(max_features=1000, stop_words='english') # vectorisation des textes
-        X = vectorizer.fit_transform(texts) 
+        X = vectorizer.fit_transform(texts) # transformer les textes en vecteurs TF-IDF
         scores = np.asarray(X.mean(axis=0)).flatten() # moyenne des scores TF-IDF
         top_indices = scores.argsort()[-n_keywords:][::-1] # indices des top mots-clés
         keywords = [vectorizer.get_feature_names_out()[i] for i in top_indices] 
@@ -125,7 +125,7 @@ def affichage_clusters_sans_bruit(df):
     fig.show()
 
 # Affiche 3 lignes du dataframe pour chaque cluster
-def afficher_exemples_clusters(df, max_length=100, include_noise=True):
+def afficher_exemples_clusters(df, max_length=150, include_noise=True):
     clusters = sorted(df["cluster"].unique())
     print("\nExemples de textes courts par cluster :")
     print("-" * 60)
@@ -168,6 +168,8 @@ def main():
 
     print("Visualisation des clusters...")
     affichage_clusters(df)
+
+    #restard 3d
     reduced = reduce_dimension_3D(embeddings)
     df["x"], df["y"], df["z"] = reduced[:, 0], reduced[:, 1], reduced[:, 2]
     affichage_clusters_3d(df)

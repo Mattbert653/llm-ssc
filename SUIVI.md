@@ -125,3 +125,10 @@
 
 - **Théo** :  
   Aujourd'hui j'ai seulement terminé ce que j'avais commencé à faire : essayer de visualiser les cluster en 3D pour regarder ce que ça fait, savoir s'il y a moins de bruit etc ... (ajout d'une fonction `affichage_clusters_3d` et `reduce_dimension_3D`qui est en fait la même que `reduce_dimension` mais avec un parmamètre différent)
+
+- **Groupe** : Réunion à l'ENSAE avec les encadrants  
+  Plusieurs points à prendre en considération :
+  1. Déjà, notre pipeline est bonne, modulo quelques améliorations que l'on expliquera juste en dessous. Nous avons en faite fait en plusieurs fonction que fait `BERTopic`, [voir les briques sur cette doncumentation](https://maartengr.github.io/BERTopic/getting_started/tips_and_tricks/tips_and_tricks.html), dans sa propre pipeline. Mais c'est bien, cela nous permet de comprendre ce que l'on fait aux textes, pas seulement d'appliquer une bibliothèque, et faire subir un enchainement de traitement sans rien comprendre.
+  2. Concernant le code : il y a 2-3 points à revoir. Déjà,le pré-traitement des textes. Le modèle `all-MiniLM-L6-v2` est entrainé sur des textes qui ne sont pas traités, car il a besoin du contexte. On va donc reprendre ce point. De plus, la réduction de dimension est trop brutal, avant le clustering fait par `HDBSCAN`. On va d'abord passer à une dimension de 6 à 9 (avec plusieurs test pour voir celle optimale). Puis avec ces clusters, faire le pré-traitement et récupérer les mots clé pour avoir le thème du cluster. Puis enfin pour l'affichage, on repasse à 2 et 3 dimension pour que l'on puisse l'afficher sur la page.
+  3. Pour la suite, on va essayer d'implémenter une fonction avec uniquement la bibliothèque `BERTopic` pour faire tout ce que l'on fait mais juste avec des paramètre à changer. On va utiliser la source plus haut pour comprendre mieux comment cela marche. On pourra alors comparer les 2 méthodes.
+  4. Finalement, par la suite (c'est prévisionnel) il faudrait pouvoir l'implémenter dans le backend de leur site web **ActiveTigger** et aussi faire le fronted de notre page.

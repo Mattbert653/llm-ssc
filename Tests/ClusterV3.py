@@ -19,7 +19,7 @@ tokenizer = RegexpTokenizer(r'\w+')  # pour tokenizer les mots
 
 # Nettoyage et prétraitement des textes
 def pretrait_text(text):
-    text = text.lower()
+    text = text.lower() # convertir en minuscules
     text = re.sub(r'[^a-z\s]', '', text) #enlève les caractères spéciaux
     tokens = tokenizer.tokenize(text) # tokenize les mots
     stop_words = set(stopwords.words('english')) # enlève les stopwords
@@ -51,6 +51,13 @@ def reduce_dimension(embeddings, method="pca"):
         return pca.fit_transform(embeddings) 
     elif method == "umap":
         return umap.UMAP(n_components=2, metric='cosine').fit_transform(embeddings)
+    
+def reduce_dimension_3D(embeddings, method="pca"):
+    if method == "pca":
+        pca = PCA(n_components=3) # réduction de dimension avec PCA
+        return pca.fit_transform(embeddings) 
+    elif method == "umap":
+        return umap.UMAP(n_components=3, metric='cosine').fit_transform(embeddings)
 
 # Clustering avec HDBSCAN
 def hdbscan_clustering(embeddings, min_cluster_size=5):
@@ -91,10 +98,18 @@ def analyse_result(df, labels):
 
 # Visualisation Plotly
 def affichage_clusters(df):
-    fig = px.scatter(df, x="x", y="y", color=df["cluster"].astype(str), # on enlève le cluster -1 qui est le bruit selon HDBSCAN
+    fig = px.scatter(df, x="x", y="y", color=df["cluster"].astype(str),
                      title="Visualisation des Clusters via PCA", 
                      hover_data=["text"])
     fig.show()
+
+def affichage_clusters_3d(df):
+    fig = px.scatter_3d(
+        df,x="x",y="y",z="z",color=df["cluster"].astype(str),
+        title="Visualisation 3D des clusters",
+        hover_data=["text"])
+    fig.show()
+
 
 def affichage_clusters_sans_bruit(df):
     filtered_df = df[df["cluster"] != -1]  # on enlève le cluster -1 qui est le bruit selon HDBSCAN
@@ -153,6 +168,9 @@ def main():
 
     print("Visualisation des clusters...")
     affichage_clusters(df)
+    reduced = reduce_dimension_3D(embeddings)
+    df["x"], df["y"], df["z"] = reduced[:, 0], reduced[:, 1], reduced[:, 2]
+    affichage_clusters_3d(df)
 
     print("Mots-clés dominants par cluster :")
     keywords = cluster_keywords(df)

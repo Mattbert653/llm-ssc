@@ -107,7 +107,7 @@
 - **Matthieu**
   Aujourd'hui j'ai essayé de créer un code python pour récupérer des tweets avec un thème donné et ainsi créer un corpus de tweet. J'ai commencé par essayer des scraper les tweets sans API avec snscrape. J'ai eu beaucoup de problèmes lié à MacOS et j'ai passé beaucoup de temps à essayé de régler de erreurs un peu incompréhensible. J'ai aussi essayé de le montrer à ChatGPT mais lui non plus ne m'a pas aidé. J'ai alors pris une API tweeter gratuite et j'ai changé mon code. J'avais d'abord fixé un trop grand de tweet donc je me suis fait ban 15 minutes. Ensuite je suis passé à 100 tweets et ça a fini par marché. Le tout est rassemblé dans un ficher CSV. Le fichier python s'appelle Récupération_tweets.
 
-## Mercredi 26 Mars
+## Mercredi 26 mars
 
 - **Théo** :  
   Ajout d'un notebook, bien commenté pour le programme, en vue d'une réunion demain avec nos encadrants que j'ai demandé, afin qu'ils puissent nous en dire plus sur le programme. Ce sera notre format de rendu pour l'évaluation intermédiaire.  
@@ -120,3 +120,8 @@
 | Oh, yeah, Oh, yeah Oh, yeah Oh, wooh!                                         | yeah yeah yeah wooh                                     | -0.18 | -0.49 | -1      |
 | Ooh-oh, tap in to the frequency, light Ooh-oh, tap in to the frequency, light | oohoh tap frequency light oohoh tap frequency light     | -0.28 | 0.03  | 3       |
 | 90 ContributorsAll Day Long Lyrics Yup And we back (Igh) Na-na-na (Igh)       | contributorsall day long lyrics yup back igh nanana igh | -0.16 | -0.56 | 0       |
+
+## Jeudi 27 mars
+
+- **Théo** :  
+  Aujourd'hui j'ai seulement terminé ce que j'avais commencé à faire : essayer de visualiser les cluster en 3D pour regarder ce que ça fait, savoir s'il y a moins de bruit etc ... (ajout d'une fonction `affichage_clusters_3d` et `reduce_dimension_3D`qui est en fait la même que `reduce_dimension` mais avec un parmamètre différent)

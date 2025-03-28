@@ -17,6 +17,7 @@ from nltk.tokenize import RegexpTokenizer
 tokenizer = RegexpTokenizer(r'\w+')  # pour tokenizer les mots
 
 
+
 # Nettoyage et prétraitement des textes
 def pretrait_text(text):
     text = text.lower() # convertir en minuscules
@@ -45,12 +46,12 @@ def embeddings_text(texts, model_name='all-MiniLM-L6-v2'):
 
 # Réduction de dimension
 
-def reduce_dimension(embeddings, method="pca"):
+def reduce_dimension(embeddings, n, method="pca"):
     if method == "pca":
-        pca = PCA(n_components=2) # réduction de dimension avec PCA
+        pca = PCA(n) # réduction de dimension avec PCA
         return pca.fit_transform(embeddings) 
     elif method == "umap":
-        return umap.UMAP(n_components=2, metric='cosine').fit_transform(embeddings)
+        return umap.UMAP(n, metric='cosine').fit_transform(embeddings)
     
 def reduce_dimension_3D(embeddings, method="pca"):
     if method == "pca":
@@ -60,7 +61,7 @@ def reduce_dimension_3D(embeddings, method="pca"):
         return umap.UMAP(n_components=3, metric='cosine').fit_transform(embeddings)
 
 # Clustering avec HDBSCAN
-def hdbscan_clustering(embeddings, min_cluster_size=5):
+def hdbscan_clustering(embeddings, min_cluster_size=15):
     clusterer = hdbscan.HDBSCAN(min_cluster_size=min_cluster_size, metric='euclidean', cluster_selection_method='eom') 
     return clusterer.fit_predict(embeddings) 
 
@@ -154,20 +155,24 @@ def main():
     df = load_data(filename, text_column)
 
     print("Génération des embeddings BERT...")
-    embeddings = embeddings_text(df["clean_text"].tolist())
+    embeddings = embeddings_text(df["text"].tolist())
 
     print("Réduction de dimension...")
-    reduced = reduce_dimension(embeddings, method="pca")
-    df["x"], df["y"] = reduced[:, 0], reduced[:, 1]
+    reduced_1 = reduce_dimension(embeddings_scaled,9, method="pca") 
+    
 
     print("Application de HDBSCAN...")
-    df["cluster"] = hdbscan_clustering(reduced)
+    df["cluster"] = hdbscan_clustering(reduced_1)
 
     print("Analyse des résultats...")
     analyse_result(df, df["cluster"])
 
+
     print("Visualisation des clusters...")
+    reduced_2 = reduce_dimension(embeddings_scaled, 2, method="pca")
+    df["x"], df["y"] = reduced_2[:, 0], reduced_2[:, 1]
     affichage_clusters(df)
+    
 
     #restard 3d
     reduced = reduce_dimension_3D(embeddings)

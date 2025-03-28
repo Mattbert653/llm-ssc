@@ -132,3 +132,12 @@
   2. Concernant le code : il y a 2-3 points à revoir. Déjà,le pré-traitement des textes. Le modèle `all-MiniLM-L6-v2` est entrainé sur des textes qui ne sont pas traités, car il a besoin du contexte. On va donc reprendre ce point. De plus, la réduction de dimension est trop brutal, avant le clustering fait par `HDBSCAN`. On va d'abord passer à une dimension de 6 à 9 (avec plusieurs test pour voir celle optimale). Puis avec ces clusters, faire le pré-traitement et récupérer les mots clé pour avoir le thème du cluster. Puis enfin pour l'affichage, on repasse à 2 et 3 dimension pour que l'on puisse l'afficher sur la page.
   3. Pour la suite, on va essayer d'implémenter une fonction avec uniquement la bibliothèque `BERTopic` pour faire tout ce que l'on fait mais juste avec des paramètre à changer. On va utiliser la source plus haut pour comprendre mieux comment cela marche. On pourra alors comparer les 2 méthodes.
   4. Finalement, par la suite (c'est prévisionnel) il faudrait pouvoir l'implémenter dans le backend de leur site web **ActiveTigger** et aussi faire le fronted de notre page.
+
+## Vendredi 28 mars  
+
+- **Théo** :  
+  Aujourd'hui je me suis occupé d'essayer d'apporter les modfificqtions que nos encadrants nous ont conseillé. Ce qui est bien avec ma pipeline, c'est que toutes les fonctions sont créées, il ne reste qu'à les appeler au bon moment dans le bon ordre. Ici c'est ce que j'ai fait il n'y avait pas besoin de gros changements. J'ai rencontré plusieurs problème : 
+  1. Au début, j'ai jutse applique le plongement des textes en vecteur sur "texte" et pas "clean_texte", ce qui m'a donné énormément de cluster très petits: ![Premier résultat](./Documentation/Images/Cluster_sans_trait.png) 
+  2. Ensuite, j'ai réduit d'abord à 7 dimensions, puis appliqué `HDBSCAN`puis `TF-IDF`sur "clean_text", puis re-réduire à 2 dimension. Mais cela n'a donné que 2 clusters absolument pas séparé, dont un qui est considéré par `HDBSCAN` comme du bruit. Pas du tout concluant.
+  3. J'ai donc fait plusieurs tests, surtout sur les dimensions : un coup 6, un coup 9...
+  4. Finalement après avoir changé la taille minimale des cluster, en l'augmentant de 5 à 15 (après plusieurs tests), cela a donné quelque chose de beaucoup plus concluant.

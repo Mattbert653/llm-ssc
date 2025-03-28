@@ -111,7 +111,7 @@
 
 - **Théo** :  
   Ajout d'un notebook, bien commenté pour le programme, en vue d'une réunion demain avec nos encadrants que j'ai demandé, afin qu'ils puissent nous en dire plus sur le programme. Ce sera notre format de rendu pour l'évaluation intermédiaire.  
-  J'ai aussi ajouté quelques modifications à la pipeline pour créer une fonction qui n'affiche pas les cluster = -1 car inintéressant. Pour cela j'ai juste ajouté une fonction à ma pipeline pour choisir une ligne pour chaque cluster dasn ma `dataframe`.
+  J'ai aussi ajouté quelques modifications à la pipeline pour créer une fonction qui n'affiche pas les cluster = -1 car inintéressant. Pour montrer qu'il inintéressant, j'ai ajouté une fonction à ma pipeline pour choisir une ligne pour chaque cluster dans ma `dataframe` et monter un texte du cluster -1, **voir le tebleau plus bas**.
   J'ai essayé avec le modèle `all-MiniLM-L12-v2` de vectoriser les textes plutôt que `all-MiniLM-L6-v2`, le résultat n'est pas bon du tout. Pourquoi ? Je pense que c'est parce qu'on double la dimension, [selon la page web que j'ai trouvé ](https://www.sbert.net/docs/sentence_transformer/pretrained_models.html) il y 12 couches de traitement des données pour `all-MiniLM-L12-v2` tandis qu'il y en a que 6 pour `all-MiniLM-L6-v2`. La dimension des vecteurs est donc doublé ce qui fait que la réduction de dimension est beaucoup plus brutal. Il y aussi sûrement plus de sensibilité au bruit.  
   Pour donner un ordre d'idée de ce que nos `dataframe`représente et pourquoi cluster = -1 ne nous intéresse pas :
 
@@ -124,7 +124,7 @@
 ## Jeudi 27 mars
 
 - **Théo** :  
-  Aujourd'hui j'ai seulement terminé ce que j'avais commencé à faire : essayer de visualiser les cluster en 3D pour regarder ce que ça fait, savoir s'il y a moins de bruit etc ... (ajout d'une fonction `affichage_clusters_3d` et `reduce_dimension_3D`qui est en fait la même que `reduce_dimension` mais avec un parmamètre différent)
+  Aujourd'hui j'ai seulement terminé ce que j'avais commencé à faire hier : essayer de visualiser les cluster en 3D pour regarder ce que ça fait, savoir s'il y a moins de bruit etc ... (ajout d'une fonction `affichage_clusters_3d` et `reduce_dimension_3D`qui est en fait la même que `reduce_dimension` mais avec un parmamètre différent)
 
 - **Groupe** : Réunion à l'ENSAE avec les encadrants  
   Plusieurs points à prendre en considération :

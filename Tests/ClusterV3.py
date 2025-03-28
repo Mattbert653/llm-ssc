@@ -3,7 +3,7 @@ import numpy as np
 import re # pour le netooyage de texte 
 import nltk
 import hdbscan
-import umap
+import umap.umap_ as umap
 #import matplotlib.pyplot as plt
 from nltk.corpus import stopwords
 from nltk.tokenize import word_tokenize
@@ -15,6 +15,7 @@ import plotly.express as px
 #nltk.download('stopwords')
 from nltk.tokenize import RegexpTokenizer
 tokenizer = RegexpTokenizer(r'\w+')  # pour tokenizer les mots
+import os # pour vérifier si le fichier existe lorsque je vais charger mes embeddings
 
 
 
@@ -61,8 +62,8 @@ def reduce_dimension_3D(embeddings, method="pca"):
         return umap.UMAP(n_components=3, metric='cosine').fit_transform(embeddings)
 
 # Clustering avec HDBSCAN
-def hdbscan_clustering(embeddings, min_cluster_size=15):
-    clusterer = hdbscan.HDBSCAN(min_cluster_size=min_cluster_size, metric='euclidean', cluster_selection_method='eom') 
+def hdbscan_clustering(embeddings, min):
+    clusterer = hdbscan.HDBSCAN(min_cluster_size=min, metric='euclidean', cluster_selection_method='eom') 
     return clusterer.fit_predict(embeddings) 
 
 # Extraction de mots-clés dominants par cluster
@@ -98,10 +99,16 @@ def analyse_result(df, labels):
 
 
 # Visualisation Plotly
-def affichage_clusters(df):
-    fig = px.scatter(df, x="x", y="y", color=df["cluster"].astype(str),
-                     title="Visualisation des Clusters via PCA", 
-                     hover_data=["text"])
+def affichage_clusters(df, dim, taille_min):
+    titre = f"Visualisation 2D (PCA) — Clustering sur {dim}D, min_cluster_size = {taille_min}" # pour pouvoir mieux comparer et s'y retrouver
+    fig = px.scatter(
+        df,
+        x="x",
+        y="y",
+        color=df["cluster"].astype(str),
+        title=titre,
+        hover_data=["text"]
+    )
     fig.show()
 
 def affichage_clusters_3d(df):
@@ -150,34 +157,45 @@ def afficher_exemples_clusters(df, max_length=150, include_noise=True):
 
 # Pipeline principal
 def main():
-    filename = "../Corpus-texte/Rap.csv"
+    filename = "../Corpus-texte/rap_nettoye.csv"
     text_column = "text"  
     df = load_data(filename, text_column)
+    base_name = os.path.splitext(os.path.basename(filename))[0]
+    embeddings_path = f"{base_name}_embeddings.npy" # selon le corpus le nom du fichier change
+    taille_min = 15
+    dim = 8
 
-    print("Génération des embeddings BERT...")
-    embeddings = embeddings_text(df["text"].tolist())
+    if os.path.exists(embeddings_path):
+        print("Chargement des embeddings depuis le fichier...")
+        embeddings = np.load(embeddings_path)
+    else:
+        print("Calcul des embeddings BERT...")
+        embeddings = embeddings_text(df["text"].tolist())  # texte brut
+        np.save(embeddings_path, embeddings) 
+        print("Embeddings sauvegardés dans 'embeddings.npy'.")
+
 
     print("Réduction de dimension...")
-    reduced_1 = reduce_dimension(embeddings_scaled,9, method="pca") 
+    reduced_1 = reduce_dimension(embeddings,dim , method="pca") 
     
 
     print("Application de HDBSCAN...")
-    df["cluster"] = hdbscan_clustering(reduced_1)
+    df["cluster"] = hdbscan_clustering(reduced_1, taille_min) 
 
     print("Analyse des résultats...")
     analyse_result(df, df["cluster"])
 
 
     print("Visualisation des clusters...")
-    reduced_2 = reduce_dimension(embeddings_scaled, 2, method="pca")
+    reduced_2 = reduce_dimension(embeddings, 2, method="pca")
     df["x"], df["y"] = reduced_2[:, 0], reduced_2[:, 1]
-    affichage_clusters(df)
+    affichage_clusters(df, dim, taille_min)
     
 
     #restard 3d
-    reduced = reduce_dimension_3D(embeddings)
-    df["x"], df["y"], df["z"] = reduced[:, 0], reduced[:, 1], reduced[:, 2]
-    affichage_clusters_3d(df)
+    #reduced = reduce_dimension_3D(embeddings)
+    #df["x"], df["y"], df["z"] = reduced[:, 0], reduced[:, 1], reduced[:, 2]
+    #affichage_clusters_3d(df)
 
     print("Mots-clés dominants par cluster :")
     keywords = cluster_keywords(df)

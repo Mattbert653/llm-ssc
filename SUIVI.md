@@ -142,3 +142,10 @@
   3. J'ai donc fait plusieurs tests, surtout sur les dimensions : un coup 6, un coup 9...
   4. Finalement après avoir changé la taille minimale des cluster, en l'augmentant de 5 à 15 (après plusieurs tests), cela a donné quelque chose de beaucoup plus concluant.  
   Pour avoir un bon résultat il faut donc jouer sur 2 paramètres: la dimension que l'on utilise pour le clustering et la taille minimale des clusters. On va donc les faire varier pour avoir la paire optimale. J'ai vite remarqué quelque chose : c'est long. Il faut à chaque fois refaire les embeddings, donc j'ai fait en sorte que les embeddings soient enregistrés dans le fichier et réutilisable à chaque fois. Mais c'est toujours très long. J'ai commencé à implémenter un programme, `counter_cluster.py`, permettant d'automatiser les changements de paramètre et compter le nombre de cluster ainsi que le nombre de texte par cluster. Ainsi, en sachant le nombre de cluster et le nombre de texte par cluster je pourrais savoir quelle est la paire de paramètre à choisir. Je finirai plus tard son implémentation, je ne sais pas encore trop comment faire pour limiter le nombre d'opération... 
+
+## Vendredi 4 avril
+
+- **Théo** :  
+  Aujourd'hui j'ai modifié le programme, en changeant le modèle pour l'embedding, j'ai utilisé `gtr-t5-large`qui est un modèle plus approprié pour les textes de rap, d'après ce que j'ai lu, car il est entrainé sur ces types de textes avec de nombreuses répitions, des contr&action de l'argo. Le programme tourne beaucoup plus longtemps avec ce modèle (15 à 20 mins), mais comme je conserve les embeddings dans le dossier test, je peux le relancer ensuite et il durera moins longtemps.  
+  Par ailleurs, j'ai ajouté de nouveaux `stops-words` pour la recherche de mots clés des clusters avec `TF-IDF`. 
+  J'ai finalisé le programme pour compter le nombre de cluster et de texte par cluster. Il tourne plutôt rapidemment, la complexité peut peut-être être amélioré, je le retravaillerai. Par contre l'affichage dans la console n'est pas forcément optimal, je vais sûrement changer cela, en créant un csv pour que ce soit beaucoup plus lisible. 

@@ -25,7 +25,10 @@ def pretrait_text(text):
     text = re.sub(r'[^a-z\s]', '', text) #enlève les caractères spéciaux
     tokens = tokenizer.tokenize(text) # tokenize les mots
     stop_words = set(stopwords.words('english')) # enlève les stopwords
-    tokens = [word for word in tokens if word not in stop_words and len(word) > 2]
+    rhythmic_sounds = {
+    "yeah", "yea", "bra", "braa", "wooh", "woo", "uh", "huh", "ayy", "yo", "skrr", "ooh", "hmmm", "hmm", "eh", "ouh", "woah", "ohh", "hey" }
+    custom_stopwords = stop_words.union(rhythmic_sounds) # enlève les sons rythmiques
+    tokens = [word for word in tokens if word not in custom_stopwords and len(word) > 2]
     return ' '.join(tokens)
 
 # Chargement des données avec choix de la colonne de texte
@@ -40,7 +43,7 @@ def load_data(filename, text_column="text"):
     return df
 
 # Embeddings BERT
-def embeddings_text(texts, model_name='all-MiniLM-L6-v2'):  
+def embeddings_text(texts, model_name='gtr-t5-large'):  
     model = SentenceTransformer(model_name) 
     embeddings = model.encode(texts, show_progress_bar=True) 
     return embeddings
@@ -73,7 +76,7 @@ def cluster_keywords(df, n_keywords=10):
         if cluster == -1: # ignorer les valeurs -1
             continue
         texts = df[df['cluster'] == cluster]['clean_text'] # extraire les textes du cluster
-        vectorizer = TfidfVectorizer(max_features=1000, stop_words='english') # vectorisation des textes
+        vectorizer = TfidfVectorizer(max_features=1000) # vectorisation des textes
         X = vectorizer.fit_transform(texts) # transformer les textes en vecteurs TF-IDF
         scores = np.asarray(X.mean(axis=0)).flatten() # moyenne des scores TF-IDF
         top_indices = scores.argsort()[-n_keywords:][::-1] # indices des top mots-clés
@@ -162,8 +165,8 @@ def main():
     df = load_data(filename, text_column)
     base_name = os.path.splitext(os.path.basename(filename))[0]
     embeddings_path = f"{base_name}_embeddings.npy" # selon le corpus le nom du fichier change
-    taille_min = 15
-    dim = 8
+    taille_min = 20
+    dim = 4
 
     if os.path.exists(embeddings_path):
         print("Chargement des embeddings depuis le fichier...")

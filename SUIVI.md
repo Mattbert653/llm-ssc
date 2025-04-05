@@ -70,7 +70,7 @@
 
 - **Théo** :
   Implémentation d'un test de la méthode LDA pour essayer de comparer avec les autre méthodes. Problème : CountVectorizer n'accepte que 'english' comme valeur pour stop_words.
-  ![Résultat du programme](./Documentation/Images/Resultat_LDA.png) Résulat bizarre, les topics sembles identiques. Semble logique car la méthode LDA n'est pas optimale sur des textes plutôt courts, car méthode statistique.  
+  [Résultat du programme](./Documentation/Images/Resultat_LDA.png) bizarre, les topics sembles identiques. Semble logique car la méthode LDA n'est pas optimale sur des textes plutôt courts, car méthode statistique.  
   Ajout d'une méthode pour trouver les topic sur le corpus rap à l'aide de la méthode que **Xisco** a implémenté. Il faut encore ajuster le format, pour avoir un retour du programme plus propre. Mais il semble que la méthode soit eefectivement meilleure pour les textes courts.
 - **Xisco** :
   Documentation sur BERtopic et quelques features (SBERT et LDA), préparation pour un futur nettoyage de texte.
@@ -102,7 +102,7 @@
   Je me suis aussi documenté grace à une [vidéo d'un prof de fac](https://www.youtube.com/watch?v=DanM3sJqkYo&ab_channel=MASTER2SISEDATASCIENCE), à propos de clustering et de la biliothèque `PyCaret`.
   Ensuite j'ai retravaillé sur mon code de clustering. il y avait un gros problème : **le pré-traitement des textes**. j'ai donc retravaillé sur ce pré-traitement. C'est à dire, enlever les stop-word (mots inutiles à la compréhension globale du texte), les caractères spéciaux, les majuscules... Par ailleurs, la méthode que j'avais implémenté était supervisée, je crééait moi même les tags etc. Là, la méthode est complétement différente. J'ai donc fait un 3-ème programme (`ClusterV3.py`). Le résultat est beaucoup plus parlant on voit réellement 2 gros clusters et deux autres plus petits.  
    Pas de recouvrement car le clustering est fait dans le plan factoriel et non d'abord le clustering dans l'esspace vectoriel de dépard. Présence de "bruit" tout autour avec le cluster = -1 :
-  ![Résultat du programme](./Documentation/Images/Résultat_ClusterV3.png)
+  [Résultat du programme](./Documentation/Images/Résultat_ClusterV3.png)
 
 - **Matthieu** :
   Aujourd'hui j'ai essayé de créer un code python pour récupérer des tweets avec un thème donné et ainsi créer un corpus de tweet. J'ai commencé par essayer des scraper les tweets sans API avec snscrape. J'ai eu beaucoup de problèmes lié à MacOS et j'ai passé beaucoup de temps à essayé de régler de erreurs un peu incompréhensible. J'ai aussi essayé de le montrer à ChatGPT mais lui non plus ne m'a pas aidé. J'ai alors pris une API tweeter gratuite et j'ai changé mon code. J'avais d'abord fixé un trop grand de tweet donc je me suis fait ban 15 minutes. Ensuite je suis passé à 100 tweets et ça a fini par marché. Le tout est rassemblé dans un ficher CSV. Le fichier python s'appelle Récupération_tweets.
@@ -137,7 +137,7 @@
 
 - **Théo** :  
   Aujourd'hui je me suis occupé d'essayer d'apporter les modfificqtions que nos encadrants nous ont conseillé. Ce qui est bien avec ma pipeline, c'est que toutes les fonctions sont créées, il ne reste qu'à les appeler au bon moment dans le bon ordre. Ici c'est ce que j'ai fait il n'y avait pas besoin de gros changements. J'ai rencontré plusieurs problème :
-  1. Au début, j'ai jutse applique le plongement des textes en vecteur sur "texte" et pas "clean_texte", ce qui m'a donné énormément de cluster très petits: ![Premier résultat](./Documentation/Images/Cluster_sans_trait.png)
+  1. Au début, j'ai jutse applique le plongement des textes en vecteur sur "texte" et pas "clean_texte", ce qui m'a donné énormément de cluster très petits: [Premier résultat](./Documentation/Images/Cluster_sans_trait.png)
   2. Ensuite, j'ai réduit d'abord à 7 dimensions, puis appliqué `HDBSCAN`puis `TF-IDF`sur "clean_text", puis re-réduire à 2 dimension. Mais cela n'a donné que 2 clusters absolument pas séparé, dont un qui est considéré par `HDBSCAN` comme du bruit. Pas du tout concluant.
   3. J'ai donc fait plusieurs tests, surtout sur les dimensions : un coup 6, un coup 9...
   4. Finalement après avoir changé la taille minimale des cluster, en l'augmentant de 5 à 15 (après plusieurs tests), cela a donné quelque chose de beaucoup plus concluant.  

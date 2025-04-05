@@ -104,7 +104,7 @@
    Pas de recouvrement car le clustering est fait dans le plan factoriel et non d'abord le clustering dans l'esspace vectoriel de dépard. Présence de "bruit" tout autour avec le cluster = -1 :
   ![Résultat du programme](./Documentation/Images/Résultat_ClusterV3.png)
 
-- **Matthieu**
+- **Matthieu** :
   Aujourd'hui j'ai essayé de créer un code python pour récupérer des tweets avec un thème donné et ainsi créer un corpus de tweet. J'ai commencé par essayer des scraper les tweets sans API avec snscrape. J'ai eu beaucoup de problèmes lié à MacOS et j'ai passé beaucoup de temps à essayé de régler de erreurs un peu incompréhensible. J'ai aussi essayé de le montrer à ChatGPT mais lui non plus ne m'a pas aidé. J'ai alors pris une API tweeter gratuite et j'ai changé mon code. J'avais d'abord fixé un trop grand de tweet donc je me suis fait ban 15 minutes. Ensuite je suis passé à 100 tweets et ça a fini par marché. Le tout est rassemblé dans un ficher CSV. Le fichier python s'appelle Récupération_tweets.
 
 ## Mercredi 26 mars
@@ -133,19 +133,25 @@
   3. Pour la suite, on va essayer d'implémenter une fonction avec uniquement la bibliothèque `BERTopic` pour faire tout ce que l'on fait mais juste avec des paramètre à changer. On va utiliser la source plus haut pour comprendre mieux comment cela marche. On pourra alors comparer les 2 méthodes.
   4. Finalement, par la suite (c'est prévisionnel) il faudrait pouvoir l'implémenter dans le backend de leur site web **ActiveTigger** et aussi faire le fronted de notre page.
 
-## Vendredi 28 mars  
+## Vendredi 28 mars
 
 - **Théo** :  
-  Aujourd'hui je me suis occupé d'essayer d'apporter les modfificqtions que nos encadrants nous ont conseillé. Ce qui est bien avec ma pipeline, c'est que toutes les fonctions sont créées, il ne reste qu'à les appeler au bon moment dans le bon ordre. Ici c'est ce que j'ai fait il n'y avait pas besoin de gros changements. J'ai rencontré plusieurs problème : 
-  1. Au début, j'ai jutse applique le plongement des textes en vecteur sur "texte" et pas "clean_texte", ce qui m'a donné énormément de cluster très petits: ![Premier résultat](./Documentation/Images/Cluster_sans_trait.png) 
+  Aujourd'hui je me suis occupé d'essayer d'apporter les modfificqtions que nos encadrants nous ont conseillé. Ce qui est bien avec ma pipeline, c'est que toutes les fonctions sont créées, il ne reste qu'à les appeler au bon moment dans le bon ordre. Ici c'est ce que j'ai fait il n'y avait pas besoin de gros changements. J'ai rencontré plusieurs problème :
+  1. Au début, j'ai jutse applique le plongement des textes en vecteur sur "texte" et pas "clean_texte", ce qui m'a donné énormément de cluster très petits: ![Premier résultat](./Documentation/Images/Cluster_sans_trait.png)
   2. Ensuite, j'ai réduit d'abord à 7 dimensions, puis appliqué `HDBSCAN`puis `TF-IDF`sur "clean_text", puis re-réduire à 2 dimension. Mais cela n'a donné que 2 clusters absolument pas séparé, dont un qui est considéré par `HDBSCAN` comme du bruit. Pas du tout concluant.
   3. J'ai donc fait plusieurs tests, surtout sur les dimensions : un coup 6, un coup 9...
   4. Finalement après avoir changé la taille minimale des cluster, en l'augmentant de 5 à 15 (après plusieurs tests), cela a donné quelque chose de beaucoup plus concluant.  
-  Pour avoir un bon résultat il faut donc jouer sur 2 paramètres: la dimension que l'on utilise pour le clustering et la taille minimale des clusters. On va donc les faire varier pour avoir la paire optimale. J'ai vite remarqué quelque chose : c'est long. Il faut à chaque fois refaire les embeddings, donc j'ai fait en sorte que les embeddings soient enregistrés dans le fichier et réutilisable à chaque fois. Mais c'est toujours très long. J'ai commencé à implémenter un programme, `counter_cluster.py`, permettant d'automatiser les changements de paramètre et compter le nombre de cluster ainsi que le nombre de texte par cluster. Ainsi, en sachant le nombre de cluster et le nombre de texte par cluster je pourrais savoir quelle est la paire de paramètre à choisir. Je finirai plus tard son implémentation, je ne sais pas encore trop comment faire pour limiter le nombre d'opération... 
+     Pour avoir un bon résultat il faut donc jouer sur 2 paramètres: la dimension que l'on utilise pour le clustering et la taille minimale des clusters. On va donc les faire varier pour avoir la paire optimale. J'ai vite remarqué quelque chose : c'est long. Il faut à chaque fois refaire les embeddings, donc j'ai fait en sorte que les embeddings soient enregistrés dans le fichier et réutilisable à chaque fois. Mais c'est toujours très long. J'ai commencé à implémenter un programme, `counter_cluster.py`, permettant d'automatiser les changements de paramètre et compter le nombre de cluster ainsi que le nombre de texte par cluster. Ainsi, en sachant le nombre de cluster et le nombre de texte par cluster je pourrais savoir quelle est la paire de paramètre à choisir. Je finirai plus tard son implémentation, je ne sais pas encore trop comment faire pour limiter le nombre d'opération...
 
 ## Vendredi 4 avril
 
 - **Théo** :  
   Aujourd'hui j'ai modifié le programme, en changeant le modèle pour l'embedding, j'ai utilisé `gtr-t5-large`qui est un modèle plus approprié pour les textes de rap, d'après ce que j'ai lu, car il est entrainé sur ces types de textes avec de nombreuses répitions, des contr&action de l'argo. Le programme tourne beaucoup plus longtemps avec ce modèle (15 à 20 mins), mais comme je conserve les embeddings dans le dossier test, je peux le relancer ensuite et il durera moins longtemps.  
-  Par ailleurs, j'ai ajouté de nouveaux `stops-words` pour la recherche de mots clés des clusters avec `TF-IDF`. 
-  J'ai finalisé le programme pour compter le nombre de cluster et de texte par cluster. Il tourne plutôt rapidemment, la complexité peut peut-être être amélioré, je le retravaillerai. Par contre l'affichage dans la console n'est pas forcément optimal, je vais sûrement changer cela, en créant un csv pour que ce soit beaucoup plus lisible. 
+  Par ailleurs, j'ai ajouté de nouveaux `stops-words` pour la recherche de mots clés des clusters avec `TF-IDF`.
+  J'ai finalisé le programme pour compter le nombre de cluster et de texte par cluster. Il tourne plutôt rapidemment, la complexité peut peut-être être amélioré, je le retravaillerai. Par contre l'affichage dans la console n'est pas forcément optimal, je vais sûrement changer cela, en créant un csv pour que ce soit beaucoup plus lisible.
+
+## Samedi 5 avril
+
+- **Théo** :  
+  J'ai modifié le git afin qu'il soit plus clair, avec un dossier **Tests**, qui récapitule par où nous sommes passés pour arriver aux programmes dit "finaux", un dossier, **TextClusteringProject** qui contient les programmes et notebook les plus importants, le dossier **Data** composé de 2 sous-dossier, un pour les corpus de textes l'autres pour les programmes utiles pour les corpus de textes et finalement un dossier **Documentation** qui n'a pas changé.  
+  Je compléterai le `README.md` afin d'expliquer comment naviguer dans notre **gitlab**, avec les explications des différents dossiers etc...

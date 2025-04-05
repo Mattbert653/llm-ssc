@@ -160,22 +160,24 @@ def afficher_exemples_clusters(df, max_length=150, include_noise=True):
 
 # Pipeline principal
 def main():
-    filename = "../Corpus-texte/rap_nettoye.csv"
+    filename = "../Data/Corpus_Textes/rap_nettoye.csv"
     text_column = "text"  
     df = load_data(filename, text_column)
-    base_name = os.path.splitext(os.path.basename(filename))[0]
-    embeddings_path = f"{base_name}_embeddings.npy" # selon le corpus le nom du fichier change
+    modèle = 'gtr-t5-large' # modèle BERT à utiliser
+    embeddings_dir = "Embeddings"
+    embeddings_path = os.path.join(embeddings_dir, f"embeddings_{modèle}.npy")
+
     taille_min = 20
     dim = 4
 
     if os.path.exists(embeddings_path):
-        print("Chargement des embeddings depuis le fichier...")
+        print(f"Chargement des embeddings depuis {embeddings_path}...")
         embeddings = np.load(embeddings_path)
     else:
-        print("Calcul des embeddings BERT...")
-        embeddings = embeddings_text(df["text"].tolist())  # texte brut
-        np.save(embeddings_path, embeddings) 
-        print("Embeddings sauvegardés dans 'embeddings.npy'.")
+        print(f" Calcul des embeddings BERT avec {modèle}...")
+        embeddings = embeddings_text(df["text"].tolist(), model_name=modèle)
+        np.save(embeddings_path, embeddings)
+        print(f" Embeddings sauvegardés dans {embeddings_path}.")
 
 
     print("Réduction de dimension...")

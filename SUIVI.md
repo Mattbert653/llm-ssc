@@ -84,12 +84,12 @@
 
 - **Théo** :
   Implémentation d'une première méthode de clustering sur notre corpus. Prétraitement du texte, vectorisation du texte avec Bert, clustering, affichage. La méthode est encore à travailler, c'est un peu un tas de couleur, on n'y comprend pas encore grand chose, **a retravailler**  
- [ **Voir le résultat.**](./Documentation/Images/cluster.png)
+  [ **Voir le résultat.**](./Documentation/Images/cluster.png)
   Amélioration : passage en 2D, l'ancien programme passait les vecteurs en 5D, le résulatt est un peu mieux mais reste à être améliorer.
   [**Voir le résultat**](./Documentation/Images/clusterV2.png)
   Nouveau programme implémenté, cluster avec des tags générés par `TF-IDF`, les clusters sont détectés avec `HDBSCAN` et pour la visualisation on utilise `UMAP`. Les tags ont d'abord été créé selon la colonne d'explication du texte. J'ai implémenté une deuxième version avec des groupes de tags, "rue", "amour" etc... Mais il faut une large panoplie de mot pour que cela touche tous les textes.  
-  Deuxième test avec la colonne completion du corpus de texte. Je faire un mix des deux approches : Extraire les mots-clés des paroles de rap (text) → Pour capturer le vrai vocabulaire du rap. Utiliser la colonne "completion" pour affiner les tags → Pour catégoriser le contenu.  
-  L'affinage a bien marché, chaque texte de rap possède un tag. Il reste un problème, les textes ne sont pas proches dans le plan `UMAP`.
+   Deuxième test avec la colonne completion du corpus de texte. Je faire un mix des deux approches : Extraire les mots-clés des paroles de rap (text) → Pour capturer le vrai vocabulaire du rap. Utiliser la colonne "completion" pour affiner les tags → Pour catégoriser le contenu.  
+   L'affinage a bien marché, chaque texte de rap possède un tag. Il reste un problème, les textes ne sont pas proches dans le plan `UMAP`.
   - `BERT` génère des vecteurs de 384 dimensions
   - Réduction à 2 dimension -> perte d'information
   - Deux textes proches en dimension 384 peuvent ne plus l’être en 2D
@@ -158,7 +158,7 @@
 
 ## Mardi 8 avril
 
-- **Théo** : 
+- **Théo** :
   J'ai aujourd'hui essayé une nouvelle méthoed de clustering avec `KMeans`, une méthode qui demande de choisir le nombre de cluster avant. Le résultat est beaucoup mieux qu'avec `HDBSCAN`. On peut voir qu'il y a un chevauchement des cluster. Cette fois-ci je fais le clustering dans l'espace vectoriel de dimension 7, puis lorsque je réduis la dimension et que je projette avec `pca`, les clusters peuvent potentiellement se chevaucher. [Résultat avec KMeans pour 3 clusters](./Documentation/Images/KMeans-3.png).  
   J'ai aussi mis à jour le [notebook](./TextClusteringProject/NoteBook_Clustering.ipynb) avec les nouvelles fonctionnalités ajouté à ma pipeline.
-  La pipeline est maintenant finie, modulo quelques améliorations. On s'attaque mainteant à l'implémentation d'un clustering utilisant entièrement la biliothèque `BERTopic` pour comparer. 
+  La pipeline est maintenant finie, modulo quelques améliorations. On s'attaque mainteant à l'implémentation d'un clustering utilisant entièrement la biliothèque `BERTopic` pour comparer. J'ai commencé à me documenter sur [la bibliothèque BERTopic](https://maartengr.github.io/BERTopic/getting_started/quickstart/quickstart.html#saveload-bertopic-model). C'est effectivement beaucoup plus rapide que ma pipeline. J'implémenterai demain le programme.

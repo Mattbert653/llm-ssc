@@ -17,7 +17,7 @@
 - Recherche documentaire basée sur les ressources fournies par les encadrants.
 - Utilisation de la bibliothèque Python **BERTopic** :
   - Elle facilite l'identification des thèmes principaux dans un corpus de texte.
-  - Actuellement, _Active Trigger_ est uniquement supervisé. L'idée est donc d'intégrer une fonctionnalité d'analyse de sujet non supervisée.
+  - Actuellement, _Active Tigger_ est uniquement supervisé. L'idée est donc d'intégrer une fonctionnalité d'analyse de sujet non supervisée.
 
 ## Mercredi 19 février
 
@@ -84,9 +84,9 @@
 
 - **Théo** :
   Implémentation d'une première méthode de clustering sur notre corpus. Prétraitement du texte, vectorisation du texte avec Bert, clustering, affichage. La méthode est encore à travailler, c'est un peu un tas de couleur, on n'y comprend pas encore grand chose, **a retravailler**  
-  **Voir l'image cluster.png dans Images.**
+ [ **Voir le résultat.**](./Documentation/Images/cluster.png)
   Amélioration : passage en 2D, l'ancien programme passait les vecteurs en 5D, le résulatt est un peu mieux mais reste à être améliorer.
-  **Voir l'image clusterV2.png dans Images**
+  [**Voir le résultat**](./Documentation/Images/clusterV2.png)
   Nouveau programme implémenté, cluster avec des tags générés par `TF-IDF`, les clusters sont détectés avec `HDBSCAN` et pour la visualisation on utilise `UMAP`. Les tags ont d'abord été créé selon la colonne d'explication du texte. J'ai implémenté une deuxième version avec des groupes de tags, "rue", "amour" etc... Mais il faut une large panoplie de mot pour que cela touche tous les textes.  
   Deuxième test avec la colonne completion du corpus de texte. Je faire un mix des deux approches : Extraire les mots-clés des paroles de rap (text) → Pour capturer le vrai vocabulaire du rap. Utiliser la colonne "completion" pour affiner les tags → Pour catégoriser le contenu.  
   L'affinage a bien marché, chaque texte de rap possède un tag. Il reste un problème, les textes ne sont pas proches dans le plan `UMAP`.
@@ -98,7 +98,7 @@
 ## Mardi 25 mars
 
 - **Théo** :
-  Dans un premier temps je me suis un peu documenté sur la méthode de clustering : `HDBSCAN`. J'ai ajouté la lecture de l'article dans documentation.
+  Dans un premier temps je me suis un peu documenté sur [la méthode de clustering](./Documentation/HDBSCAN.md) : `HDBSCAN`. J'ai ajouté la lecture de l'article dans documentation.
   Je me suis aussi documenté grace à une [vidéo d'un prof de fac](https://www.youtube.com/watch?v=DanM3sJqkYo&ab_channel=MASTER2SISEDATASCIENCE), à propos de clustering et de la biliothèque `PyCaret`.
   Ensuite j'ai retravaillé sur mon code de clustering. il y avait un gros problème : **le pré-traitement des textes**. j'ai donc retravaillé sur ce pré-traitement. C'est à dire, enlever les stop-word (mots inutiles à la compréhension globale du texte), les caractères spéciaux, les majuscules... Par ailleurs, la méthode que j'avais implémenté était supervisée, je crééait moi même les tags etc. Là, la méthode est complétement différente. J'ai donc fait un 3-ème programme (`ClusterV3.py`). Le résultat est beaucoup plus parlant on voit réellement 2 gros clusters et deux autres plus petits.  
    Pas de recouvrement car le clustering est fait dans le plan factoriel et non d'abord le clustering dans l'esspace vectoriel de dépard. Présence de "bruit" tout autour avec le cluster = -1 :
@@ -155,3 +155,10 @@
 - **Théo** :  
   J'ai modifié le git afin qu'il soit plus clair, avec un dossier **Tests**, qui récapitule par où nous sommes passés pour arriver aux programmes dit "finaux", un dossier, **TextClusteringProject** qui contient les programmes et notebook les plus importants, le dossier **Data** composé de 2 sous-dossier, un pour les corpus de textes l'autres pour les programmes utiles pour les corpus de textes et finalement un dossier **Documentation** qui n'a pas changé.  
   Je compléterai le `README.md` afin d'expliquer comment naviguer dans notre **gitlab**, avec les explications des différents dossiers etc...
+
+## Mardi 8 avril
+
+- **Théo** : 
+  J'ai aujourd'hui essayé une nouvelle méthoed de clustering avec `KMeans`, une méthode qui demande de choisir le nombre de cluster avant. Le résultat est beaucoup mieux qu'avec `HDBSCAN`. On peut voir qu'il y a un chevauchement des cluster. Cette fois-ci je fais le clustering dans l'espace vectoriel de dimension 7, puis lorsque je réduis la dimension et que je projette avec `pca`, les clusters peuvent potentiellement se chevaucher. [Résultat avec KMeans pour 3 clusters](./Documentation/Images/KMeans-3.png).  
+  J'ai aussi mis à jour le [notebook](./TextClusteringProject/NoteBook_Clustering.ipynb) avec les nouvelles fonctionnalités ajouté à ma pipeline.
+  La pipeline est maintenant finie, modulo quelques améliorations. On s'attaque mainteant à l'implémentation d'un clustering utilisant entièrement la biliothèque `BERTopic` pour comparer. 

@@ -16,7 +16,7 @@ import plotly.express as px
 from nltk.tokenize import RegexpTokenizer
 tokenizer = RegexpTokenizer(r'\w+')  # pour tokenizer les mots
 import os # pour vérifier si le fichier existe lorsque je vais charger mes embeddings
-
+from sklearn.cluster import KMeans
 
 
 # Nettoyage et prétraitement des textes
@@ -64,10 +64,14 @@ def reduce_dimension_3D(embeddings, method="pca"):
     elif method == "umap":
         return umap.UMAP(n_components=3, metric='cosine').fit_transform(embeddings)
 
-# Clustering avec HDBSCAN
-def hdbscan_clustering(embeddings, min):
-    clusterer = hdbscan.HDBSCAN(min_cluster_size=min, metric='euclidean', cluster_selection_method='eom') 
-    return clusterer.fit_predict(embeddings) 
+# Clustering avec HDBSCAN ou KMeans
+def clustering(embeddings, min, n_cluster, method="hdbscan"):
+    if method == "hdbscan":
+        clusterer = hdbscan.HDBSCAN(min_cluster_size=min, metric='euclidean', cluster_selection_method='eom') 
+        return clusterer.fit_predict(embeddings) 
+    elif method == "KMeans":
+        clusterer = KMeans(n_clusters = n_cluster, random_state=42 )
+        return clusterer.fit_predict(embeddings)
 
 # Extraction de mots-clés dominants par cluster
 def cluster_keywords(df, n_keywords=10):
@@ -160,15 +164,17 @@ def afficher_exemples_clusters(df, max_length=150, include_noise=True):
 
 # Pipeline principal
 def main():
-    filename = "../Data/Corpus_Textes/rap_nettoye.csv"
+    filename = "../Data/Corpus_Textes/rap_nettoye.csv" # choisir le fichier CSV à charger 
     text_column = "text"  
     df = load_data(filename, text_column)
     modèle = 'gtr-t5-large' # modèle BERT à utiliser
+    méthode = "KMeans"
+    n_cluster = 3
     embeddings_dir = "Embeddings"
     embeddings_path = os.path.join(embeddings_dir, f"embeddings_{modèle}.npy")
 
-    taille_min = 20
-    dim = 4
+    taille_min = 20 # à choisir (taille miniale d'un cluster)
+    dim = 9 # à choisir (dimension des embeddings avant clustering)
 
     if os.path.exists(embeddings_path):
         print(f"Chargement des embeddings depuis {embeddings_path}...")
@@ -185,7 +191,7 @@ def main():
     
 
     print("Application de HDBSCAN...")
-    df["cluster"] = hdbscan_clustering(reduced_1, taille_min) 
+    df["cluster"] = clustering(reduced_1, taille_min, n_cluster, méthode) 
 
     print("Analyse des résultats...")
     analyse_result(df, df["cluster"])
@@ -198,9 +204,9 @@ def main():
     
 
     #restard 3d
-    #reduced = reduce_dimension_3D(embeddings)
-    #df["x"], df["y"], df["z"] = reduced[:, 0], reduced[:, 1], reduced[:, 2]
-    #affichage_clusters_3d(df)
+    reduced_3 = reduce_dimension_3D(embeddings)
+    df["x"], df["y"], df["z"] = reduced_3[:, 0], reduced_3[:, 1], reduced_3[:, 2]
+    affichage_clusters_3d(df)
 
     print("Mots-clés dominants par cluster :")
     keywords = cluster_keywords(df)

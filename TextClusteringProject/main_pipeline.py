@@ -170,11 +170,9 @@ def main():
     modèle = 'gtr-t5-large' # modèle BERT à utiliser
     méthode = "KMeans"
     n_cluster = 3
-    embeddings_dir = "Embeddings"
-    embeddings_path = os.path.join(embeddings_dir, f"embeddings_{modèle}.npy")
-
+    embeddings_path = os.path.join("Embeddings", f"embeddings_{modèle}.npy")
     taille_min = 20 # à choisir (taille miniale d'un cluster)
-    dim = 9 # à choisir (dimension des embeddings avant clustering)
+    dim = 6 # à choisir (dimension des embeddings avant clustering)
 
     if os.path.exists(embeddings_path):
         print(f"Chargement des embeddings depuis {embeddings_path}...")

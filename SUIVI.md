@@ -163,6 +163,11 @@
    J'ai aussi mis à jour le [notebook](./TextClusteringProject/NoteBook_Clustering.ipynb) avec les nouvelles fonctionnalités ajouté à ma pipeline.
   La pipeline est maintenant finie, modulo quelques améliorations. On s'attaque mainteant à l'implémentation d'un clustering utilisant entièrement la biliothèque `BERTopic` pour comparer. J'ai commencé à me documenter sur [la bibliothèque BERTopic](https://maartengr.github.io/BERTopic/getting_started/quickstart/quickstart.html#saveload-bertopic-model). C'est effectivement beaucoup plus rapide que ma pipeline. J'implémenterai demain le programme.
 
+## Mercredi 9 avril
+
+- **Théo** :  
+  J'ai bien implémenté le programme avec la bibliothèque `BERTopic`, le résulat est bon et rapide. J'enregistre à chaque fois les embeddings et les les entrainements du modèle, que je mets dans des dossiers appelé Modèle et emeddings, avec des noms qui s'adaptent selon les paramètres que j'utilise dans le programme.
+  
 ## Jeudi 10 avril
 
 - **groupe (Théo, Xisco, Matthieu et Jules)** :  

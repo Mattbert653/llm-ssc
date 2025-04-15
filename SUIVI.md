@@ -180,3 +180,5 @@
 
 - **Théo, Xisco, Matthieu et Jules** :  
   Réunion pour se mettre d'accord sur les aspects qui nous reste à travailler pour l'implémentation sur notre site final. Ce que l'on va demander en entrée, ce qu'il recevra en sortie. On a défini les différentes méthodes pour les étapes du clustering de texte, méthodes qui peuvent encore changer.
+- **Xisco** :
+  Ajout d'une documentation complète du git bertopic pour mieux comprendre et pouvoir utiliser 

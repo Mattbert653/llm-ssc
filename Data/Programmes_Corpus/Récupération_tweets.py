@@ -5,7 +5,7 @@ import csv
 BEARER_TOKEN = "AAAAAAAAAAAAAAAAAAAAAAV3zwEAAAAAwBTlJHwmGaKyrZcZWEFkKSGA4k0%3DLNvDfUJGi1iOuA5v6qqng0asJcCehU25Q9sQJ5y54ywfAhowy3"
 
 # 🔍 Requête de recherche (simple et efficace pour test)
-query = "macron lang:fr"
+query = "trump lang:en"
 max_results = 100      # max = 100 par requête
 total_limit = 100      # change à 500+ quand ça marche
 
@@ -25,7 +25,7 @@ for tweet in tweepy.Paginator(
     max_results=max_results
 ).flatten(limit=total_limit):
 
-    if tweet.lang == "fr":
+    if tweet.lang == "en":
         print(f"[{tweet.created_at}] @{tweet.author_id} : {tweet.text[:80]}...")
 
         tweets.append([

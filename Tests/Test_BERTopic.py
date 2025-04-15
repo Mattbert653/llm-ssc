@@ -27,7 +27,7 @@ X = vectorizer.fit_transform(documents)
 X_dense = X.toarray()
 
 # Crée un modèle UMAP avec des paramètres ajustés
-umap_model = UMAP(n_components=1, n_neighbors=5, min_dist=0.1, metric='cosine')
+umap_model = UMAP(n_components=1, n_neighbors=2, min_dist=0.1, metric='cosine')
 
 # Crée un modèle BERTopic avec l'UMAP ajusté (sans n_topics)
 topic_model = BERTopic(umap_model=umap_model)

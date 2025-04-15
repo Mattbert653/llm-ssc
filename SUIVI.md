@@ -174,4 +174,9 @@
    Nous sommes allés à l'ENSAE pour voir nos encadrants et faire une réunion. Nous avons parlé du planning et de où on en était, comment nous nous sentions par rapport au travail, à la répartition des tâches etc ... Pour nous tous semble bien se passer nous avons le sentiment de bien avancer et les tâches sont bien réparties (même si chacun apporte un peu de sa touche à tous ce que les autres font).  
    Nous avons aussi discuté des attentes finales de nos encadrants (clients). La forme que prendrait notre rendu, ce que l'on demandé en entré au client et ce qu'il souhaitait recevoir. On a bien compris que si nous souhaitons finaliser notre travail il faudrait sacrifier quelques aspects, ne pas pousser les fonctionnalités trop loin. Nous ferons une réunion entre nous (élèves) pour envisager notre rendu.
 
-- **Matthieu**:
+
+
+## Mardi 15 avril
+
+- **Théo, Xisco, Matthieu et Jules** :  
+  Réunion pour se mettre d'accord sur les aspects qui nous reste à travailler pour l'implémentation sur notre site final. Ce que l'on va demander en entrée, ce qu'il recevra en sortie. On a défini les différentes méthodes pour les étapes du clustering de texte, méthodes qui peuvent encore changer.

@@ -175,3 +175,4 @@
    Nous avons aussi discuté des attentes finales de nos encadrants (clients). La forme que prendrait notre rendu, ce que l'on demandé en entré au client et ce qu'il souhaitait recevoir. On a bien compris que si nous souhaitons finaliser notre travail il faudrait sacrifier quelques aspects, ne pas pousser les fonctionnalités trop loin. Nous ferons une réunion entre nous (élèves) pour envisager notre rendu.
 
 - **Matthieu**:
+récupération de textes 

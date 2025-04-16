@@ -185,4 +185,11 @@
 - **Théo** :  
   Modification du programme `Clustering_BERTopic.py`, il faut encore faire quelques changements, notamment sur le thème de chaque cluster le résultat n'est pas bon, je pense savoir d'où ça vient je vais essayer de travailler la dessus aujourd'hui et demain.
 
--**Matthieu** : ajout de texte politiques.
+- **Matthieu** :  
+  ajout de texte politiques.  
+  
+## Mercredi 16 avril
+
+- **Théo** :  
+  Comme prévu hier, j'ai modifié le programme `Clustering_BERTopic.py`de telle sorte que l'analyse des topics soit bien faite cette fois. Par ailleurs, j'ai nettoyé un peu mon script, j'en ai fait une fonction ce qui est beaucoup plus clair et attendu pour le frontend de notre site. J'attends un nouveau corpus de texte pour faire de nouveaux testes du programme et apporté les modifications nécessaires.
+

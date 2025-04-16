@@ -16,7 +16,7 @@ embedding_model_str = "gtr-t5-large"
 clustering_method = "kmeans"   
 n_components_pca = 9
 n_clusters = 3                 # utile si clustering_method == "kmeans"
-min_cluster_size = 10           # utile si clustering_method == "hdbscan"
+min_cluster_size = 15          # utile si clustering_method == "hdbscan"
 
 
 embedding_model = SentenceTransformer(embedding_model_str)
@@ -67,6 +67,7 @@ if os.path.exists(model_dir_name):
     print(f" Chargement du modèle BERTopic depuis : {model_dir_name}")
     topic_model = BERTopic.load(model_dir_name)
     topics, probs = topic_model.transform(docs, embeddings=embeddings)
+    print(topics, probs)
 else:
     print(f"  Entraînement d’un nouveau modèle BERTopic ({clustering_method})")
     
@@ -85,6 +86,7 @@ else:
     )
 
     topics, probs = topic_model.fit_transform(docs, embeddings=embeddings)
+    print(topics, probs)
 #on enregistre le model pour ne pas avoir besoin de refaire le calcul à chaque fois
     topic_model.save(
         model_dir_name,

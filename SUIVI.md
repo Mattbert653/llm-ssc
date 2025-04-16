@@ -174,10 +174,6 @@
    Nous sommes allés à l'ENSAE pour voir nos encadrants et faire une réunion. Nous avons parlé du planning et de où on en était, comment nous nous sentions par rapport au travail, à la répartition des tâches etc ... Pour nous tous semble bien se passer nous avons le sentiment de bien avancer et les tâches sont bien réparties (même si chacun apporte un peu de sa touche à tous ce que les autres font).  
    Nous avons aussi discuté des attentes finales de nos encadrants (clients). La forme que prendrait notre rendu, ce que l'on demandé en entré au client et ce qu'il souhaitait recevoir. On a bien compris que si nous souhaitons finaliser notre travail il faudrait sacrifier quelques aspects, ne pas pousser les fonctionnalités trop loin. Nous ferons une réunion entre nous (élèves) pour envisager notre rendu.
 
-<<<<<<< HEAD
-- **Matthieu**:
-récupération de textes 
-=======
 ## Mardi 15 avril
 
 - **Théo, Xisco, Matthieu et Jules** :  
@@ -188,4 +184,4 @@ récupération de textes
 
 - **Théo** :  
   Modification du programme `Clustering_BERTopic.py`, il faut encore faire quelques changements, notamment sur le thème de chaque cluster le résultat n'est pas bon, je pense savoir d'où ça vient je vais essayer de travailler la dessus aujourd'hui et demain.
->>>>>>> 4a4c9235ddfe6264103c90f38b462e7d41568b2d
+

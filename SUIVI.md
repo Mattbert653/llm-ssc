@@ -185,3 +185,4 @@
 - **Théo** :  
   Modification du programme `Clustering_BERTopic.py`, il faut encore faire quelques changements, notamment sur le thème de chaque cluster le résultat n'est pas bon, je pense savoir d'où ça vient je vais essayer de travailler la dessus aujourd'hui et demain.
 
+-**Matthieu** : ajout de texte politiques.

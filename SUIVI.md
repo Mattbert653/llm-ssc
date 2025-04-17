@@ -196,4 +196,5 @@
 ## Jeudi 17 avril
 
 - **Théo** :  
-  Avec les corpus que **Matthieu** a fait j'ai rencontré un problème pour la lecture du .csv : `pandas.errors.ParserError: Error tokenizing data. C error: Expected 1 fields in line 3, saw 2`. Il faut que je trouve la source de l'erreur. Il est important que pour n'importe quel corpus qui contient une colonne de nommé "text" le programme fonctionne.
+  Avec les corpus que **Matthieu** a fait j'ai rencontré un problème pour la lecture du .csv : `pandas.errors.ParserError: Error tokenizing data. C error: Expected 1 fields in line 3, saw 2`. Il faut que je trouve la source de l'erreur. Il est important que pour n'importe quel corpus qui contient une colonne de nommé "text" le programme fonctionne.  
+  

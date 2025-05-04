@@ -50,7 +50,7 @@ def pipeline_bertopic(
 
     if os.path.exists(embedding_file_path):
         print(f" Chargement des embeddings depuis : {embedding_file_path}")
-        embeddings = np.load(embedding_file_path)
+        embeddings = np.load(embedding_file_path) 
     else:
         print(f"  Calcul des embeddings avec : {embedding_model_str}")
         embeddings = embedding_model_str.encode(docs, show_progress_bar=True)

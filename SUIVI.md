@@ -180,7 +180,7 @@
   Réunion pour se mettre d'accord sur les aspects qui nous reste à travailler pour l'implémentation sur notre site final. Ce que l'on va demander en entrée, ce qu'il recevra en sortie. On a défini les différentes méthodes pour les étapes du clustering de texte, méthodes qui peuvent encore changer.
 
 - **Xisco** :
-  Ajout d'une documentation complète du git bertopic pour mieux comprendre et pouvoir utiliser
+  Ajout d'une documentation complète du git bertopic pour mieux comprendre et pouvoir utiliser.
 
 - **Théo** :  
   Modification du programme `Clustering_BERTopic.py`, il faut encore faire quelques changements, notamment sur le thème de chaque cluster le résultat n'est pas bon, je pense savoir d'où ça vient je vais essayer de travailler la dessus aujourd'hui et demain.

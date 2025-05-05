@@ -11,7 +11,7 @@ from sklearn.decomposition import PCA
 from sklearn.cluster import KMeans
 import hdbscan
 
-# Prétraitement global (conserve ton code existant)
+# Prétraitement global 
 tokenizer = RegexpTokenizer(r'\w+')
 stop_words = set(stopwords.words('english'))
 rhythmic_sounds = {
@@ -30,6 +30,7 @@ def pretrait_text(text):
 
 def pipeline_bertopic(
     csv_path,
+    save, 
     text_column="text",
     embedding_model_str="gtr-t5-large",
     clustering_method="kmeans",
@@ -47,16 +48,16 @@ def pipeline_bertopic(
 
     # Embeddings
     os.makedirs("Embeddings", exist_ok=True)
+    embedding_model = SentenceTransformer(embedding_model_str)
 
     if os.path.exists(embedding_file_path):
         print(f" Chargement des embeddings depuis : {embedding_file_path}")
         embeddings = np.load(embedding_file_path) 
     else:
         print(f"  Calcul des embeddings avec : {embedding_model_str}")
-        embeddings = embedding_model_str.encode(docs, show_progress_bar=True)
+        embeddings = embedding_model.encode(docs, show_progress_bar=True)
         np.save(embedding_file_path, embeddings)
         print(f" Embeddings sauvegardés dans : {embedding_file_path}")
-
 
     # Clustering model
     if clustering_method == "hdbscan":
@@ -73,7 +74,7 @@ def pipeline_bertopic(
 
     # Modèle BERTopic
     topic_model = BERTopic(
-        embedding_model=embedding_model_str,
+        embedding_model=embedding_model,
         umap_model=PCA(n_components=n_components_pca),
         hdbscan_model=cluster_model,
         calculate_probabilities=True
@@ -112,13 +113,47 @@ def pipeline_bertopic(
         )
         fig.show()
 
+    # enregistrement du nouveau corpus 
+    if save == True:
+        df["topic"] = topics
+        output_dir = "Clusters_CSV"
+        os.makedirs(output_dir, exist_ok=True)
+
+        corpus_name = os.path.splitext(os.path.basename(csv_path))[0]
+
+        for topic_id in sorted(set(topics)):
+            cluster_df = df[df["topic"] == topic_id].copy()
+            nb_docs = len(cluster_df)
+
+            if topic_id != -1:
+                keywords = topic_model.get_topic(topic_id)
+                top_keywords = ", ".join([word for word, _ in keywords])
+            else:
+                top_keywords = "No topic"
+
+            cluster_df["top_keywords"] = top_keywords
+
+            filename = f"{output_dir}/{corpus_name}_cluster_{topic_id}_{nb_docs}_docs.csv"
+            if not os.path.exists(filename):
+                cluster_df.to_csv(filename, index=False)
+                print(f"📁 Fichier créé : {filename}")
+            else:
+                print(f"  Fichier déjà existant, non enregistré : {filename}")
+
+
+
     return topic_model, topics, probs
 
 if __name__ == "__main__":
     pipeline_bertopic(
-        csv_path="../Data/Corpus_Textes/rap_nettoye.csv",
-        embedding_model_str="gtr-t5-large",
+        csv_path="./Data/Corpus_Textes/youtube_comments2.csv",
+        embedding_model_str="all-MiniLM-L6-v2",
         clustering_method="kmeans",
-        n_clusters=3,
+        n_clusters=3
+        ,
+        min_cluster_size=10,
+        text_column="text",
+        show_plot=True,
+        save=True,
         n_components_pca=9
     )

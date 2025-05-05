@@ -67,7 +67,7 @@ def reduce_dimension_3D(embeddings, method="pca"):
 # Clustering avec HDBSCAN ou KMeans
 def clustering(embeddings, min, n_cluster, method="hdbscan"):
     if method == "hdbscan":
-        clusterer = hdbscan.HDBSCAN(min_cluster_size=min, metric='euclidean', cluster_selection_method='eom') 
+        clusterer = hdbscan.HDBSCAN(min_cluster_size=min, metric='cosine', cluster_selection_method='eom') 
         return clusterer.fit_predict(embeddings) 
     elif method == "KMeans":
         clusterer = KMeans(n_clusters = n_cluster, random_state=42 )
@@ -168,7 +168,7 @@ def main():
     text_column = "text"  
     df = load_data(filename, text_column)
     modèle = 'gtr-t5-large' # modèle BERT à utiliser
-    méthode = "KMeans"
+    méthode = "hdbscan" # méthode de clustering à utiliser
     n_cluster = 3
     embeddings_path = os.path.join("Embeddings", f"emb_BERT_{modèle}.npy")
     taille_min = 20 # à choisir (taille miniale d'un cluster)

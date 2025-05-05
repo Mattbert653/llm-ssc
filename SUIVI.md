@@ -210,6 +210,7 @@
   Sous les conseils de nos encadrants, il faut changer la méthode `euclidean` de `hdbscan`. Il faut maintenant chercher quelle est bonne méthode. Je n'ai pas encore réussiv à trouver quelle méthode utiliser.  
   J'ai aussi modifié `Clustering_BERTopic`pour qu'il renvoie un autant de csv qu'il y a de cluster, avec les textes de chaque cluster pour les trier.
 
-- **Matthieu** : Avancement du rapport sur les enjeux environnementaux et sociétaux : Rédaction d'une nouvelle section du rapport dédiée à l’analyse des enjeux environnementaux et sociaux liés au projet. 
-Développement des impacts potentiels du numérique sur l’environnement (consommation énergétique, obsolescence des équipements, stockage des données) ainsi que les aspects sociétaux (accessibilité, inclusion, fracture numérique). 
-Cette partie vise à montrer une prise en compte responsable des problématiques actuelles dans la conception du projet. 
+- **Matthieu** :  
+  Avancement du rapport sur les enjeux environnementaux et sociétaux : Rédaction d'une nouvelle section du rapport dédiée à l’analyse des enjeux environnementaux et sociaux liés au projet.
+  Développement des impacts potentiels du numérique sur l’environnement (consommation énergétique, obsolescence des équipements, stockage des données) ainsi que les aspects sociétaux (accessibilité, inclusion, fracture numérique).
+  Cette partie vise à montrer une prise en compte responsable des problématiques actuelles dans la conception du projet.

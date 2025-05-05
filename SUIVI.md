@@ -204,4 +204,4 @@ Les textes seront vectorisés avec BERT pour permettre une classification automa
 ## Lundi 5 mai
 
 - **Xisco** :
-Travail sur le scrapping de commentaire youtube dans l'objectif de créer un corpus de textes.
+  Travail sur le scrapping de commentaire youtube dans l'objectif de créer un corpus de textes.

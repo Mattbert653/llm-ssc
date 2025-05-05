@@ -204,6 +204,7 @@
 
 - **Xisco** :  
   Travail sur le scrapping de commentaire youtube dans l'objectif de créer un corpus de textes.
+  Le code sur youtube fonctionne, le scrapping a permis de donner des csv.
 
 - **Théo** :  
   Sous les conseils de nos encadrants, il faut changer la méthode `euclidean` de `hdbscan`. Il faut maintenant chercher quelle est bonne méthode. Je n'ai pas encore réussiv à trouver quelle méthode utiliser.  

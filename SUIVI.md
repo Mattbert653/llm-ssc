@@ -221,7 +221,7 @@
 
   J'ai également scrapé des commentaires sur youtube afin de continuer de constituer le corpus de texte.
 
-  - **Jules** : 
+- **Jules** : 
   Scrapping de commentaire youtube dans l'objectif de créer un corpus de textes sur des vidéos politiques et shorts youtube.
   Utilisation de ces fichiers csv pour le clustering avec **Théo**.
   

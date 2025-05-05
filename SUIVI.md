@@ -186,10 +186,9 @@
   Modification du programme `Clustering_BERTopic.py`, il faut encore faire quelques changements, notamment sur le thème de chaque cluster le résultat n'est pas bon, je pense savoir d'où ça vient je vais essayer de travailler la dessus aujourd'hui et demain.
 
 - **Matthieu** :  
-Ajout de textes politiques : Recherche et ajout de discours politiques issus des élections présidentielles américaines depuis 25 ans. 
-Constitution progressive d’un corpus structuré couvrant plusieurs cycles électoraux. L’objectif est d’analyser les thématiques abordées par les candidats à travers le temps. 
-Les textes seront vectorisés avec BERT pour permettre une classification automatique par clustering. Cette analyse thématique servira à comparer les priorités politiques selon les époques, à repérer les évolutions du discours et à identifier des groupes de thèmes récurrents ou émergents.
-
+  Ajout de textes politiques : Recherche et ajout de discours politiques issus des élections présidentielles américaines depuis 25 ans.
+  Constitution progressive d’un corpus structuré couvrant plusieurs cycles électoraux. L’objectif est d’analyser les thématiques abordées par les candidats à travers le temps.
+  Les textes seront vectorisés avec BERT pour permettre une classification automatique par clustering. Cette analyse thématique servira à comparer les priorités politiques selon les époques, à repérer les évolutions du discours et à identifier des groupes de thèmes récurrents ou émergents.
 
 ## Mercredi 16 avril
 
@@ -199,11 +198,11 @@ Les textes seront vectorisés avec BERT pour permettre une classification automa
 ## Jeudi 17 avril
 
 - **Théo** :  
-  Avec les corpus que **Matthieu** a fait j'ai rencontré un problème pour la lecture du .csv : `pandas.errors.ParserError: Error tokenizing data. C error: Expected 1 fields in line 3, saw 2`. Il faut que je trouve la source de l'erreur. Il est important que pour n'importe quel corpus qui contient une colonne de nommé "text" le programme fonctionne.  
-  
+  Avec les corpus que **Matthieu** a fait j'ai rencontré un problème pour la lecture du .csv : `pandas.errors.ParserError: Error tokenizing data. C error: Expected 1 fields in line 3, saw 2`. Il faut que je trouve la source de l'erreur. Il est important que pour n'importe quel corpus qui contient une colonne de nommé "text" le programme fonctionne.
+
 ## Lundi 5 mai
 
-- **Xisco** :
+- **Xisco** :  
   Travail sur le scrapping de commentaire youtube dans l'objectif de créer un corpus de textes.
 
 - **Théo** :  

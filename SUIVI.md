@@ -205,3 +205,6 @@ Les textes seront vectorisés avec BERT pour permettre une classification automa
 
 - **Xisco** :
   Travail sur le scrapping de commentaire youtube dans l'objectif de créer un corpus de textes.
+
+- **Théo** :  
+  Sous les conseils de nos encadrants, il faut changer la méthode `eucliean` de `hdbscan`. Il faut maintenant chercher quel bonne méthode.

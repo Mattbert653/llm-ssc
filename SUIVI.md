@@ -201,3 +201,7 @@ Les textes seront vectorisés avec BERT pour permettre une classification automa
 - **Théo** :  
   Avec les corpus que **Matthieu** a fait j'ai rencontré un problème pour la lecture du .csv : `pandas.errors.ParserError: Error tokenizing data. C error: Expected 1 fields in line 3, saw 2`. Il faut que je trouve la source de l'erreur. Il est important que pour n'importe quel corpus qui contient une colonne de nommé "text" le programme fonctionne.  
   
+## Lundi 5 mai
+
+- **Xisco** :
+Travail sur le scrapping de commentaire youtube dans l'objectif de créer un corpus de textes.

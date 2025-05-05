@@ -183,7 +183,10 @@
   Ajout d'une documentation complète du git bertopic pour mieux comprendre et pouvoir utiliser.
 
 - **Théo** :  
-  Modification du programme `Clustering_BERTopic.py`, il faut encore faire quelques changements, notamment sur le thème de chaque cluster le résultat n'est pas bon, je pense savoir d'où ça vient je vais essayer de travailler la dessus aujourd'hui et demain.
+  Modification du programme `Clustering_BERTopic.py` avec **Jules** , il faut encore faire quelques changements, notamment sur le thème de chaque cluster le résultat n'est pas bon, je pense savoir d'où ça vient je vais essayer de travailler la dessus aujourd'hui et demain.
+
+- **Jules** :
+  Modification du programme `Clustering_BERTopic.py` avec **Théo**
 
 - **Matthieu** :  
   Ajout de textes politiques : Recherche et ajout de discours politiques issus des élections présidentielles américaines depuis 25 ans.
@@ -202,6 +205,7 @@
 
 ## Lundi 5 mai
 
+
 - **Xisco** :  
   Travail sur le scrapping de commentaire youtube dans l'objectif de créer un corpus de textes.
   Le code sur youtube fonctionne, le scrapping a permis de donner des csv.
@@ -216,3 +220,8 @@
   Cette partie vise à montrer une prise en compte responsable des problématiques actuelles dans la conception du projet.
 
   J'ai également scrapé des commentaires sur youtube afin de continuer de constituer le corpus de texte.
+
+- **Jules** : 
+  Scrapping de commentaire youtube dans l'objectif de créer un corpus de textes sur des vidéos politiques et shorts youtube.
+  Utilisation de ces fichiers csv pour le clustering avec **Théo**.
+  

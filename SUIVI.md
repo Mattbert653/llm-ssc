@@ -186,7 +186,10 @@
   Modification du programme `Clustering_BERTopic.py`, il faut encore faire quelques changements, notamment sur le thème de chaque cluster le résultat n'est pas bon, je pense savoir d'où ça vient je vais essayer de travailler la dessus aujourd'hui et demain.
 
 - **Matthieu** :  
-  ajout de texte politiques.
+Ajout de textes politiques : Recherche et ajout de discours politiques issus des élections présidentielles américaines depuis 25 ans. 
+Constitution progressive d’un corpus structuré couvrant plusieurs cycles électoraux. L’objectif est d’analyser les thématiques abordées par les candidats à travers le temps. 
+Les textes seront vectorisés avec BERT pour permettre une classification automatique par clustering. Cette analyse thématique servira à comparer les priorités politiques selon les époques, à repérer les évolutions du discours et à identifier des groupes de thèmes récurrents ou émergents.
+
 
 ## Mercredi 16 avril
 

@@ -214,3 +214,5 @@
   Avancement du rapport sur les enjeux environnementaux et sociétaux : Rédaction d'une nouvelle section du rapport dédiée à l’analyse des enjeux environnementaux et sociaux liés au projet.
   Développement des impacts potentiels du numérique sur l’environnement (consommation énergétique, obsolescence des équipements, stockage des données) ainsi que les aspects sociétaux (accessibilité, inclusion, fracture numérique).
   Cette partie vise à montrer une prise en compte responsable des problématiques actuelles dans la conception du projet.
+
+  J'ai également scrapé des commentaires sur youtube afin de continuer de constituer le corpus de texte.

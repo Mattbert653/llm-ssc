@@ -32,7 +32,7 @@ def pipeline_bertopic(
     csv_path,
     save, 
     text_column="text",
-    embedding_model_str="gtr-t5-large",
+    embedding_model_str="all-MiniLM-L6-v2",
     clustering_method="kmeans",
     n_components_pca=9,
     n_clusters=3,
@@ -44,7 +44,8 @@ def pipeline_bertopic(
     df[text_column] = df[text_column].astype(str)
     df["clean_text"] = df[text_column].apply(pretrait_text)
     docs = df["clean_text"].tolist()
-    embedding_file_path = f"Embeddings/emb_BERT_{embedding_model_str}.npy"
+    base_name = os.path.splitext(os.path.basename(csv_path))[0]
+    embedding_file_path = f"Embeddings/emb_BERT_{embedding_model_str}_{base_name}.npy"
 
     # Embeddings
     os.makedirs("Embeddings", exist_ok=True)
@@ -133,7 +134,7 @@ def pipeline_bertopic(
 
             cluster_df["top_keywords"] = top_keywords
 
-            filename = f"{output_dir}/{corpus_name}_cluster_{topic_id}_{nb_docs}_docs.csv"
+            filename = f"{output_dir}/{corpus_name}_{topic_id}_{clustering_method}_docs.csv"
             if not os.path.exists(filename):
                 cluster_df.to_csv(filename, index=False)
                 print(f"📁 Fichier créé : {filename}")
@@ -146,7 +147,7 @@ def pipeline_bertopic(
 
 if __name__ == "__main__":
     pipeline_bertopic(
-        csv_path="./Data/Corpus_Textes/youtube_comments2.csv",
+        csv_path="../Data/Corpus_Textes/youtube_comments2.csv",
         embedding_model_str="all-MiniLM-L6-v2",
         clustering_method="kmeans",
         n_clusters=3

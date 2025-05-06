@@ -9,6 +9,7 @@ import umap
 import numpy as np
 
 
+
 def load_data(filename, text_column="text"):
     df = pd.read_csv(filename) # charger le fichier CSV
     if text_column not in df.columns: # vérifier si la colonne existe
@@ -18,11 +19,12 @@ def load_data(filename, text_column="text"):
     df["text"] = df[text_column]  # normalisation du nom de colonne
     return df
 
-filename = "../Corpus-texte/rap_nettoye.csv"
+filename = "../Data/Corpus_Textes/youtube_comments2.csv"
 text_column = "text"  
+embedding_model_str = "all-MiniLM-L6-v2"
 df = load_data(filename, text_column)
 base_name = os.path.splitext(os.path.basename(filename))[0]
-embeddings_path = f"{base_name}_embeddings.npy" # selon le corpus le nom du fichier change
+embeddings_path = f"Embeddings/emb_BERT_{embedding_model_str}_{base_name}.npy" # selon le corpus le nom du fichier change
 taille_min = 15
 dim = 8
 print("Chargement des embeddings depuis le fichier...")

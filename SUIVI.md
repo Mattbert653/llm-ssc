@@ -203,13 +203,12 @@
 - **Théo** :  
   Avec les corpus que **Matthieu** a fait j'ai rencontré un problème pour la lecture du .csv : `pandas.errors.ParserError: Error tokenizing data. C error: Expected 1 fields in line 3, saw 2`. Il faut que je trouve la source de l'erreur. Il est important que pour n'importe quel corpus qui contient une colonne de nommé "text" le programme fonctionne.
 
-## Mardi 29 avril  
+## Mardi 29 avril
 
 - **Groupe (Xisco, Matthieu, Jules, Théo)** :  
   Réunion entre nous, pour s'organiser sur le projet durant le P4, et faire un retour sur notre avancé sur le planning.
 
 ## Lundi 5 mai
-
 
 - **Xisco** :  
   Travail sur le scrapping de commentaire youtube dans l'objectif de créer un corpus de textes.
@@ -226,7 +225,6 @@
 
   J'ai également scrapé des commentaires sur youtube afin de continuer de constituer le corpus de texte.
 
-- **Jules** : 
+- **Jules** :
   Scrapping de commentaire youtube dans l'objectif de créer un corpus de textes sur des vidéos politiques et shorts youtube.
   Utilisation de ces fichiers csv pour le clustering avec **Théo**.
-  

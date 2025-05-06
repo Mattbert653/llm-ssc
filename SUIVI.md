@@ -228,3 +228,8 @@
 - **Jules** :
   Scrapping de commentaire youtube dans l'objectif de créer un corpus de textes sur des vidéos politiques et shorts youtube.
   Utilisation de ces fichiers csv pour le clustering avec **Théo**.
+
+## Mardi 6 mai  
+
+- **Théo** :  
+  Modification de `counter_cluster.py`pour pouvoir trouver les paramètres optimaux. J'ai remarqué aussi qu'il y avait des erreurs dans l'enregostrements des embeddings.

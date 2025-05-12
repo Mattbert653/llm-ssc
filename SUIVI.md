@@ -235,3 +235,8 @@
   Modification de `counter_cluster.py`pour pouvoir trouver les paramètres optimaux. J'ai remarqué aussi qu'il y avait des erreurs dans l'enregostrements des embeddings.
 - **Xisco** :
 Travaille sur le scrapping de commentaire sous les vidéos youtube (retrait des smileys notamment)
+- **Matthieu** :  travail sur `counter_cluster.py` et `Clustering_BERTopic` pour que tester différents paramètres sur les cluster. constat qu'il existe une limite à partir de laquelle les cluster sont très imprécis.
+
+## Lundi 12 mai
+
+

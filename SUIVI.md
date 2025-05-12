@@ -239,5 +239,6 @@ Travaille sur le scrapping de commentaire sous les vidéos youtube (retrait des 
 
 ## Lundi 12 mai
 - **Matthieu** : j'ai travaillé sur le rendu des enjeux sociiaux et environnementaux de notre projet, ajout de l'article du monde qui utilise notre outils.
+J'ai également commencé le site internet qui va permettre de livrer le produit à nos encadrants.
 
 

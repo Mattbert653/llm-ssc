@@ -9,16 +9,18 @@ Notre projet s’inscrit dans cette approche. Nous voulons utiliser les outils n
 Nous pensons que cette méthode peut rendre les sciences humaines plus précises. Elle permet d’aborder des sujets sensibles avec des bases solides, en s’appuyant sur des données et des faits plutôt que sur des impressions ou des émotions.
 
 # Enjeux environnementaux : 
-L’essor des grands modèles de langage a transformé les usages du NLP, mais il a aussi introduit une consommation énergétique préoccupante. L’entraînement de GPT-3, par exemple, a nécessité 355 années-GPU et aurait généré environ 552 tonnes de CO₂ (équivalent à plus de 120 allers-retours Paris–New York en avion) selon des estimations compilées par Patterson et al. (2021) et corroborées par OpenAI. D’autres travaux, comme ceux de Strubell et al. (2019), ont souligné que le simple fine-tuning de BERT sur une tâche comme le question answering pouvait générer l’équivalent de 1,5 tonne de CO₂ — soit les émissions annuelles d’un Français moyen pour le chauffage résidentiel.
-Face à ces constats, notre projet — à l’image de la démarche de nos encadrants — assume une position de sobriété technologique. Nous faisons le choix de ne pas utiliser les grands modèles de type GPT (comme GPT-3, LLaMA ou PaLM), non par contrainte technique, mais par cohérence environnementale. Ce choix est fondé sur un principe : l’analyse thématique de textes en sciences sociales peut être rigoureuse sans être énergivore.
-Nous utilisons à la place des modèles compacts mais performants comme MiniLM (33 millions de paramètres) ou GTR-T5 (~335 millions), qui permettent de générer des embeddings sémantiques de qualité avec un impact énergétique réduit d’un facteur 10 à 100 par rapport aux très grands modèles. Ces choix ne sacrifient ni la précision des regroupements, ni la finesse de l’analyse linguistique.
-En complément, nous avons intégré plusieurs pratiques pour réduire l’empreinte computationnelle globale :
-Mise en cache systématique des embeddings pour éviter les recalculs à chaque exécution ;
-Réduction de dimension précoce (via PCA ou UMAP), limitant le poids des opérations ultérieures ;
-Utilisation de clustering local sur des vecteurs réduits, évitant les algorithmes coûteux en O(n²) ;
-Désactivation des inférences redondantes sur GPU ou cloud, en privilégiant le calcul local optimisé.
-Ces décisions s’inscrivent dans une vision d’une intelligence artificielle responsable, capable de produire des résultats utiles dans des contextes sociaux sensibles, sans aggraver la pression écologique liée à l’extraction de données et à l’entraînement de modèles surdimensionnés.
-En définitive, notre projet démontre qu’un traitement automatique des textes rigoureux, reproductible et utile peut être réalisé sans dépendre des modèles les plus énergivores du marché, en cohérence avec les principes d’une ingénierie sobre, éthique et durable.
+Les grands modèles de langage, comme GPT-3, ont profondément transformé l’analyse de texte automatique. Cependant, cette révolution s’accompagne d’une consommation énergétique très élevée. Par exemple, entraîner **GPT-3** a nécessité l’équivalent de **355 années-GPU** et a généré environ **552 tonnes de CO₂**, ce qui correspond à plus de **120 allers-retours Paris–New York en avion** (Patterson et al., 2021). D’autres travaux, comme ceux de **Strubell et al. (2019)**, ont montré que même le réglage fin (fine-tuning) de modèles comme **BERT** peut entraîner des émissions significatives. Une simple adaptation de BERT pour une tâche spécifique, comme le question answering, peut produire **1,5 tonne de CO₂**, soit les émissions annuelles d’un Français moyen pour le chauffage.
+
+Face à cette réalité, notre projet s’inscrit dans une démarche de sobriété technologique. Plutôt que d’utiliser de grands modèles de type **GPT-3, LLaMA ou PaLM**, nous avons opté pour des modèles compacts mais performants. Parmi eux, **MiniLM (33 millions de paramètres)** et **GTR-T5 (\~335 millions)**. Ces modèles nous permettent de produire des représentations sémantiques de qualité tout en réduisant notre impact énergétique. Concrètement, leur consommation est jusqu’à **100 fois inférieure** à celle des grands modèles, sans sacrifier la précision ni la pertinence des analyses.
+
+En plus de cette sélection de modèles, nous avons intégré plusieurs pratiques pour réduire davantage notre empreinte écologique :
+
+* Une mise en cache systématique des représentations pour éviter les recalculs inutiles à chaque exécution.
+* Une réduction de dimension précoce (via des méthodes comme **PCA ou UMAP**), ce qui limite le poids des opérations ultérieures.
+* Un regroupement (clustering) des textes sur des vecteurs réduits, ce qui permet d’éviter des algorithmes coûteux en **O(n²)**.
+* Une désactivation des inférences redondantes sur **GPU ou cloud**, en privilégiant un calcul local optimisé.
+
+Ces choix ne se limitent pas à une simple optimisation technique. Ils reflètent une vision plus large : celle d’une intelligence artificielle responsable, capable de produire des résultats utiles et rigoureux tout en minimisant son impact environnemental. Nous prouvons ainsi qu’il est possible de concilier efficacité technologique et respect de la planète, en évitant les excès énergétiques souvent associés aux modèles de grande taille.
 
 ## Références :
 [Strubell, E., Ganesh, A., & McCallum, A. (2019). Energy and Policy Considerations for Deep Learning in NLP. arXiv:1906.02243]

@@ -233,3 +233,5 @@
 
 - **Théo** :  
   Modification de `counter_cluster.py`pour pouvoir trouver les paramètres optimaux. J'ai remarqué aussi qu'il y avait des erreurs dans l'enregostrements des embeddings.
+- **Xisco** :
+Travaille sur le scrapping de commentaire sous les vidéos youtube (retrait des smileys notamment)

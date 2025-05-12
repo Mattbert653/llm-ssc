@@ -234,11 +234,14 @@
 - **Théo** :  
   Modification de `counter_cluster.py`pour pouvoir trouver les paramètres optimaux. J'ai remarqué aussi qu'il y avait des erreurs dans l'enregostrements des embeddings.
 - **Xisco** :
-Travaille sur le scrapping de commentaire sous les vidéos youtube (retrait des smileys notamment)
-- **Matthieu** :  travail sur `counter_cluster.py` et `Clustering_BERTopic` pour que tester différents paramètres sur les cluster. constat qu'il existe une limite à partir de laquelle les cluster sont très imprécis.
+  Travaille sur le scrapping de commentaire sous les vidéos youtube (retrait des smileys notamment)
+- **Matthieu** :  
+  travail sur `counter_cluster.py` et `Clustering_BERTopic` pour que tester différents paramètres sur les cluster. constat qu'il existe une limite à partir de laquelle les cluster sont très imprécis.
 
 ## Lundi 12 mai
-- **Matthieu** : j'ai travaillé sur le rendu des enjeux sociiaux et environnementaux de notre projet, ajout de l'article du monde qui utilise notre outils.
-J'ai également commencé le site internet qui va permettre de livrer le produit à nos encadrants.
 
+- **Matthieu** :  
+  j'ai travaillé sur le rendu des enjeux sociiaux et environnementaux de notre projet, ajout de l'article du monde qui utilise notre outils.
+  J'ai également commencé le site internet qui va permettre de livrer le produit à nos encadrants.
 
+- **Théo**

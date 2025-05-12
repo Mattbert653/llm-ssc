@@ -238,5 +238,6 @@ Travaille sur le scrapping de commentaire sous les vidéos youtube (retrait des 
 - **Matthieu** :  travail sur `counter_cluster.py` et `Clustering_BERTopic` pour que tester différents paramètres sur les cluster. constat qu'il existe une limite à partir de laquelle les cluster sont très imprécis.
 
 ## Lundi 12 mai
+- **Matthieu** : j'ai travaillé sur le rendu des enjeux sociiaux et environnementaux de notre projet, ajout de l'article du monde qui utilise notre outils.
 
 

@@ -246,3 +246,5 @@
 
 - **Théo** :  
   J'ai essayé de retravailler la `metric`pour `hdbscan`. J'ai trouvé qu'il fallait utiliser `cosine`, mais le résultat n'est pas bon. j'ai essayé de changer les types de mes embeddings mais ça ne fonctionne pas. On va rester donc sur `kmeans`la méthode la plus optimale.
+- **Xisco** :
+Fin de la rédaction du rapport environemental.

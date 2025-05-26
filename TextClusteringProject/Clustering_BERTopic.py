@@ -10,6 +10,11 @@ from sentence_transformers import SentenceTransformer
 from sklearn.decomposition import PCA
 from sklearn.cluster import KMeans
 import hdbscan
+import umap
+
+from bertopic.vectorizers import ClassTfidfTransformer
+
+# Assurez-vous d'avoir les bibliothèques nécessaires installées :
 
 # Prétraitement global 
 tokenizer = RegexpTokenizer(r'\w+')
@@ -27,18 +32,30 @@ def pretrait_text(text):
     tokens = [word for word in tokens if word not in custom_stopwords and len(word) > 2]
     return ' '.join(tokens)
 
+def formuler_theme(keywords):
+    mots = [word for word, _ in keywords][:5]
+    if not mots:
+        return "Aucun thème identifiable"
+    return "Thème : " + ", ".join(mots).capitalize()
 
 def pipeline_bertopic(
     csv_path,
     save, 
-    text_column="text",
-    embedding_model_str="all-MiniLM-L6-v2",
-    clustering_method="kmeans",
-    n_components_pca=9,
-    n_clusters=3,
-    min_cluster_size=15,
-    show_plot=True
+    text_column,
+    embedding_model_str,
+    clustering_method,
+    n_components_pca,
+    n_clusters,
+    min_cluster_size,
+    show_plot
 ):
+    
+    umap_model = umap.UMAP(
+        n_neighbors=15,
+        n_components=n_components_pca,
+        metric='cosine',
+        random_state=42
+)
     # Chargement des données
     df = pd.read_csv(csv_path).dropna(subset=[text_column])
     df[text_column] = df[text_column].astype(str)
@@ -53,7 +70,7 @@ def pipeline_bertopic(
 
     if os.path.exists(embedding_file_path):
         print(f" Chargement des embeddings depuis : {embedding_file_path}")
-        embeddings = np.load(embedding_file_path) 
+        embeddings = np.load(embedding_file_path)
     else:
         print(f"  Calcul des embeddings avec : {embedding_model_str}")
         embeddings = embedding_model.encode(docs, show_progress_bar=True)
@@ -64,7 +81,8 @@ def pipeline_bertopic(
     if clustering_method == "hdbscan":
         cluster_model = hdbscan.HDBSCAN(
             min_cluster_size=min_cluster_size,
-            metric='euclidean',
+            metric='cosine',
+            algorithm='generic',
             cluster_selection_method='eom',
             prediction_data=True
         )
@@ -74,14 +92,19 @@ def pipeline_bertopic(
         raise ValueError("Méthode de clustering non reconnue. Utilise 'hdbscan' ou 'kmeans'.")
 
     # Modèle BERTopic
+    ctfidf_model = ClassTfidfTransformer(
+    reduce_frequent_words=True )  # Réduit l'impact des mots trop fréquents
     topic_model = BERTopic(
         embedding_model=embedding_model,
         umap_model=PCA(n_components=n_components_pca),
         hdbscan_model=cluster_model,
+        ctfidf_model=ctfidf_model,
         calculate_probabilities=True
     )
 
     topics, probs = topic_model.fit_transform(docs, embeddings=embeddings)
+
+
 
     # Analyse des topics
     topic_info = topic_model.get_topic_info()
@@ -96,6 +119,7 @@ def pipeline_bertopic(
             print(f" - {word}")
 
     # Visualisation
+
     if show_plot:
         reducer_2d = PCA(n_components=2)
         embeddings_2d = reducer_2d.fit_transform(embeddings)
@@ -113,6 +137,7 @@ def pipeline_bertopic(
             hover_data=["text"]
         )
         fig.show()
+
 
     # enregistrement du nouveau corpus 
     if save == True:
@@ -133,6 +158,8 @@ def pipeline_bertopic(
                 top_keywords = "No topic"
 
             cluster_df["top_keywords"] = top_keywords
+            cluster_df["theme"] = formuler_theme(keywords) #ajoute le thème formulé au .csv
+
 
             filename = f"{output_dir}/{corpus_name}_{topic_id}_{clustering_method}_docs.csv"
             if not os.path.exists(filename):
@@ -147,14 +174,13 @@ def pipeline_bertopic(
 
 if __name__ == "__main__":
     pipeline_bertopic(
-        csv_path="../Data/Corpus_Textes/youtube_comments2.csv",
+        csv_path="../Data/Corpus_Textes/rap_nettoye.csv",
         embedding_model_str="all-MiniLM-L6-v2",
         clustering_method="kmeans",
-        n_clusters=3
-        ,
-        min_cluster_size=10,
+        n_clusters=2,
+        min_cluster_size=20,
         text_column="text",
         show_plot=True,
         save=True,
-        n_components_pca=9
+        n_components_pca=5
     )

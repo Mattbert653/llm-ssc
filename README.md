@@ -29,9 +29,10 @@ Pour cela on a développé une application web facile d'accès et d'utilisation 
 4. **Clustering non supervisé** avec KMeans
 5. **Extraction de thèmes** via BERTopic et c-TF-IDF
 6. **Export** des résultats en CSV + visualisation interactive avec Plotly
+  
 
-Pour voir l'implémentation de la pipeline final : [Clustering_BERTopic](./TextClusteringProject/Clusterig_BERTopic.py)
-Pour comprendre mieux son implémentation, vous pouvez regardez le notebook prévu à cet effet : [Notebook_clustering](./TextClusteringProject/Notebook_clustering.ipynb)
+Pour voir l'implémentation de la pipeline final : [Clustering_BERTopic](./TextClusteringProject/Clustering_BERTopic.py)
+Pour comprendre mieux son implémentation, vous pouvez regardez le notebook prévu à cet effet : [Notebook_clustering](./TextClusteringProject/NoteBook_Clustering.ipynb)
 ---
 
 ## 🛠️ Lancer le projet

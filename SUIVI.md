@@ -250,5 +250,14 @@
 Fin de la rédaction du rapport environemental.
 
 ## Lundi 26 mai
-- **Matthieu** : J'ai travaillé sur le site web que nous allons rendre à nos encadrants. J'utilise d'après leur conseil l'application streamlits.
-Le développement avance bien, le site a pour vocation d'envoyer une entrée des textes et d'en sortir les thèmes principaux en sortie.
+
+- **Matthieu** : 
+  J'ai travaillé sur le site web que nous allons rendre à nos encadrants. J'utilise d'après leur conseil l'application streamlits.
+  Le développement avance bien, le site a pour vocation d'envoyer une entrée des textes et d'en sortir les thèmes principaux en sortie.
+
+- **Théo** :  
+  Amélioration de la recherche de thème dans [Clustering_BERTopic](./TextClusteringProject/Clusterig_BERTopic.py). Il suffisait de réduire l'impact de la fréquence des mots (longues recherches sur le fonctionnement de cTF-IDF).  
+  ```python
+    ctfidf_model = ClassTfidfTransformer(
+    reduce_frequent_words=True )  # Réduit l'impact des mots trop fréquents
+    ```

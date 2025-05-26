@@ -32,7 +32,6 @@ Pour cela on a développé une application web facile d'accès et d'utilisation 
   
 
 Pour voir l'implémentation de la pipeline final : [Clustering_BERTopic](./TextClusteringProject/Clustering_BERTopic.py). 
-
 Pour comprendre mieux son implémentation, vous pouvez regardez le notebook prévu à cet effet : [Notebook_clustering](./TextClusteringProject/NoteBook_Clustering.ipynb). 
 
 ---

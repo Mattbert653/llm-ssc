@@ -251,4 +251,4 @@ Fin de la rédaction du rapport environemental.
 
 ## Lundi 26 mai
 - **Matthieu** : J'ai travaillé sur le site web que nous allons rendre à nos encadrants. J'utilise d'après leur conseil l'application streamlits.
-Le développement avance bien, le site a pour vocation d'encoyer une entrée des textes et d'en sortir les thèmes principaux en sortie.
+Le développement avance bien, le site a pour vocation d'envoyer une entrée des textes et d'en sortir les thèmes principaux en sortie.

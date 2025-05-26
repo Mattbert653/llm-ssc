@@ -261,3 +261,5 @@ Fin de la rédaction du rapport environemental.
     ctfidf_model = ClassTfidfTransformer(
     reduce_frequent_words=True )  # Réduit l'impact des mots trop fréquents
     ```
+- **Xisco** :
+  Début de l'implémentation de notre fonction via streamlit (Début de la phase de création du frontend pour l'outil activetrigger)

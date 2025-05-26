@@ -248,3 +248,7 @@
   J'ai essayé de retravailler la `metric`pour `hdbscan`. J'ai trouvé qu'il fallait utiliser `cosine`, mais le résultat n'est pas bon. j'ai essayé de changer les types de mes embeddings mais ça ne fonctionne pas. On va rester donc sur `kmeans`la méthode la plus optimale.
 - **Xisco** :
 Fin de la rédaction du rapport environemental.
+
+## Lundi 26 mai
+- **Matthieu** : J'ai travaillé sur le site web que nous allons rendre à nos encadrants. J'utilise d'après leur conseil l'application streamlits.
+Le développement avance bien, le site a pour vocation d'envoyer une entrée des textes et d'en sortir les thèmes principaux en sortie.

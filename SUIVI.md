@@ -263,3 +263,8 @@ Fin de la rédaction du rapport environemental.
     ```
 - **Xisco** :
   Début de l'implémentation de notre fonction via streamlit (Début de la phase de création du frontend pour l'outil activetrigger)
+
+## Lundi 2 juin 
+
+- ** Xisco** :
+  Mise en place compléte du frontend via streamlit dans le dossier streamlit_app comme vu avec les encadrants

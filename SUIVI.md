@@ -266,5 +266,5 @@ Fin de la rédaction du rapport environemental.
 
 ## Lundi 2 juin 
 
-- ** Xisco** :
+- **Xisco** :
   Mise en place compléte du frontend via streamlit dans le dossier streamlit_app comme vu avec les encadrants

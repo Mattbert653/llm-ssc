@@ -5,35 +5,44 @@ from tempfile import NamedTemporaryFile
 from Clustering_BERTopic import pipeline_bertopic
 
 st.set_page_config(
-    page_title="Analyse de clusters BERTopic",
+    page_title="Artishow - Analyse Sémantique",
     layout="wide"
 )
 
-st.title("🔍 Analyse de Thèmes avec BERTopic")
-st.markdown("Charge un fichier CSV, choisis les paramètres d'analyse, et explore les **thèmes identifiés automatiquement**.")
+st.title("🧠 ARTISHOW- Clustering Thématique Intuitif")
+
 
 uploaded_file = st.file_uploader("📄 Importer un fichier CSV", type="csv")
 
 if uploaded_file is not None:
     try:
-        # Lecture directe pour prévisualisation
         df_preview = pd.read_csv(uploaded_file)
         st.write("Aperçu des données :", df_preview.head())
 
-        # Sélection colonne de texte
         text_column = st.selectbox("📝 Choisir la colonne de texte", df_preview.columns)
 
-        # Paramètres du modèle
         embedding_model = st.selectbox("🤖 Modèle de plongement sémantique", [
             "all-MiniLM-L6-v2",
             "all-mpnet-base-v2",
-            "paraphrase-MiniLM-L3-v2"
+            "paraphrase-MiniLM-L3-v2",
+            "paraphrase-multilingual-MiniLM-L12-v2"
+        ], help="Modèles de Sentence Transformers. MiniLM est rapide, MPNet plus précis, Multilingue si besoin.")
+
+        clustering_method = st.selectbox("🧠 Méthode de clustering", [
+            "kmeans - précis mais nécessite de choisir le nombre de clusters",
+            "hdbscan NON TERMINÉ ! - automatique, bon pour des structures complexes"
         ])
-        clustering_method = st.selectbox("🧠 Méthode de clustering", ["kmeans", "hdbscan"])
+        clustering_method = "kmeans" if "kmeans" in clustering_method else "hdbscan"
 
         col1, col2 = st.columns(2)
         with col1:
-            n_components_pca = st.slider("🔢 Composantes PCA", 2, 20, 5)
+            n_components_pca = st.slider(
+                "🎛️ Réduction de dimension (PCA) - Précision vs généralisation",
+                min_value=2,
+                max_value=20,
+                value=5,
+                help="2-3 : pour visualisation. 5-10 : bon pour clustering. >10 : plus de finesse mais plus de bruit."
+            )
         with col2:
             if clustering_method == "kmeans":
                 n_clusters = st.slider("📊 Nombre de clusters", 2, 20, 5)
@@ -63,11 +72,13 @@ if uploaded_file is not None:
                 save=save,
                 n_components_pca=n_components_pca
             )
-            st.plotly_chart(fig, use_container_width=True)
 
             st.success("Analyse terminée 🎉")
             st.write("📚 Résumé des topics détectés :")
             st.dataframe(topic_model.get_topic_info())
+
+            if fig:
+                st.plotly_chart(fig, use_container_width=True)
 
     except Exception as e:
         st.error(f"❌ Erreur lors du traitement du fichier : {e}")

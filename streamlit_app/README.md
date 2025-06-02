@@ -12,13 +12,6 @@ Assurez-vous d'avoir installé les bibliothèques suivantes (listées aussi dans
 pip install pandas numpy plotly nltk bertopic sentence-transformers scikit-learn hdbscan umap-learn streamlit
 ```
 
-⚠️ Il faudra également **télécharger les stopwords de NLTK** une seule fois :
-
-```python
-import nltk
-nltk.download('stopwords')
-```
-
 ---
 
 ## 🚀 Lancer l'application
@@ -57,7 +50,3 @@ L'application vous permet de sélectionner cette colonne via l'interface.
 - Export des résultats par cluster dans des fichiers `.csv`
 
 ---
-
-## 🧠 Auteur
-
-Projet développé par Xisco Moncet - 2025

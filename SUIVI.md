@@ -203,6 +203,7 @@
 - **Théo** :  
   Avec les corpus que **Matthieu** a fait j'ai rencontré un problème pour la lecture du .csv : `pandas.errors.ParserError: Error tokenizing data. C error: Expected 1 fields in line 3, saw 2`. Il faut que je trouve la source de l'erreur. Il est important que pour n'importe quel corpus qui contient une colonne de nommé "text" le programme fonctionne.
 - **Xisco** : utilisation de nouveaux corpus : des commentaires sur instagram à l'aide de notre encadrant.
+
 ## Mardi 29 avril
 
 - **Groupe (Xisco, Matthieu, Jules, Théo)** :  
@@ -247,24 +248,27 @@
 - **Théo** :  
   J'ai essayé de retravailler la `metric`pour `hdbscan`. J'ai trouvé qu'il fallait utiliser `cosine`, mais le résultat n'est pas bon. j'ai essayé de changer les types de mes embeddings mais ça ne fonctionne pas. On va rester donc sur `kmeans`la méthode la plus optimale.
 - **Xisco** :
-Fin de la rédaction du rapport environemental.
+  Fin de la rédaction du rapport environemental.
 
 ## Lundi 26 mai
 
-- **Matthieu** : 
+- **Matthieu** :
   J'ai travaillé sur le site web que nous allons rendre à nos encadrants. J'utilise d'après leur conseil l'application streamlits.
   Le développement avance bien, le site a pour vocation d'envoyer une entrée des textes et d'en sortir les thèmes principaux en sortie.
 
 - **Théo** :  
-  Amélioration de la recherche de thème dans [Clustering_BERTopic](./TextClusteringProject/Clustering_BERTopic.py). Il suffisait de réduire l'impact de la fréquence des mots (longues recherches sur le fonctionnement de cTF-IDF).  
+  Amélioration de la recherche de thème dans [Clustering_BERTopic](./TextClusteringProject/Clustering_BERTopic.py). Il suffisait de réduire l'impact de la fréquence des mots (longues recherches sur le fonctionnement de cTF-IDF).
   ```python
     ctfidf_model = ClassTfidfTransformer(
     reduce_frequent_words=True )  # Réduit l'impact des mots trop fréquents
-    ```
+  ```
 - **Xisco** :
   Début de l'implémentation de notre fonction via streamlit (Début de la phase de création du frontend pour l'outil activetrigger)
 
-## Lundi 2 juin 
+## Lundi 2 juin
 
 - **Xisco** :
   Mise en place compléte du frontend via streamlit dans le dossier streamlit_app comme vu avec les encadrants
+
+- **Théo** :  
+  Adaptation de certains aspects de la fonction [Clustering_BERTopic](./TextClusteringProject/Clustering_BERTopic.py) pour l'adapter à streamlit.

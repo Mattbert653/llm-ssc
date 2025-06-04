@@ -268,6 +268,7 @@
 ## Lundi 2 juin
 
 - **Xisco** :
+
   Mise en place compléte du frontend via streamlit dans le dossier streamlit_app comme vu avec les encadrants
 
 - **Théo** :  

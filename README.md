@@ -41,6 +41,8 @@ Pour comprendre mieux son implémentation, vous pouvez regardez le notebook pré
 
 L'utilisation devrait être claire et instinctive ! (sinon c'est que nous n'avons pas bien réalisé ce que l'on voulait 😉)
 
+---
+
 ### Lancer le projet en local
 
 Si vous préférez le lancer en local voici les étapes à suivre.

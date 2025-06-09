@@ -272,3 +272,8 @@
 
 - **Théo** :  
   Adaptation de certains aspects de la fonction [Clustering_BERTopic](./TextClusteringProject/Clustering_BERTopic.py) pour l'adapter à streamlit.
+
+## Lundi 9 juin
+
+- **Théo** :  
+  Ajout d'une partie explicative du fonctionnement de notre app, en en-tête de notre app.

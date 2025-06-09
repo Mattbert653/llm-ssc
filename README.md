@@ -74,7 +74,7 @@ Installez les dépendances dans votre environnement :
 pip install pandas numpy plotly nltk bertopic sentence-transformers scikit-learn hdbscan umap-learn streamlit
 ```
 
-# 2. Enregistre le dossier `streamlit_app` sur ton PC
+# 2. Enregistrez le dossier `streamlit_app` sur votre PC
 
 Enregistrez le dans le dossier de votre projet.
 

@@ -10,7 +10,10 @@ st.set_page_config(
 )
 
 st.title("🧠 ARTISHOW- Clustering Thématique Intuitif")
-
+st.markdown("""
+Bienvenue dans l'outil de clustering thématique intuitif d'Artishow ! Cet outil utilise des modèles de plongement sémantique pour analyser vos données textuelles et identifier des thèmes ou topics.
+Vous pouvez importer un fichier CSV contenant vos données textuelles, choisir le modèle de plongement sémantique et la méthode de clustering, puis lancer l'analyse pour découvrir les thèmes présents dans vos données.
+""")
 
 uploaded_file = st.file_uploader("📄 Importer un fichier CSV", type="csv")
 
@@ -23,10 +26,7 @@ if uploaded_file is not None:
 
         embedding_model = st.selectbox("🤖 Modèle de plongement sémantique", [
             "all-MiniLM-L6-v2",
-            "all-mpnet-base-v2",
-            "paraphrase-MiniLM-L3-v2",
-            "paraphrase-multilingual-MiniLM-L12-v2"
-        ], help="Modèles de Sentence Transformers. MiniLM est rapide, MPNet plus précis, Multilingue si besoin.")
+        ], help="Modèles de Sentence Transformers. MiniLM est rapide.")
 
         clustering_method = st.selectbox("🧠 Méthode de clustering", [
             "kmeans - précis mais nécessite de choisir le nombre de clusters",

@@ -277,4 +277,5 @@
 ## Lundi 9 juin
 
 - **Théo** :  
-  Ajout d'une partie explicative du fonctionnement de notre app, en en-tête de notre app.
+  Ajout d'une partie explicative du fonctionnement de notre app, en en-tête de notre app.   
+  J'ai aussi modifier le [README.md](./README.md) afin d'expliquer comment lancer l'app en local si on le souhaite.

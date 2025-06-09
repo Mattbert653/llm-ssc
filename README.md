@@ -62,7 +62,7 @@ Sur maxOS/Linux : à la racine du projet
 source .venv/bin/activate
 ```
 
-    Sur Windows :
+Sur Windows :
 
 ```bash
 .venv\Scripts\Activate.ps1

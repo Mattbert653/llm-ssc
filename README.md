@@ -6,7 +6,7 @@ Ce projet vise à **extraire automatiquement des thématiques** (ou _topics_) à
 
 L’objectif est de répondre à la question suivante :  
 **Quels sont les grands sujets abordés dans un corpus sans connaître à l’avance les catégories ?**
-Pour cela on a développé une application web facile d'accès et d'utilisation (en open source) permettant aux chercheurs en sciens sociales de s'en servir de manière intuitive.
+Pour cela on a développé une application web facile d'accès et d'utilisation (en open source) permettant aux chercheurs en sciense sociales de s'en servir de manière intuitive.
 
 ---
 
@@ -24,7 +24,7 @@ Pour cela on a développé une application web facile d'accès et d'utilisation 
 ## 🧪 Méthodologie
 
 1. **Prétraitement** des textes (nettoyage, stopwords, mots parasites)
-2. **Vectorisation** des textes avec `SentenceTransformer` (`all-MiniLM-L6-v2`)
+2. **Vectorisation** des textes avec `SentenceTransformer` 
 3. **Réduction de dimensionnalité** avec PCA
 4. **Clustering non supervisé** avec KMeans
 5. **Extraction de thèmes** via BERTopic et c-TF-IDF

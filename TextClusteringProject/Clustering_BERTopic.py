@@ -11,7 +11,7 @@ from sklearn.decomposition import PCA
 from sklearn.cluster import KMeans
 import hdbscan
 import umap
-
+from sklearn.feature_extraction.text import CountVectorizer
 from bertopic.vectorizers import ClassTfidfTransformer
 
 # Assurez-vous d'avoir les bibliothèques nécessaires installées :
@@ -47,7 +47,8 @@ def pipeline_bertopic(
     n_components_pca,
     n_clusters,
     min_cluster_size,
-    show_plot
+    show_plot, 
+    langue
 ):
     
     umap_model = umap.UMAP(
@@ -60,7 +61,7 @@ def pipeline_bertopic(
     df = pd.read_csv(csv_path).dropna(subset=[text_column])
     df[text_column] = df[text_column].astype(str)
     df["clean_text"] = df[text_column].apply(pretrait_text)
-    docs = df["clean_text"].tolist()
+    docs = df[text_column].tolist()
     base_name = os.path.splitext(os.path.basename(csv_path))[0]
     embedding_file_path = f"Embeddings/emb_BERT_{embedding_model_str}_{base_name}.npy"
 
@@ -92,12 +93,14 @@ def pipeline_bertopic(
         raise ValueError("Méthode de clustering non reconnue. Utilise 'hdbscan' ou 'kmeans'.")
 
     # Modèle BERTopic
+    vectorizer_model = CountVectorizer(stop_words=langue)
     ctfidf_model = ClassTfidfTransformer(
     reduce_frequent_words=True )  # Réduit l'impact des mots trop fréquents
     topic_model = BERTopic(
         embedding_model=embedding_model,
-        umap_model=PCA(n_components=n_components_pca),
+        umap_model=PCA(n_components=n_components_pca), #ou umap_model
         hdbscan_model=cluster_model,
+        vectorizer_model=vectorizer_model,
         ctfidf_model=ctfidf_model,
         calculate_probabilities=True
     )
@@ -118,6 +121,7 @@ def pipeline_bertopic(
         for word, _ in topic_model.get_topic(topic_id):
             print(f" - {word}")
 
+
     # Visualisation
 
     if show_plot:
@@ -127,12 +131,13 @@ def pipeline_bertopic(
         df_visu = pd.DataFrame({
             "x": embeddings_2d[:, 0],
             "y": embeddings_2d[:, 1],
-            "cluster": topics,
+            "cluster_id": topics,
+            "theme": [formuler_theme(topic_model.get_topic(t)) if t != -1 else "Aucun thème" for t in topics],
             "text": df[text_column]
         })
 
         fig = px.scatter(
-            df_visu, x="x", y="y", color=df_visu["cluster"].astype(str),
+            df_visu, x="x", y="y", color="theme",
             title=f"Visualisation des clusters ({clustering_method})",
             hover_data=["text"]
         )
@@ -182,5 +187,6 @@ if __name__ == "__main__":
         text_column="text",
         show_plot=True,
         save=True,
-        n_components_pca=5
+        n_components_pca=5, 
+        langue='english'  # Utilisez 'french' pour le français, 'english' pour l'anglais, etc.
     )

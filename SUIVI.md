@@ -277,14 +277,15 @@
 ## Lundi 9 juin
 
 - **Théo** :  
-  Ajout d'une partie explicative du fonctionnement de notre app, en en-tête de notre app.   
+  Ajout d'une partie explicative du fonctionnement de notre app, en en-tête de notre app.  
   J'ai aussi modifier le [README.md](./README.md) afin d'expliquer comment lancer l'app en local si on le souhaite.
-## Mardi 10 juin 
 
-- **Xisco** :
-Quelques petites modifications esthétiques sur l'app
+## Mardi 10 juin
 
-## Mercredi 11 juin  
+- **Xisco** :  
+  Quelques petites modifications esthétiques sur l'app
+
+## Mercredi 11 juin
 
 - **Théo** :  
   Comme nos encadrants nous l'ont fait remarqué, j'ai modifié [Clustering_BERTopic](./TextClusteringProject/Clustering_BERTopic.py) pour pouvoir choisir la langue du corpus de texte que l'on va mettre en entrée.  

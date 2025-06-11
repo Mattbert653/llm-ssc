@@ -283,3 +283,10 @@
 
 - **Xisco** :
 Quelques petites modifications esthétiques sur l'app
+
+## Mercredi 11 juin  
+
+- **Théo** :  
+  Comme nos encadrants nous l'ont fait remarqué, j'ai modifié [Clustering_BERTopic](./TextClusteringProject/Clustering_BERTopic.py) pour pouvoir choisir la langue du corpus de texte que l'on va mettre en entrée.  
+  Aussi, il y avait un problème, j'entrainais le modèle de plongement sur des textes déjà nettoyé ce qui ne va pas j'ai donc arrangé ça.  
+  Finalement j'ai amélioré le résultat de la projection pour avoir les thèmes affichés directement.

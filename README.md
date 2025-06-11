@@ -54,15 +54,15 @@ Créez d'abord, si vous le souhaitez un environnement :
 ```bash
 python3 -m venv .venv
 ```
+Activez votre environnement. 
 
-Ensuite installe les dépendances
-Sur maxOS/Linux : à la racine du projet
+Sur **maxOS/Linux** : à la racine du projet
 
 ```bash
 source .venv/bin/activate
 ```
 
-    Sur Windows :
+Sur **Windows** :
 
 ```bash
 .venv\Scripts\Activate.ps1

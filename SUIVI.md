@@ -279,3 +279,7 @@
 - **Théo** :  
   Ajout d'une partie explicative du fonctionnement de notre app, en en-tête de notre app.   
   J'ai aussi modifier le [README.md](./README.md) afin d'expliquer comment lancer l'app en local si on le souhaite.
+## Mardi 10 juin 
+
+- **Xisco** :
+Quelques petites modifications esthétiques sur l'app

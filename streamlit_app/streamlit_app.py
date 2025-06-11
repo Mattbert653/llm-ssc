@@ -9,7 +9,7 @@ st.set_page_config(
     layout="wide"
 )
 
-st.title("🧠 ARTISHOW- Clustering Thématique Intuitif")
+st.title(" ARTISHOW- LLM SSC")
 st.markdown("""
 Bienvenue dans l'outil de clustering thématique intuitif d'Artishow ! Cet outil utilise des modèles de plongement sémantique pour analyser vos données textuelles et identifier des thèmes ou topics.
 Vous pouvez importer un fichier CSV contenant vos données textuelles, choisir le modèle de plongement sémantique et la méthode de clustering, puis lancer l'analyse pour découvrir les thèmes présents dans vos données.
@@ -24,7 +24,7 @@ if uploaded_file is not None:
 
         text_column = st.selectbox("📝 Choisir la colonne de texte", df_preview.columns)
 
-        embedding_model = st.selectbox("🤖 Modèle de plongement sémantique", [
+        embedding_model = st.selectbox(" Modèle de plongement sémantique", [
             "all-MiniLM-L6-v2",
         ], help="Modèles de Sentence Transformers. MiniLM est rapide.")
 
@@ -37,7 +37,7 @@ if uploaded_file is not None:
         col1, col2 = st.columns(2)
         with col1:
             n_components_pca = st.slider(
-                "🎛️ Réduction de dimension (PCA) - Précision vs généralisation",
+                " Réduction de dimension (PCA) - Précision vs généralisation",
                 min_value=2,
                 max_value=20,
                 value=5,
@@ -45,11 +45,11 @@ if uploaded_file is not None:
             )
         with col2:
             if clustering_method == "kmeans":
-                n_clusters = st.slider("📊 Nombre de clusters", 2, 20, 5)
+                n_clusters = st.slider(" Nombre de clusters", 2, 20, 5)
                 min_cluster_size = 0
             else:
                 n_clusters = 0
-                min_cluster_size = st.slider("📉 Min cluster size (HDBSCAN)", 5, 100, 20)
+                min_cluster_size = st.slider(" Min cluster size (HDBSCAN)", 5, 100, 20)
 
         show_plot = st.checkbox("📈 Afficher la visualisation interactive", value=True)
         save = st.checkbox("💾 Sauvegarder les résultats en CSV", value=True)

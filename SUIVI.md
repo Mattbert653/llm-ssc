@@ -282,6 +282,9 @@
 
 ## Mardi 10 juin
 
+- **Groupe(Xisco, Matthieu, Jules, Théo)** :  
+  Réunion avec les encadrants.
+
 - **Xisco** :  
   Quelques petites modifications esthétiques sur l'app
 

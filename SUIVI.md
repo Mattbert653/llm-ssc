@@ -293,7 +293,8 @@
 - **Théo** :  
   Comme nos encadrants nous l'ont fait remarqué, j'ai modifié [Clustering_BERTopic](./TextClusteringProject/Clustering_BERTopic.py) pour pouvoir choisir la langue du corpus de texte que l'on va mettre en entrée.  
   Aussi, il y avait un problème, j'entrainais le modèle de plongement sur des textes déjà nettoyé ce qui ne va pas j'ai donc arrangé ça.  
-  Finalement j'ai amélioré le résultat de la projection pour avoir les thèmes affichés directement.
+  Finalement j'ai amélioré le résultat de la projection pour avoir les thèmes affichés directement.   
+  Modifcation de nouveau du programme afin d'améliorer l'option "français". J 'ai eu des problèmes par rapport auxx stop_words qu'il fallait qu eje règle. J'ai aussi amélioré la recherche de thème.
 
 - **Jules** :
   Intégration des retours de la réunion avec les encadrants :

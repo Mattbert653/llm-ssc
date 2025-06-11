@@ -276,7 +276,7 @@
 
 ## Lundi 9 juin
 
-- **Théo** :  
+- **Théo et Jules** :  
   Ajout d'une partie explicative du fonctionnement de notre app, en en-tête de notre app.  
   J'ai aussi modifier le [README.md](./README.md) afin d'expliquer comment lancer l'app en local si on le souhaite.
 
@@ -291,3 +291,20 @@
   Comme nos encadrants nous l'ont fait remarqué, j'ai modifié [Clustering_BERTopic](./TextClusteringProject/Clustering_BERTopic.py) pour pouvoir choisir la langue du corpus de texte que l'on va mettre en entrée.  
   Aussi, il y avait un problème, j'entrainais le modèle de plongement sur des textes déjà nettoyé ce qui ne va pas j'ai donc arrangé ça.  
   Finalement j'ai amélioré le résultat de la projection pour avoir les thèmes affichés directement.
+
+- **Jules** :
+  Intégration des retours de la réunion avec les encadrants :
+  - Travail sur la **vulgarisation des résultats** dans l'application et le poster, pour que le fonctionnement soit compréhensible par tous (y compris sans compétences en NLP).
+  - Relecture du rapport avec un focus sur la **formulation des enjeux sociaux** :
+    - Correction de la formulation trop forte autour de l'“objectivité” des modèles.
+    - Mise en avant de la **réplicabilité** et de la **formalisation**, tout en étant humble sur les limites.
+  - Participation à la reformulation de la conclusion du rapport :
+    - Suppression de la dernière phrase ("le modèle de langue est construit sur des données") jugée floue.
+  - Contributions à l’**exemple d’utilisateur-type** :
+    - Proposition du persona : _Lucie, analyste musicale spécialisée en chanson française_.
+  - Travail avec l'équipe sur la **présentation Streamlit** :
+    - Ajout d’éléments visuels engageants ("paillettes").
+    - Rédaction de **contexte pédagogique** pour justifier les choix (bilinguisme FR/EN, paramètres de clustering, etc.).
+  - Préparation du **déploiement final** :
+    - Relecture du poster avant impression.
+    - Préparation logistique pour la présentation de l'application lundi, à l’occasion de la semaine Artishow.

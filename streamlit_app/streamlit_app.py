@@ -21,6 +21,7 @@ if uploaded_file is not None:
     try:
         df_preview = pd.read_csv(uploaded_file)
         st.write("Aperçu des données :", df_preview.head())
+        langue = st.selectbox("🌐 Langue du texte", ["french", "english"], help="Sélectionnez la langue des textes pour une meilleure analyse.")
 
         text_column = st.selectbox("📝 Choisir la colonne de texte", df_preview.columns)
 
@@ -70,7 +71,8 @@ if uploaded_file is not None:
                 text_column=text_column,
                 show_plot=show_plot,
                 save=save,
-                n_components_pca=n_components_pca
+                n_components_pca=n_components_pca, 
+                langue= langue
             )
 
             st.success("Analyse terminée 🎉")

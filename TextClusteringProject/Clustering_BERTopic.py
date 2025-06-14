@@ -13,7 +13,6 @@ import hdbscan
 import umap
 from sklearn.feature_extraction.text import CountVectorizer
 from bertopic.vectorizers import ClassTfidfTransformer
-import nltk
 #nltk.download('stopwords')  # à exécuter une seule fois
 # Assurez-vous d'avoir les bibliothèques nécessaires installées :
 
@@ -28,7 +27,15 @@ stop_words = stop_words_en.union(stop_words_fr)
 # Sons rythmiques et mots vides contextuels
 rhythmic_sounds = {
     "yeah", "yea", "bra", "braa", "wooh", "woo", "uh", "huh", "ayy", "yo",
-    "skrr", "ooh", "hmmm", "hmm", "eh", "ouh", "woah", "ohh", "hey"
+    "skrr", "ooh", "hmmm", "hmm", "eh", "ouh", "woah", "ohh", "hey", "get", "got", "let's", "come on", "c'mon",
+    "let's go", "go", "come", "come on", "let's do it", "do it", "do ya", "do you", "do you wanna",
+    "do you want", "do you wanna go", "do you want to", "let's get", "let's go", "let's do", "let's have",
+    "let's make", "let's see", "let's take", "let's try", "let's work", "let's play", "let's sing","one", "two", "three", 
+    "four", "five", "six", "seven", "eight", "nine", "ten", "cause", "because", "so", "and", "but", "or", "if", "then",
+    "when", "while", "where", "why", "how", "what", "who", "which", "that", "this", "these", "those",
+    "there", "here", "now", "later", "soon", "today", "tomorrow", "yesterday", "always", "never", "sometimes", "let", "like", "know", "want", "need", "think", "feel", "say", "tell", "see", "hear", "look", "watch", "read", "write",
+    "speak", "talk", "listen", "play", "work", "make", "do", "go", "come", "get", "give", "take", "bring",
+    "show", "find", "keep", "leave", "start", "stop", "try", "use", "call", "ask", "answer",
 }
 mots_vides = {
     "cette", "ainsi", "donc", "alors", "mais", "car", "parce", "pourquoi", "comment",
@@ -202,14 +209,14 @@ def pipeline_bertopic(
 
 if __name__ == "__main__":
     pipeline_bertopic(
-        csv_path="../Data/Corpus_Textes/theses_soc_2000.csv",
+        csv_path="../Data/Corpus_Textes/rap_nettoye.csv",
         embedding_model_str="all-MiniLM-L6-v2",
         clustering_method="kmeans",
         n_clusters=2,
         min_cluster_size=20,
-        text_column="resumes.fr",
+        text_column="text",
         show_plot=True,
         save=True,
         n_components_pca=5, 
-        langue='french'  # Utilisez 'french' pour le français, 'english' pour l'anglais, etc.
+        langue='english'  # Utilisez 'french' pour le français, 'english' pour l'anglais, etc.
     )

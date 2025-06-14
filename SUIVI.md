@@ -312,3 +312,8 @@
   - Préparation du **déploiement final** :
     - Relecture du poster avant impression.
     - Préparation logistique pour la présentation de l'application lundi, à l’occasion de la semaine Artishow.
+
+## Samedi 14 juin   
+
+- **Théo** :  
+  Modification de [la pipeline utilisée par l'app](./streamlit_app/Clustering_BERTopic.py) et aussi forcément [l'app web](./streamlit_app/streamlit_app.py) afin qu'elle puisse proposer un choix de langue au début et aussi qu'elle soit à jour avec les dernières modifications ajoutées ces derniers jours.   

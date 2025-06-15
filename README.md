@@ -10,25 +10,15 @@ Pour cela on a développé une application web facile d'accès et d'utilisation 
 
 ---
 
-## 🔍 Pourquoi utiliser BERTopic ?
-
-`BERTopic` permet de :
-
-- transformer les textes en **vecteurs sémantiques** avec BERT
-- **regrouper** automatiquement les textes similaires par thème
-- **extraire les mots-clés** de chaque thème grâce à une pondération c-TF-IDF
-- **visualiser** les résultats (graphiquement et dans des fichiers CSV)
-
----
-
 ## 🧪 Méthodologie
 
 1. **Prétraitement** des textes (nettoyage, stopwords, mots parasites)
 2. **Vectorisation** des textes avec `SentenceTransformer` 
-3. **Réduction de dimensionnalité** avec PCA
-4. **Clustering non supervisé** avec KMeans
+3. **Réduction de dimensionnalité** avec PCA ou umap
+4. **Clustering non supervisé** avec KMeans ou hdbscan
 5. **Extraction de thèmes** via BERTopic et c-TF-IDF
 6. **Export** des résultats en CSV + visualisation interactive avec Plotly
+7. **App web** développée avec `streamlit`
 
 Pour voir l'implémentation de la pipeline final : [Clustering_BERTopic](./TextClusteringProject/Clustering_BERTopic.py).  
 Pour comprendre mieux son implémentation, vous pouvez regardez le notebook prévu à cet effet : [Notebook_clustering](./TextClusteringProject/NoteBook_Clustering.ipynb).
@@ -76,7 +66,7 @@ pip install pandas numpy plotly nltk bertopic sentence-transformers scikit-learn
 
 # 2. Enregistrez le dossier `streamlit_app` sur votre PC
 
-Enregistrez le dans le dossier de votre projet.
+Enregistrez le dans le dossier de votre projet. Attention vérifiez bien qu'il `streamlit_app.py` et `Clustering_BERTopic.py` soient bine dans le même dossier.
 
 # 3. ~ VotreProjet/streamlit_app
 

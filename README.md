@@ -25,19 +25,19 @@ Pour comprendre mieux son implémentation, vous pouvez regardez le notebook pré
 
 ---
 
-## 🛠️ Lancer le projet
+# 🛠️ Lancer le projet
 
-### 1. Allez sur notre app web
+## 1. Allez sur notre app web
 
 L'utilisation devrait être claire et instinctive ! (sinon c'est que nous n'avons pas bien réalisé ce que l'on voulait 😉)
 
 ---
 
-### Lancer le projet en local
+## Lancer le projet en local
 
 Si vous préférez le lancer en local voici les étapes à suivre.
 
-# 1. Installer les dépendances
+## 1. Installer les dépendances
 
 Créez d'abord, si vous le souhaitez un environnement :
 
@@ -64,11 +64,11 @@ Installez les dépendances dans votre environnement :
 pip install pandas numpy plotly nltk bertopic sentence-transformers scikit-learn hdbscan umap-learn streamlit
 ```
 
-# 2. Enregistrez le dossier `streamlit_app` sur votre PC
+## 2. Enregistrez le dossier `streamlit_app` sur votre PC
 
 Enregistrez le dans le dossier de votre projet. Attention vérifiez bien qu'il `streamlit_app.py` et `Clustering_BERTopic.py` soient bine dans le même dossier.
 
-# 3. ~ VotreProjet/streamlit_app
+## 3. ~ VotreProjet/streamlit_app
 
 Taper la commande suivant pour lancer l'app et utilisez la :
 

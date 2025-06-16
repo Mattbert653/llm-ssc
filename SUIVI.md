@@ -317,3 +317,8 @@
 
 - **Théo** :  
   Modification de [la pipeline utilisée par l'app](./streamlit_app/Clustering_BERTopic.py) et aussi forcément [l'app web](./streamlit_app/streamlit_app.py) afin qu'elle puisse proposer un choix de langue au début et aussi qu'elle soit à jour avec les dernières modifications ajoutées ces derniers jours.   
+
+## Lundi 16 juin 
+
+- **Xisco** : 
+Déployement de l'app streamlit sur un serveur jupyter en vu de créer un qr code pour accéder à notre future démo en ligne.

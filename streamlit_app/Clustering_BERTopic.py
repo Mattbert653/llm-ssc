@@ -17,6 +17,17 @@ from bertopic.vectorizers import ClassTfidfTransformer
 #nltk.download('stopwords')  # à exécuter une seule fois
 # Assurez-vous d'avoir les bibliothèques nécessaires installées :
 
+
+import nltk
+
+# 👇 Ajout automatique du chemin et téléchargement si besoin
+nltk.data.path.append('/home/onyxia/nltk_data')
+try:
+    nltk.data.find('corpora/stopwords')
+except LookupError:
+    nltk.download('stopwords', download_dir='/home/onyxia/nltk_data')
+
+
 # Prétraitement global 
 tokenizer = RegexpTokenizer(r'\w+')
 

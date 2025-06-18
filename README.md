@@ -24,12 +24,16 @@ Pour voir l'implémentation de la pipeline final : [Clustering_BERTopic](./TextC
 Pour comprendre mieux son implémentation, vous pouvez regardez le notebook prévu à cet effet : [Notebook_clustering](./TextClusteringProject/NoteBook_Clustering.ipynb).
 
 ---
+# Notre poster
 
+![Notre poster](./Documentation/Images/poster-llm-ssc.pdf)
+---
 # 🛠️ Lancer le projet
 
 ## 1. Allez sur notre app web
 
-L'utilisation devrait être claire et instinctive ! (sinon c'est que nous n'avons pas bien réalisé ce que l'on voulait 😉)
+L'utilisation devrait être claire et instinctive ! (sinon c'est que nous n'avons pas bien réalisé ce que l'on voulait 😉) :  
+ https://projet-activetigger-251988-user.lab.groupe-genes.fr/ 
 
 ---
 

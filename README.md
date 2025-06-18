@@ -26,7 +26,8 @@ Pour comprendre mieux son implémentation, vous pouvez regardez le notebook pré
 ---
 # Notre poster
 
-![Notre poster](./Documentation/Images/poster-llm-ssc.pdf)
+![Notre poster](./Documentation/Images/poster.png)  
+
 ---
 # 🛠️ Lancer le projet
 

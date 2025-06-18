@@ -24,11 +24,6 @@ Pour voir l'implémentation de la pipeline final : [Clustering_BERTopic](./TextC
 Pour comprendre mieux son implémentation, vous pouvez regardez le notebook prévu à cet effet : [Notebook_clustering](./TextClusteringProject/NoteBook_Clustering.ipynb).
 
 ---
-# Notre poster
-
-![Notre poster](./Documentation/Images/poster.png)  
-
----
 # 🛠️ Lancer le projet
 
 ## 1. Allez sur notre app web
@@ -80,3 +75,9 @@ Taper la commande suivant pour lancer l'app et utilisez la :
 ```bash
 streamlit run streamlit_app.py
 ```
+
+---
+
+# Poster
+
+![Notre poster](./Documentation/Images/poster.png)  

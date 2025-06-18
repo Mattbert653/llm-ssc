@@ -24,7 +24,10 @@ Pour voir l'implémentation de la pipeline final : [Clustering_BERTopic](./TextC
 Pour comprendre mieux son implémentation, vous pouvez regardez le notebook prévu à cet effet : [Notebook_clustering](./TextClusteringProject/NoteBook_Clustering.ipynb).
 
 ---
+# Notre poster
 
+![Notre poster](./Documentation/Images/poster-llm-ssc.pdf)
+---
 # 🛠️ Lancer le projet
 
 ## 1. Allez sur notre app web

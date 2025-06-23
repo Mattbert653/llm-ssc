@@ -322,3 +322,8 @@
 
 - **Xisco** : 
 Déployement de l'app streamlit sur un serveur jupyter en vu de créer un qr code pour accéder à notre future démo en ligne.
+
+## Lundi 23 juin 
+
+- **groupe** :  
+  Réunion avec les encadrants pour l'évaluation finale, seule date disponible avec eux.

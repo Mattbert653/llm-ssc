@@ -2,8 +2,8 @@ from googleapiclient.discovery import build
 import csv
 import re
 
-API_KEY = 'YOUR_API_KEY'  # Replace with your actual API key
-VIDEO_ID = 'YOUTUBE_VIDEO_ID'  # Replace with your video ID
+API_KEY = 'AIzaSyDldwJ245djLnNXIgQpDF43kEb4HSC54Hk'  # Replace with your actual API key
+VIDEO_ID = 'D14qZFAzctI'  # Replace with your video ID
 MAX_RESULTS = 100
 
 # Emoji removal function using regex

@@ -326,6 +326,9 @@
 - **Xisco** : 
 Déployement de l'app streamlit sur un serveur jupyter en vu de créer un qr code pour accéder à notre future démo en ligne.
 
+- **Jules** :
+  Retour des encadrants sur le poster et finalisation
+
 ## Lundi 23 juin 
 
 - **groupe** :  

@@ -327,3 +327,8 @@ Déployement de l'app streamlit sur un serveur jupyter en vu de créer un qr cod
 
 - **groupe** :  
   Réunion avec les encadrants pour l'évaluation finale, seule date disponible avec eux.
+
+## Mardi 24 juin 
+
+- **Xisco** :
+Amélioration de quelques points (contexte détaillé de l'app pour une utilisation plus intuitive) de l'interface streamlit (sur le serveur jupiter).

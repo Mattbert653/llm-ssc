@@ -49,7 +49,7 @@ custom_stopwords = stop_words.union(rhythmic_sounds).union(mots_vides)
 def pretrait_text(text):
     text = text.replace("’", "'")  # Normalise les apostrophes
     text = text.lower()
-    text = re.sub(r"[^a-zàâçéèêëîïôûùüÿñæœ\s']", ' ', text)  # Garde lettres FR et apostrophes
+    text = re.sub(r"[^a-zàâçéèêëîïôûùüÿñæœ\s']", ' ', text)  # Garde lettres FR 
     tokens = tokenizer.tokenize(text)
     tokens = [word for word in tokens if word not in custom_stopwords and len(word) > 2]
     return ' '.join(tokens)
@@ -80,7 +80,7 @@ def pipeline_bertopic(
     umap_model = umap.UMAP(
         n_neighbors=15,
         n_components=n_components_pca,
-        metric='cosine',
+        metric='euclidean',
         random_state=42
 )
     # Chargement des données
@@ -109,7 +109,7 @@ def pipeline_bertopic(
     if clustering_method == "hdbscan":
         cluster_model = hdbscan.HDBSCAN(
             min_cluster_size=min_cluster_size,
-            metric='cosine',
+            metric='euclidean',
             algorithm='generic',
             cluster_selection_method='eom',
             prediction_data=True
@@ -121,14 +121,14 @@ def pipeline_bertopic(
 
     # Modèle BERTopic
     stop_words_list = stopwords.words(langue)
-    vectorizer_model = CountVectorizer(stop_words=stop_words_list, ngram_range=(1, 5))
+    vectorizer_model = CountVectorizer(stop_words=stop_words_list, ngram_range=(1, 2))# ngram permet de capturer des mots simples ou des expressions de 2 mots
     ctfidf_model = ClassTfidfTransformer(
     reduce_frequent_words=True,
     bm25_weighting=True,
     ) # Réduit l'impact des mots trop fréquents
     topic_model = BERTopic(
         embedding_model=embedding_model,
-        umap_model=PCA(n_components=n_components_pca), #ou umap_model
+        umap_model=umap_model,     #PCA(n_components=n_components_pca), #ou umap_model
         hdbscan_model=cluster_model,
         vectorizer_model=vectorizer_model,
         ctfidf_model=ctfidf_model,
@@ -155,7 +155,7 @@ def pipeline_bertopic(
     # Visualisation
 
     if show_plot:
-        reducer_2d = PCA(n_components=2)
+        reducer_2d = umap_model # PCA(n_components=2)
         embeddings_2d = reducer_2d.fit_transform(embeddings)
 
         df_visu = pd.DataFrame({
@@ -209,14 +209,14 @@ def pipeline_bertopic(
 
 if __name__ == "__main__":
     pipeline_bertopic(
-        csv_path="../Data/Corpus_Textes/rap_nettoye.csv",
+        csv_path="../Data/Corpus_Textes/theses_soc_2000.csv",
         embedding_model_str="all-MiniLM-L6-v2",
         clustering_method="kmeans",
         n_clusters=2,
-        min_cluster_size=20,
-        text_column="text",
+        min_cluster_size=10,
+        text_column="resumes.fr",
         show_plot=True,
         save=True,
         n_components_pca=5, 
-        langue='english'  # Utilisez 'french' pour le français, 'english' pour l'anglais, etc.
+        langue='french'  # Utilisez 'french' pour le français, 'english' pour l'anglais, etc.
     )

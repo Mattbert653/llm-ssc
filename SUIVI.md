@@ -349,3 +349,6 @@ Déployement de l'app streamlit sur un serveur jupyter en vu de créer un qr cod
 
 - **Théo** :  
   J'ai commencé a essayer d'implémenter la réduction de dimension avec `UMAP`, pour le moment ça ne donne pas toujours ds bons résultats.
+
+**Matthieu** :  
+ J'ai comparé sur un grand nombre de corpus HDBSCAN et Kmeans pour voir si nous pouvions conclure sur un méthode plus efficace. Les résultats ne sont pas assez net.

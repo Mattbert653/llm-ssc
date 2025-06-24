@@ -327,6 +327,8 @@ Déployement de l'app streamlit sur un serveur jupyter en vu de créer un qr cod
 
 - **groupe** :  
   Réunion avec les encadrants pour l'évaluation finale, seule date disponible avec eux.
+- **Jules** : 
+  Rédation du compte rendu de la réunion avec les encadrants.
 
 ## Mardi 24 juin 
 

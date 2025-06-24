@@ -92,7 +92,7 @@ def pipeline_bertopic(
     umap_model = umap.UMAP(
         n_neighbors=15,
         n_components=n_components_pca,
-        metric='cosine',
+        metric='euclidean',
         random_state=42
 )
     # Chargement des données
@@ -140,7 +140,7 @@ def pipeline_bertopic(
     ) # Réduit l'impact des mots trop fréquents
     topic_model = BERTopic(
         embedding_model=embedding_model,
-        umap_model=PCA(n_components=n_components_pca), #ou umap_model
+        umap_model= PCA(n_components=n_components_pca), #ou umap_model
         hdbscan_model=cluster_model,
         vectorizer_model=vectorizer_model,
         ctfidf_model=ctfidf_model,

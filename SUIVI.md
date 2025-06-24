@@ -344,5 +344,8 @@ Déployement de l'app streamlit sur un serveur jupyter en vu de créer un qr cod
 
 ## Mardi 24 juin 
 
-- **Xisco** :
-Amélioration de quelques points (contexte détaillé de l'app pour une utilisation plus intuitive) de l'interface streamlit (sur le serveur jupiter).
+- **Xisco** :  
+  Amélioration de quelques points (contexte détaillé de l'app pour une utilisation plus intuitive) de l'interface streamlit (sur le serveur jupiter).
+
+- **Théo** :  
+  J'ai commencé a essayer d'implémenter la réduction de dimension avec `UMAP`, pour le moment ça ne donne pas toujours ds bons résultats.

@@ -11,8 +11,16 @@ st.set_page_config(
 
 st.title(" ARTISHOW- LLM SSC")
 st.markdown("""
-Bienvenue dans l'outil de clustering thématique intuitif d'Artishow ! Cet outil utilise des modèles de plongement sémantique pour analyser vos données textuelles et identifier des thèmes ou topics.
-Vous pouvez importer un fichier CSV contenant vos données textuelles, choisir le modèle de plongement sémantique et la méthode de clustering, puis lancer l'analyse pour découvrir les thèmes présents dans vos données.
+**Objectif de l'application**  
+Artishow vous permet d'analyser un corpus de textes (comme des paroles de chansons, des avis, ou des extraits d’articles) en identifiant automatiquement les **thèmes principaux** grâce à des modèles de langage avancés.
+
+**Étapes à suivre**  
+1. Importez un fichier `.csv` contenant vos textes (une ligne = un document).  
+2. Sélectionnez la colonne contenant le texte à analyser.  
+3. Choisissez la langue, le modèle d’analyse et la méthode de regroupement (clustering).  
+4. Lancez l’analyse pour explorer les **groupes de thèmes détectés** via une visualisation interactive et des résumés clairs.
+
+Les résultats incluent des fichiers CSV exportables, une visualisation interactive des clusters et un résumé des mots-clés thématiques.
 """)
 
 uploaded_file = st.file_uploader("📄 Importer un fichier CSV", type="csv")

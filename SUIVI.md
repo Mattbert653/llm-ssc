@@ -316,7 +316,10 @@
 ## Samedi 14 juin   
 
 - **Théo** :  
-  Modification de [la pipeline utilisée par l'app](./streamlit_app/Clustering_BERTopic.py) et aussi forcément [l'app web](./streamlit_app/streamlit_app.py) afin qu'elle puisse proposer un choix de langue au début et aussi qu'elle soit à jour avec les dernières modifications ajoutées ces derniers jours.   
+  Modification de [la pipeline utilisée par l'app](./streamlit_app/Clustering_BERTopic.py) et aussi forcément [l'app web](./streamlit_app/streamlit_app.py) afin qu'elle puisse proposer un choix de langue au début et aussi qu'elle soit à jour avec les dernières modifications ajoutées ces derniers jours.
+
+- **Jules** :
+  première version du poster
 
 ## Lundi 16 juin 
 

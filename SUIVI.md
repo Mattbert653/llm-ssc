@@ -196,12 +196,12 @@
 ## Mercredi 16 avril
 
 - **Théo** :  
-  Comme prévu hier, j'ai modifié le programme `Clustering_BERTopic.py`de telle sorte que l'analyse des topics soit bien faite cette fois. Par ailleurs, j'ai nettoyé un peu mon script, j'en ai fait une fonction ce qui est beaucoup plus clair et attendu pour le frontend de notre site. J'attends un nouveau corpus de texte pour faire de nouveaux testes du programme et apporté les modifications nécessaires.
+  Comme prévu hier avec **Jules** , j'ai modifié le programme `Clustering_BERTopic.py`de telle sorte que l'analyse des topics soit bien faite cette fois. Par ailleurs, j'ai nettoyé un peu mon script, j'en ai fait une fonction ce qui est beaucoup plus clair et attendu pour le frontend de notre site. J'attends un nouveau corpus de texte pour faire de nouveaux testes du programme et apporté les modifications nécessaires.
 
 ## Jeudi 17 avril
 
 - **Théo** :  
-  Avec les corpus que **Matthieu** a fait j'ai rencontré un problème pour la lecture du .csv : `pandas.errors.ParserError: Error tokenizing data. C error: Expected 1 fields in line 3, saw 2`. Il faut que je trouve la source de l'erreur. Il est important que pour n'importe quel corpus qui contient une colonne de nommé "text" le programme fonctionne.
+  Avec les corpus que **Matthieu** et **Jules** ont (respectivement sur X et Youtube) fait j'ai rencontré un problème pour la lecture du .csv : `pandas.errors.ParserError: Error tokenizing data. C error: Expected 1 fields in line 3, saw 2`. Il faut que je trouve la source de l'erreur. Il est important que pour n'importe quel corpus qui contient une colonne de nommé "text" le programme fonctionne.
 - **Xisco** :  
   Utilisation de nouveaux corpus : des commentaires sur instagram à l'aide de notre encadrant.
 
@@ -246,6 +246,8 @@
   j'ai travaillé sur le rendu des enjeux sociiaux et environnementaux de notre projet, ajout de l'article du monde qui utilise notre outils.
   J'ai également commencé le site internet qui va permettre de livrer le produit à nos encadrants.
 
+
+
 - **Théo** :  
   J'ai essayé de retravailler la `metric`pour `hdbscan`. J'ai trouvé qu'il fallait utiliser `cosine`, mais le résultat n'est pas bon. j'ai essayé de changer les types de mes embeddings mais ça ne fonctionne pas. On va rester donc sur `kmeans`la méthode la plus optimale.
 - **Xisco** :
@@ -263,7 +265,7 @@
     ctfidf_model = ClassTfidfTransformer(
     reduce_frequent_words=True )  # Réduit l'impact des mots trop fréquents
   ```
-- **Xisco** :
+- **Xisco** et **Jules** :
   Début de l'implémentation de notre fonction via streamlit (Début de la phase de création du frontend pour l'outil activetrigger)
 
 ## Lundi 2 juin
@@ -284,6 +286,9 @@
 
 - **Groupe(Xisco, Matthieu, Jules, Théo)** :  
   Réunion avec les encadrants.
+
+- **Jules** :
+  rédaction du compte rendu de la réunion
 
 - **Xisco** :  
   Quelques petites modifications esthétiques sur l'app
@@ -333,6 +338,7 @@ Déployement de l'app streamlit sur un serveur jupyter en vu de créer un qr cod
 
 - **groupe** :  
   Réunion avec les encadrants pour l'évaluation finale, seule date disponible avec eux.
+
 - **Jules** : 
   Rédation du compte rendu de la réunion avec les encadrants.
 

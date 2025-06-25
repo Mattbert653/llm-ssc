@@ -86,15 +86,11 @@ def pipeline_bertopic(
     n_clusters,
     min_cluster_size,
     show_plot, 
-    langue
+    langue, 
+    reudction_dim
 ):
     fig = None
-    umap_model = umap.UMAP(
-        n_neighbors=15,
-        n_components=n_components_pca,
-        metric='euclidean',
-        random_state=42
-)
+
     # Chargement des données
     df = pd.read_csv(csv_path).dropna(subset=[text_column])
     df[text_column] = df[text_column].astype(str)
@@ -116,7 +112,20 @@ def pipeline_bertopic(
         embeddings = embedding_model.encode(docs, show_progress_bar=True)
         np.save(embedding_file_path, embeddings)
         print(f" Embeddings sauvegardés dans : {embedding_file_path}")
+    # Réduction de dimension
+    if reudction_dim == "umap":
+        red_model = umap.UMAP(
+        n_neighbors=15,
+        n_components=n_components_pca,
+        metric='euclidean',
+        random_state=42)
 
+    elif reudction_dim == "pca":
+        red_model = PCA(n_components=n_components_pca)
+    
+    else:
+        raise ValueError("Méthode de réduction de dimension non reconnue. Utilise 'umap' ou 'pca'.")
+    
     # Clustering model
     if clustering_method == "hdbscan":
         cluster_model = hdbscan.HDBSCAN(
@@ -140,7 +149,7 @@ def pipeline_bertopic(
     ) # Réduit l'impact des mots trop fréquents
     topic_model = BERTopic(
         embedding_model=embedding_model,
-        umap_model= PCA(n_components=n_components_pca), #ou umap_model
+        umap_model= red_model, #ou umap_model
         hdbscan_model=cluster_model,
         vectorizer_model=vectorizer_model,
         ctfidf_model=ctfidf_model,

@@ -9,7 +9,10 @@ st.set_page_config(
     layout="wide"
 )
 
-st.title(" ARTISHOW- LLM SSC")
+
+
+
+st.title(" ARTISHOW - LLM SSC")
 st.markdown("""
 **Objectif de l'application**  
 Artishow vous permet d'analyser un corpus de textes (comme des paroles de chansons, des avis, ou des extraits d’articles) en identifiant automatiquement les **thèmes principaux** grâce à des modèles de langage avancés.
@@ -37,14 +40,15 @@ if uploaded_file is not None:
             "all-MiniLM-L6-v2",
         ], help="Modèles de Sentence Transformers. MiniLM est rapide.")
 
+        reudction_dim = st.selectbox("🔍 Méthode de Réduction de dimension", ["pca", "umap"])
+
         clustering_method = st.selectbox("🧠 Méthode de clustering", [
             "kmeans - précis mais nécessite de choisir le nombre de clusters",
             "hdbscan NON TERMINÉ ! - automatique, bon pour des structures complexes"
         ])
         clustering_method = "kmeans" if "kmeans" in clustering_method else "hdbscan"
 
-        col1, col2 = st.columns(2)
-        with col1:
+        if reudction_dim == "pca":
             n_components_pca = st.slider(
                 " Réduction de dimension (PCA) - Précision vs généralisation",
                 min_value=2,
@@ -52,13 +56,20 @@ if uploaded_file is not None:
                 value=5,
                 help="2-3 : pour visualisation. 5-10 : bon pour clustering. >10 : plus de finesse mais plus de bruit."
             )
-        with col2:
-            if clustering_method == "kmeans":
-                n_clusters = st.slider(" Nombre de clusters", 2, 20, 5)
-                min_cluster_size = 0
-            else:
-                n_clusters = 0
-                min_cluster_size = st.slider(" Min cluster size (HDBSCAN)", 5, 100, 20)
+        else:
+            n_components_pca = st.slider(
+                " Réduction de dimension (UMAP) - Précision vs généralisation",
+                min_value=2,
+                max_value=20,
+                value=5,
+                help="2-3 : pour visualisation. 5-10 : bon pour clustering. >10 : plus de finesse mais plus de bruit."
+            )
+        if clustering_method == "kmeans":
+            n_clusters = st.slider(" Nombre de clusters", 2, 20, 5)
+            min_cluster_size = 0
+        else:
+            n_clusters = 0
+            min_cluster_size = st.slider(" Taille minimale des clusters (HDBSCAN)", 5, 100, 20)
 
         show_plot = st.checkbox("📈 Afficher la visualisation interactive", value=True)
         save = st.checkbox("💾 Sauvegarder les résultats en CSV", value=True)
@@ -80,7 +91,8 @@ if uploaded_file is not None:
                 show_plot=show_plot,
                 save=save,
                 n_components_pca=n_components_pca, 
-                langue= langue
+                langue= langue,
+                reudction_dim= reudction_dim
             )
 
             st.success("Analyse terminée 🎉")

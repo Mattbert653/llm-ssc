@@ -390,3 +390,7 @@
 - **Théo** :  
   Finalisation de la méthode `UMAP`. Elle fonctionne bien, avant le problème était que je mixais les 2 méthodes de réduction de dimension sans le faire exprès...  
   J'ai donc ajouté cette méthode au frontend, on a maintenant le choix entre les 2 méthode de réduction de dimension.
+
+
+- **Matthieu** :  
+En concertation avec les encadrants, pas besoin de conclusion entre les deux méthodes HDBSCAN et Kmeans mais nous pouvons proposer les deux méthodes avec une description de leur point fort et faible.

@@ -16,7 +16,7 @@ Artishow vous permet d'analyser un corpus de textes (comme des paroles de chanso
 
 **Étapes à suivre**  
 1. Importez un fichier `.csv` contenant vos textes (une ligne = un document).  
-2. Sélectionnez la colonne contenant le texte à analyser.  
+2. Sélectionnez la colonne contenant les textes à analyser.  
 3. Choisissez la langue, le modèle d’analyse et la méthode de regroupement (clustering).  
 4. Lancez l’analyse pour explorer les **groupes de thèmes détectés** via une visualisation interactive et des résumés clairs.
 

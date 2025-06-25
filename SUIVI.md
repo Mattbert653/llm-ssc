@@ -246,8 +246,6 @@
   j'ai travaillé sur le rendu des enjeux sociiaux et environnementaux de notre projet, ajout de l'article du monde qui utilise notre outils.
   J'ai également commencé le site internet qui va permettre de livrer le produit à nos encadrants.
 
-
-
 - **Théo** :  
   J'ai essayé de retravailler la `metric`pour `hdbscan`. J'ai trouvé qu'il fallait utiliser `cosine`, mais le résultat n'est pas bon. j'ai essayé de changer les types de mes embeddings mais ça ne fonctionne pas. On va rester donc sur `kmeans`la méthode la plus optimale.
 - **Xisco** :
@@ -298,7 +296,7 @@
 - **Théo** :  
   Comme nos encadrants nous l'ont fait remarqué, j'ai modifié [Clustering_BERTopic](./TextClusteringProject/Clustering_BERTopic.py) pour pouvoir choisir la langue du corpus de texte que l'on va mettre en entrée.  
   Aussi, il y avait un problème, j'entrainais le modèle de plongement sur des textes déjà nettoyé ce qui ne va pas j'ai donc arrangé ça.  
-  Finalement j'ai amélioré le résultat de la projection pour avoir les thèmes affichés directement.   
+  Finalement j'ai amélioré le résultat de la projection pour avoir les thèmes affichés directement.  
   Modifcation de nouveau du programme afin d'améliorer l'option "français". J 'ai eu des problèmes par rapport auxx stop_words qu'il fallait qu eje règle. J'ai aussi amélioré la recherche de thème.
 
 - **Jules** :
@@ -318,7 +316,7 @@
     - Relecture du poster avant impression.
     - Préparation logistique pour la présentation de l'application lundi, à l’occasion de la semaine Artishow.
 
-## Samedi 14 juin   
+## Samedi 14 juin
 
 - **Théo** :  
   Modification de [la pipeline utilisée par l'app](./streamlit_app/Clustering_BERTopic.py) et aussi forcément [l'app web](./streamlit_app/streamlit_app.py) afin qu'elle puisse proposer un choix de langue au début et aussi qu'elle soit à jour avec les dernières modifications ajoutées ces derniers jours.
@@ -326,23 +324,23 @@
 - **Jules** :
   première version du poster
 
-## Lundi 16 juin 
+## Lundi 16 juin
 
-- **Xisco** : 
-Déployement de l'app streamlit sur un serveur jupyter en vu de créer un qr code pour accéder à notre future démo en ligne.
+- **Xisco** :
+  Déployement de l'app streamlit sur un serveur jupyter en vu de créer un qr code pour accéder à notre future démo en ligne.
 
 - **Jules** :
   Retour des encadrants sur le poster et finalisation
 
-## Lundi 23 juin 
+## Lundi 23 juin
 
 - **groupe** :  
   Réunion avec les encadrants pour l'évaluation finale, seule date disponible avec eux.
 
-- **Jules** : 
+- **Jules** :
   Rédation du compte rendu de la réunion avec les encadrants.
 
-## Mardi 24 juin 
+## Mardi 24 juin
 
 - **Xisco** :  
   Amélioration de quelques points (contexte détaillé de l'app pour une utilisation plus intuitive) de l'interface streamlit (sur le serveur jupiter).
@@ -350,5 +348,5 @@ Déployement de l'app streamlit sur un serveur jupyter en vu de créer un qr cod
 - **Théo** :  
   J'ai commencé a essayer d'implémenter la réduction de dimension avec `UMAP`, pour le moment ça ne donne pas toujours ds bons résultats.
 
-**Matthieu** :  
- J'ai comparé sur un grand nombre de corpus HDBSCAN et Kmeans pour voir si nous pouvions conclure sur un méthode plus efficace. Les résultats ne sont pas assez net.
+- **Matthieu** :  
+  J'ai comparé sur un grand nombre de corpus HDBSCAN et Kmeans pour voir si nous pouvions conclure sur un méthode plus efficace. Les résultats ne sont pas assez net.

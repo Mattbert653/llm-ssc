@@ -176,7 +176,14 @@ def pipeline_bertopic(
     # Visualisation
 
     if show_plot:
-        reducer_2d = PCA(n_components=2)
+        if reudction_dim == "umap":
+            reducer_2d = umap.UMAP(
+                            n_neighbors=15,
+                            n_components=2,
+                            metric='euclidean',
+                            random_state=42)
+        else: 
+            reducer_2d = PCA(n_components=2)
         embeddings_2d = reducer_2d.fit_transform(embeddings)
 
         df_visu = pd.DataFrame({

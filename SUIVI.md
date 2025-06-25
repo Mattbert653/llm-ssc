@@ -95,18 +95,32 @@
   - Deux textes proches en dimension 384 peuvent ne plus l’être en 2D
     Je vais essayer de passe en 5 dimensions puis afficher en 2D.
 
+- **Matthieu** :  
+  Première implémentation naive de méthode de pré-traitement de texte pour essayer de comprendre comment cela fonctionne. Il faut pouvoir "normaliser le texte c'est à dire qu'il soit tout en minuscule, sans accent ni appostrophes... On utilise `Regextokenizer`.  
+
+- **Jules** :  
+  Pour aider matthieu avec le pré-traitement, j'ai essayé de créer des coprus de texte, un peu plus court pour pouvoir voir les résultats du programme.   
+
+- **Xisco** :  
+  J'ai commencé à m'interresser à `BERTopic`, avec des premières implémentation un peu naives, pour l'instant les résultats ne sont pas forcément concluant, mais je comprendzs un peu mieux comment cela fonctionne.
+
 ## Mardi 25 mars
 
 - **Théo** :
   Dans un premier temps je me suis un peu documenté sur [la méthode de clustering](./Documentation/HDBSCAN.md) : `HDBSCAN`. J'ai ajouté la lecture de l'article dans documentation.
   Je me suis aussi documenté grace à une [vidéo d'un prof de fac](https://www.youtube.com/watch?v=DanM3sJqkYo&ab_channel=MASTER2SISEDATASCIENCE), à propos de clustering et de la biliothèque `PyCaret`.
   Ensuite j'ai retravaillé sur mon code de clustering. il y avait un gros problème : **le pré-traitement des textes**. j'ai donc retravaillé sur ce pré-traitement. C'est à dire, enlever les stop-word (mots inutiles à la compréhension globale du texte), les caractères spéciaux, les majuscules... Par ailleurs, la méthode que j'avais implémenté était supervisée, je crééait moi même les tags etc. Là, la méthode est complétement différente. J'ai donc fait un 3-ème programme (`ClusterV3.py`). Le résultat est beaucoup plus parlant on voit réellement 2 gros clusters et deux autres plus petits.  
-   Pas de recouvrement car le clustering est fait dans le plan factoriel et non d'abord le clustering dans l'esspace vectoriel de dépard. Présence de "bruit" tout autour avec le cluster = -1 :
+   Pas de recouvrement car le clustering est fait dans le plan factoriel et non d'abord le clustering dans l'esspace vectoriel de départ. Présence de "bruit" tout autour avec le cluster = -1 :
   [Résultat du programme](./Documentation/Images/Résultat_ClusterV3.png)
 
 - **Matthieu** :
-  Aujourd'hui j'ai essayé de créer un code python pour récupérer des tweets avec un thème donné et ainsi créer un corpus de tweet. J'ai commencé par essayer des scraper les tweets sans API avec snscrape. J'ai eu beaucoup de problèmes lié à MacOS et j'ai passé beaucoup de temps à essayé de régler de erreurs un peu incompréhensible. J'ai aussi essayé de le montrer à ChatGPT mais lui non plus ne m'a pas aidé. J'ai alors pris une API tweeter gratuite et j'ai changé mon code. J'avais d'abord fixé un trop grand de tweet donc je me suis fait ban 15 minutes. Ensuite je suis passé à 100 tweets et ça a fini par marché. Le tout est rassemblé dans un ficher CSV. Le fichier python s'appelle Récupération_tweets.
+  Aujourd'hui j'ai essayé de créer un code python pour récupérer des tweets avec un thème donné et ainsi créer un corpus de tweet. J'ai commencé par essayer des scraper les tweets sans API avec snscrape. J'ai eu beaucoup de problèmes lié à MacOS et j'ai passé beaucoup de temps à essayé de régler de erreurs un peu incompréhensible. J'ai aussi essayé de le montrer à ChatGPT mais lui non plus ne m'a pas aidé. J'ai alors pris une API tweeter gratuite et j'ai changé mon code. J'avais d'abord fixé un trop grand de tweet donc je me suis fait ban 15 minutes. Ensuite je suis passé à 100 tweets et ça a fini par marché. Le tout est rassemblé dans un ficher CSV. Le fichier python s'appelle Récupération_tweets.  
 
+- **Jules** :  
+  Nouveaux corpus de textes.
+
+- **Xisco** :  
+  Travail sur la pipeline sur ce que j'avais compris de l'extraction des textes. Utilisation de `TF-IDF`, qui ne compte pas seulement la fréquence d'apparition des mots.
 ## Mercredi 26 mars
 
 - **Théo** :  
@@ -121,6 +135,9 @@
 | Ooh-oh, tap in to the frequency, light Ooh-oh, tap in to the frequency, light | oohoh tap frequency light oohoh tap frequency light     | -0.28 | 0.03  | 3       |
 | 90 ContributorsAll Day Long Lyrics Yup And we back (Igh) Na-na-na (Igh)       | contributorsall day long lyrics yup back igh nanana igh | -0.16 | -0.56 | 0       |
 
+- **Matthieu** : 
+  Implémentation de la fonction de pré-traitement des textes dans la pipeline. Cela permettra d'avoir une meilleure extraction des mots clés.
+
 ## Jeudi 27 mars
 
 - **Théo** :  
@@ -132,6 +149,8 @@
   2. Concernant le code : il y a 2-3 points à revoir. Déjà,le pré-traitement des textes. Le modèle `all-MiniLM-L6-v2` est entrainé sur des textes qui ne sont pas traités, car il a besoin du contexte. On va donc reprendre ce point. De plus, la réduction de dimension est trop brutal, avant le clustering fait par `HDBSCAN`. On va d'abord passer à une dimension de 6 à 9 (avec plusieurs test pour voir celle optimale). Puis avec ces clusters, faire le pré-traitement et récupérer les mots clé pour avoir le thème du cluster. Puis enfin pour l'affichage, on repasse à 2 et 3 dimension pour que l'on puisse l'afficher sur la page.
   3. Pour la suite, on va essayer d'implémenter une fonction avec uniquement la bibliothèque `BERTopic` pour faire tout ce que l'on fait mais juste avec des paramètre à changer. On va utiliser la source plus haut pour comprendre mieux comment cela marche. On pourra alors comparer les 2 méthodes.
   4. Finalement, par la suite (c'est prévisionnel) il faudrait pouvoir l'implémenter dans le backend de leur site web **ActiveTigger** et aussi faire le fronted de notre page.
+
+
 
 ## Vendredi 28 mars
 
@@ -163,10 +182,18 @@
    J'ai aussi mis à jour le [notebook](./TextClusteringProject/NoteBook_Clustering.ipynb) avec les nouvelles fonctionnalités ajouté à ma pipeline.
   La pipeline est maintenant finie, modulo quelques améliorations. On s'attaque mainteant à l'implémentation d'un clustering utilisant entièrement la biliothèque `BERTopic` pour comparer. J'ai commencé à me documenter sur [la bibliothèque BERTopic](https://maartengr.github.io/BERTopic/getting_started/quickstart/quickstart.html#saveload-bertopic-model). C'est effectivement beaucoup plus rapide que ma pipeline. J'implémenterai demain le programme.
 
+-**Matthieu** :  
+  Je me suis renseigné sur les différences principales entre `kmeans`et `hdbscan` pour pouvoir savoir la méthode optimale et celle sur laquelle se concentrer.
+
+
 ## Mercredi 9 avril
 
 - **Théo** :  
   J'ai bien implémenté le programme avec la bibliothèque `BERTopic`, le résulat est bon et rapide. J'enregistre à chaque fois les embeddings et les les entrainements du modèle, que je mets dans des dossiers appelé Modèle et emeddings, avec des noms qui s'adaptent selon les paramètres que j'utilise dans le programme.
+
+-**Xisco** : 
+  Je n'arrive pas à bien faire fonctionner la recherche de mots clés et de thèmes. Des mots encore creux sont là.
+
 
 ## Jeudi 10 avril
 
@@ -202,6 +229,7 @@
 
 - **Théo** :  
   Avec les corpus que **Matthieu** et **Jules** ont (respectivement sur X et Youtube) fait j'ai rencontré un problème pour la lecture du .csv : `pandas.errors.ParserError: Error tokenizing data. C error: Expected 1 fields in line 3, saw 2`. Il faut que je trouve la source de l'erreur. Il est important que pour n'importe quel corpus qui contient une colonne de nommé "text" le programme fonctionne.
+
 - **Xisco** :  
   Utilisation de nouveaux corpus : des commentaires sur instagram à l'aide de notre encadrant.
 
@@ -235,10 +263,15 @@
 
 - **Théo** :  
   Modification de `counter_cluster.py`pour pouvoir trouver les paramètres optimaux. J'ai remarqué aussi qu'il y avait des erreurs dans l'enregostrements des embeddings.
+
 - **Xisco** :
   Travaille sur le scrapping de commentaire sous les vidéos youtube (retrait des smileys notamment)
+
 - **Matthieu** :  
   travail sur `counter_cluster.py` et `Clustering_BERTopic` pour que tester différents paramètres sur les cluster. constat qu'il existe une limite à partir de laquelle les cluster sont très imprécis.
+
+-**Jules** :  
+  Documentation sur l'impact des différents paramètres comme la taille miniamle des clsuetrs etc, afin de pouvoir comparer avec le programmes `counter_cluster.py` 
 
 ## Lundi 12 mai
 
@@ -248,7 +281,8 @@
 
 - **Théo** :  
   J'ai essayé de retravailler la `metric`pour `hdbscan`. J'ai trouvé qu'il fallait utiliser `cosine`, mais le résultat n'est pas bon. j'ai essayé de changer les types de mes embeddings mais ça ne fonctionne pas. On va rester donc sur `kmeans`la méthode la plus optimale.
-- **Xisco** :
+
+- *Xisco** :
   Fin de la rédaction du rapport environemental.
 
 ## Lundi 26 mai
@@ -350,3 +384,9 @@
 
 - **Matthieu** :  
   J'ai comparé sur un grand nombre de corpus HDBSCAN et Kmeans pour voir si nous pouvions conclure sur un méthode plus efficace. Les résultats ne sont pas assez net.
+
+## Mercredi 25 juin  
+
+- **Théo** :  
+  Finalisation de la méthode `UMAP`. Elle fonctionne bien, avant le problème était que je mixais les 2 méthodes de réduction de dimension sans le faire exprès...  
+  J'ai donc ajouté cette méthode au frontend, on a maintenant le choix entre les 2 méthode de réduction de dimension.

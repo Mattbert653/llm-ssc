@@ -41,12 +41,13 @@ if uploaded_file is not None:
         ], help="Modèles de Sentence Transformers. MiniLM est rapide.")
 
         reudction_dim = st.selectbox("🔍 Méthode de Réduction de dimension", [ "umap", "pca"])
-
+        st.markdown("""Il est recommandé d'utiliser **UMAP**, qui est plus adapté pour les données textuelles et permet une meilleure séparation des clusters. **PCA** peut être utilisé pour des données plus simples ou lorsque la vitesse est prioritaire.""")
         clustering_method = st.selectbox("🧠 Méthode de clustering", [
             "hdbscan - automatique, bon pour des structures complexes",
             "kmeans - précis mais nécessite de choisir le nombre de clusters"
             
         ])
+        st.markdown("""**HDBSCAN** est recommandé pour des données textuelles, car il s'adapte automatiquement à la structure des données. **KMeans** est plus rapide mais nécessite de spécifier le nombre de clusters à l'avance.""")
         clustering_method = "kmeans" if "kmeans" in clustering_method else "hdbscan"
 
         if reudction_dim == "pca":
@@ -73,7 +74,7 @@ if uploaded_file is not None:
             min_cluster_size = st.slider(" Taille minimale des clusters (HDBSCAN)", 5, 100, 20)
 
         show_plot = st.checkbox("📈 Afficher la visualisation interactive", value=True)
-        save = st.checkbox("💾 Sauvegarder les résultats en CSV", value=True)
+        save = st.checkbox("💾 Enregistrer le corpus regroupé par cluster", value=True, help="Téléchargez un fichier CSV avec les textes regroupés par cluster.")
 
         if st.button("🚀 Lancer l'analyse"):
             with NamedTemporaryFile(delete=False, suffix=".csv", mode="wb") as tmp_file:
@@ -82,7 +83,7 @@ if uploaded_file is not None:
 
             st.info("Analyse en cours...")
 
-            topic_model, topics, probs, fig = pipeline_bertopic(
+            topic_model, topics, probs, fig, df_clusters = pipeline_bertopic(
                 csv_path=csv_path,
                 embedding_model_str=embedding_model,
                 clustering_method=clustering_method,
@@ -90,10 +91,10 @@ if uploaded_file is not None:
                 min_cluster_size=min_cluster_size,
                 text_column=text_column,
                 show_plot=show_plot,
-                save=save,
                 n_components_pca=n_components_pca, 
                 langue= langue,
-                reudction_dim= reudction_dim
+                reudction_dim= reudction_dim, 
+                save=save
             )
 
             st.success("Analyse terminée 🎉")
@@ -103,5 +104,15 @@ if uploaded_file is not None:
             if fig:
                 st.plotly_chart(fig, use_container_width=True)
                 st.write("Vous pouvez zoomer et explorer les clusters interactifs ci-dessous (double clic pour revenir au zoom de base):")
+            if save:
+                csv_bytes = df_clusters.to_csv(index=False).encode("utf-8")
+                st.markdown("### 📁 Télécharger le fichier CSV complet trié par cluster")
+                st.download_button(
+                    label="⬇️ Télécharger le corpus regroupé par cluster",
+                    data=csv_bytes,
+                    file_name="corpus_clusters.csv",
+                    mime="text/csv"
+    )
+
     except Exception as e:
         st.error(f"❌ Erreur lors du traitement du fichier : {e}")

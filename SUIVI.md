@@ -393,4 +393,9 @@
 
 
 - **Matthieu** :  
-En concertation avec les encadrants, pas besoin de conclusion entre les deux méthodes HDBSCAN et Kmeans mais nous pouvons proposer les deux méthodes avec une description de leur point fort et faible.
+  En concertation avec les encadrants, pas besoin de conclusion entre les deux méthodes HDBSCAN et Kmeans mais nous pouvons proposer les deux méthodes avec une description de leur point fort et faible.
+
+## Jeudi 26 juin  
+
+- **Théo** :  
+  J'ai finalisé l'implémentation de la méthode `hdbscan` qui fonctionne maintenant très bien, petite préférence maintenant pour celle-ci car cela donne des thèmes bien meilleurs et donc un meilleur clustering. 

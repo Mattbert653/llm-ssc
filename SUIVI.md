@@ -382,7 +382,7 @@
 - **Théo** :  
   J'ai commencé a essayer d'implémenter la réduction de dimension avec `UMAP`, pour le moment ça ne donne pas toujours ds bons résultats.
 
-- **Matthieu** :  
+- **Matthieu et Jules** :  
   J'ai comparé sur un grand nombre de corpus HDBSCAN et Kmeans pour voir si nous pouvions conclure sur un méthode plus efficace. Les résultats ne sont pas assez net.
 
 ## Mercredi 25 juin  

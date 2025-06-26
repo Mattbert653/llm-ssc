@@ -40,11 +40,12 @@ if uploaded_file is not None:
             "all-MiniLM-L6-v2",
         ], help="Modèles de Sentence Transformers. MiniLM est rapide.")
 
-        reudction_dim = st.selectbox("🔍 Méthode de Réduction de dimension", ["pca", "umap"])
+        reudction_dim = st.selectbox("🔍 Méthode de Réduction de dimension", [ "umap", "pca"])
 
         clustering_method = st.selectbox("🧠 Méthode de clustering", [
-            "kmeans - précis mais nécessite de choisir le nombre de clusters",
-            "hdbscan NON TERMINÉ ! - automatique, bon pour des structures complexes"
+            "hdbscan - automatique, bon pour des structures complexes",
+            "kmeans - précis mais nécessite de choisir le nombre de clusters"
+            
         ])
         clustering_method = "kmeans" if "kmeans" in clustering_method else "hdbscan"
 
@@ -101,6 +102,6 @@ if uploaded_file is not None:
 
             if fig:
                 st.plotly_chart(fig, use_container_width=True)
-
+                st.write("Vous pouvez zoomer et explorer les clusters interactifs ci-dessous (double clic pour revenir au zoom de base):")
     except Exception as e:
         st.error(f"❌ Erreur lors du traitement du fichier : {e}")

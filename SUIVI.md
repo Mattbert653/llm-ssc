@@ -398,4 +398,5 @@
 ## Jeudi 26 juin  
 
 - **Théo** :  
-  J'ai finalisé l'implémentation de la méthode `hdbscan` qui fonctionne maintenant très bien, petite préférence maintenant pour celle-ci car cela donne des thèmes bien meilleurs et donc un meilleur clustering. 
+  J'ai finalisé l'implémentation de la méthode `hdbscan` qui fonctionne maintenant très bien, petite préférence maintenant pour celle-ci car cela donne des thèmes bien meilleurs et donc un meilleur clustering.   
+  J'ai modifié la partie du programme qui enregistré automatiquement des csv, maintenant il y a un lien cliquable qui apparait pour pouvoir enregistré le fichier dans .csv dans ses téléchargements.

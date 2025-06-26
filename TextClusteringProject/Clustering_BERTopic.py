@@ -48,7 +48,7 @@ custom_stopwords = stop_words.union(rhythmic_sounds).union(mots_vides)
 
 def pretrait_text(text):
     text = text.replace("’", "'")  # Normalise les apostrophes
-    text = text.lower()
+    text = text.lower() 
     text = re.sub(r"[^a-zàâçéèêëîïôûùüÿñæœ\s']", ' ', text)  # Garde lettres FR 
     tokens = tokenizer.tokenize(text)
     tokens = [word for word in tokens if word not in custom_stopwords and len(word) > 2]
@@ -110,7 +110,6 @@ def pipeline_bertopic(
         cluster_model = hdbscan.HDBSCAN(
             min_cluster_size=min_cluster_size,
             metric='euclidean',
-            algorithm='generic',
             cluster_selection_method='eom',
             prediction_data=True
         )
@@ -211,7 +210,7 @@ if __name__ == "__main__":
     pipeline_bertopic(
         csv_path="../Data/Corpus_Textes/theses_soc_2000.csv",
         embedding_model_str="all-MiniLM-L6-v2",
-        clustering_method="kmeans",
+        clustering_method="hdbscan",
         n_clusters=2,
         min_cluster_size=10,
         text_column="resumes.fr",

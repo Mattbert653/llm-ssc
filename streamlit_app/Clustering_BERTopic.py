@@ -130,8 +130,7 @@ def pipeline_bertopic(
     if clustering_method == "hdbscan":
         cluster_model = hdbscan.HDBSCAN(
             min_cluster_size=min_cluster_size,
-            metric='cosine',
-            algorithm='generic',
+            metric='euclidean',
             cluster_selection_method='eom',
             prediction_data=True
         )
@@ -186,6 +185,7 @@ def pipeline_bertopic(
             reducer_2d = PCA(n_components=2)
         embeddings_2d = reducer_2d.fit_transform(embeddings)
 
+        
         df_visu = pd.DataFrame({
             "x": embeddings_2d[:, 0],
             "y": embeddings_2d[:, 1],
@@ -194,6 +194,8 @@ def pipeline_bertopic(
             "text": df[text_column]
         })
 
+        df_visu = df_visu[df_visu["cluster_id"] != -1]
+        
         fig = px.scatter(
             df_visu,
             x="x",

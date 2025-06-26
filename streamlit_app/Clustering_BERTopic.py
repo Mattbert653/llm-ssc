@@ -78,7 +78,6 @@ def formuler_theme(keywords):
 
 def pipeline_bertopic(
     csv_path,
-    save, 
     text_column,
     embedding_model_str,
     clustering_method,
@@ -87,7 +86,8 @@ def pipeline_bertopic(
     min_cluster_size,
     show_plot, 
     langue, 
-    reudction_dim
+    reudction_dim, 
+    save
 ):
     fig = None
 
@@ -141,7 +141,7 @@ def pipeline_bertopic(
 
     # Modèle BERTopic
     stop_words_list = stopwords.words(langue)
-    vectorizer_model = CountVectorizer(stop_words=stop_words_list, ngram_range=(1, 5))
+    vectorizer_model = CountVectorizer(stop_words=stop_words_list)
     ctfidf_model = ClassTfidfTransformer(
     reduce_frequent_words=True,
     bm25_weighting=True,
@@ -195,7 +195,7 @@ def pipeline_bertopic(
         })
 
         df_visu = df_visu[df_visu["cluster_id"] != -1]
-        
+
         fig = px.scatter(
             df_visu,
             x="x",
@@ -209,37 +209,33 @@ def pipeline_bertopic(
 
 
     # enregistrement du nouveau corpus 
-    if save == True:
-        df["topic"] = topics
-        output_dir = "Clusters_CSV"
-        os.makedirs(output_dir, exist_ok=True)
-
-        corpus_name = os.path.splitext(os.path.basename(csv_path))[0]
-
-        for topic_id in sorted(set(topics)):
-            cluster_df = df[df["topic"] == topic_id].copy()
-            nb_docs = len(cluster_df)
-
-            if topic_id != -1:
-                keywords = topic_model.get_topic(topic_id)
-                top_keywords = ", ".join([word for word, _ in keywords])
-            else:
-                top_keywords = "No topic"
-
-            cluster_df["top_keywords"] = top_keywords
-            cluster_df["theme"] = formuler_theme(keywords) #ajoute le thème formulé au .csv
+    df["topic"] = topics
+    df = df[df["topic"] != -1]  
 
 
-            filename = f"{output_dir}/{corpus_name}_{topic_id}_{clustering_method}_docs.csv"
-            if not os.path.exists(filename):
-                cluster_df.to_csv(filename, index=False)
-                print(f"📁 Fichier créé : {filename}")
-            else:
-                print(f"  Fichier déjà existant, non enregistré : {filename}")
+    rows = []
+    for topic_id in sorted(set(topics)):
+        cluster_df = df[df["topic"] == topic_id].copy()
+
+        if topic_id != -1:
+            keywords = topic_model.get_topic(topic_id)
+            top_keywords = ", ".join([word for word, _ in keywords])
+            theme = formuler_theme(keywords)
+        else:
+            top_keywords = "No topic"
+            theme = "Aucun thème"
+
+        cluster_df["top_keywords"] = top_keywords
+        cluster_df["theme"] = theme
+        rows.append(cluster_df)
+
+    # Regroupement final
+    df_clusters = pd.concat(rows).sort_values(by="topic").reset_index(drop=True)
+
+    return topic_model, topics, probs, (fig if show_plot else None), df_clusters
 
 
 
-    return topic_model, topics, probs, fig if show_plot else None
 
 if __name__ == "__main__":
     pipeline_bertopic(
@@ -250,7 +246,6 @@ if __name__ == "__main__":
         min_cluster_size=20,
         text_column="text",
         show_plot=True,
-        save=True,
         n_components_pca=5, 
         langue='english'  # Utilisez 'french' pour le français, 'english' pour l'anglais, etc.
     )

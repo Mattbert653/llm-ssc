@@ -403,3 +403,5 @@
 
 - **Jules** :
   J'ai récupéré des corpus sur hugging face et kaggle grâce à un programme (ces sites mettent à disposition des corpus afin d’entraîner les modèles dessus)
+- **Xisco** :
+Amélioration et test de HDBSCAN sur quelques csv.

@@ -103,7 +103,7 @@ if uploaded_file is not None:
 
             if fig:
                 st.plotly_chart(fig, use_container_width=True)
-                st.write("Vous pouvez zoomer et explorer les clusters interactifs ci-dessous (double clic pour revenir au zoom de base):")
+                st.write("Vous pouvez zoomer et explorer les clusters interactifs ci-dessus (double clic pour revenir au zoom de base):")
             if save:
                 csv_bytes = df_clusters.to_csv(index=False).encode("utf-8")
                 st.markdown("### 📁 Télécharger le fichier CSV complet trié par cluster")
